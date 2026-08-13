@@ -1,0 +1,28 @@
+# Node
+node_modules/
+.next/
+.turbo/
+coverage/
+pnpm-debug.log*
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build
+dist/
+build/
