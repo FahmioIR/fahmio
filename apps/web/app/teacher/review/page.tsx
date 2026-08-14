@@ -9,13 +9,48 @@ const PREVIEW_MODE =
 
 const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
 const CHECKLIST = [
-  ["source_alignment", "هم‌ترازی با منبع"],
-  ["atomic_granularity", "اتمی بودن مهارت"],
-  ["prerequisite_logic", "منطق پیش‌نیاز"],
-  ["mastery_evidence", "شاهد تسلط"],
-  ["misconception_mapping", "نگاشت بدفهمی"],
-  ["diagnostic_clarity", "شفافیت سؤال تشخیصی"],
-  ["age_appropriate_language", "زبان مناسب پایه هشتم"],
+  {
+    key: "source_alignment",
+    label: "هم‌ترازی با منبع",
+    help: "آیا این مهارت یا سؤال واقعاً با محتوای کتاب درسی و هدف آموزشی همین فصل هماهنگ است؟",
+    hint: "یعنی از دل محتوای همین فصل آمده باشد، نه خارج از موضوع.",
+  },
+  {
+    key: "atomic_granularity",
+    label: "اتمی بودن مهارت",
+    help: "آیا این مهارت فقط یک توانایی مشخص را پوشش می‌دهد، نه چند مهارت مختلف را با هم؟",
+    hint: "مهارت باید ریز، دقیق و فقط درباره یک چیز باشد.",
+  },
+  {
+    key: "prerequisite_logic",
+    label: "منطق پیش‌نیاز",
+    help: "آیا پیش‌نیازهای نوشته‌شده واقعاً برای یادگیری این مهارت لازم و منطقی هستند؟",
+    hint: "یعنی دانش‌آموز واقعاً باید قبل از این مهارت، آن پیش‌نیازها را بلد باشد.",
+  },
+  {
+    key: "mastery_evidence",
+    label: "شاهد تسلط",
+    help: "آیا از پاسخ دانش‌آموز می‌توان واقعاً درباره تسلط او بر این مهارت نتیجه گرفت؟",
+    hint: "سؤال یا فعالیت باید واقعاً همان مهارتی را بسنجد که ادعا می‌کند.",
+  },
+  {
+    key: "misconception_mapping",
+    label: "نگاشت بدفهمی",
+    help: "آیا خطا یا بدفهمی رایج مرتبط با این مهارت درست شناسایی و به آن وصل شده است؟",
+    hint: "یعنی سیستم بداند دانش‌آموز احتمالاً کجای مفهوم را اشتباه فهمیده است.",
+  },
+  {
+    key: "diagnostic_clarity",
+    label: "شفافیت سؤال تشخیصی",
+    help: "آیا صورت سؤال روشن، دقیق و بدون ابهام نوشته شده است؟",
+    hint: "دانش‌آموز باید دقیقاً بداند سؤال چه می‌خواهد.",
+  },
+  {
+    key: "age_appropriate_language",
+    label: "زبان مناسب پایه هشتم",
+    help: "آیا متن مهارت یا سؤال برای دانش‌آموز پایه هشتم روان، قابل‌فهم و متناسب با سن اوست؟",
+    hint: "نه بیش از حد تخصصی، نه مبهم و نه پیچیده‌تر از سطح پایه هشتم.",
+  },
 ] as const;
 
 const PREVIEW_BATCHES: BatchSummary[] = [
@@ -52,7 +87,7 @@ const PREVIEW_BATCHES: BatchSummary[] = [
   },
 ];
 
-type ChecklistKey = (typeof CHECKLIST)[number][0];
+type ChecklistKey = (typeof CHECKLIST)[number]["key"];
 type Decision = "accept" | "revise" | "reject" | null;
 
 type Skill = {
@@ -196,6 +231,74 @@ function emptyDraft(batch: Batch): Draft {
   };
 }
 
+function demoChecklist(decision: Exclude<Decision, null>, index: number): ChecklistState {
+  if (decision === "accept") {
+    return {
+      source_alignment: true,
+      atomic_granularity: true,
+      prerequisite_logic: true,
+      mastery_evidence: true,
+      misconception_mapping: true,
+      diagnostic_clarity: true,
+      age_appropriate_language: true,
+    };
+  }
+
+  if (decision === "revise") {
+    return {
+      source_alignment: true,
+      atomic_granularity: true,
+      prerequisite_logic: index % 2 === 0 ? false : true,
+      mastery_evidence: true,
+      misconception_mapping: true,
+      diagnostic_clarity: index % 2 === 0 ? true : false,
+      age_appropriate_language: true,
+    };
+  }
+
+  return {
+    source_alignment: index % 2 === 0 ? false : true,
+    atomic_granularity: false,
+    prerequisite_logic: false,
+    mastery_evidence: false,
+    misconception_mapping: true,
+    diagnostic_clarity: false,
+    age_appropriate_language: true,
+  };
+}
+
+function demoCompletedDraft(batch: Batch): Draft {
+  const build = (id: string, index: number, kind: "مهارت" | "سؤال"): ReviewDecision => {
+    const cycle = index % 10;
+    const decision: Exclude<Decision, null> =
+      cycle < 7 ? "accept" : cycle < 9 ? "revise" : "reject";
+
+    const rationale =
+      decision === "accept"
+        ? `نمونه نمایشی: ${kind} با هدف آموزشی و سطح پایه هشتم هم‌خوان است و برای نمایش جریان کامل تأیید شده است.`
+        : decision === "revise"
+          ? `نمونه نمایشی: ${kind} قابل استفاده است اما برای شفافیت بیشتر یا اصلاح پیش‌نیاز به بازنگری نیاز دارد.`
+          : `نمونه نمایشی: ${kind} برای نمایش حالت رد، نیازمند بازطراحی جدی در سنجش یا صورت‌بندی در نظر گرفته شده است.`;
+
+    return {
+      id,
+      decision,
+      rationale,
+      checklist: demoChecklist(decision, index),
+    };
+  };
+
+  return {
+    skill_decisions: batch.skills.map((item, index) =>
+      build(item.id, index, "مهارت"),
+    ),
+    diagnostic_decisions: batch.diagnostics.map((item, index) =>
+      build(item.id, index, "سؤال"),
+    ),
+    human_attestation: false,
+  };
+}
+
 function decisionLabel(value: Decision): string {
   if (value === "accept") return "تأیید";
   if (value === "revise") return "نیازمند اصلاح";
@@ -247,40 +350,84 @@ function ChecklistEditor({
   value: ChecklistState;
   onChange: (key: ChecklistKey, value: boolean) => void;
 }) {
+  const [openKey, setOpenKey] = useState<ChecklistKey | null>(null);
+
   return (
-    <div className="grid gap-2 sm:grid-cols-2">
-      {CHECKLIST.map(([key, label]) => (
-        <div
-          key={key}
-          className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
-        >
-          <span className="text-sm text-slate-700">{label}</span>
-          <div className="flex gap-1">
-            <button
-              type="button"
-              onClick={() => onChange(key, true)}
-              className={`rounded-lg px-2 py-1 text-xs font-bold ${
-                value[key] === true
-                  ? "bg-emerald-600 text-white"
-                  : "bg-white text-slate-500"
+    <div>
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <p className="text-sm font-bold text-slate-800">معیارهای بازبینی</p>
+        <p className="text-xs text-slate-500">روی فلش هر معیار بزنید تا توضیح باز شود.</p>
+      </div>
+
+      <div className="grid gap-2 sm:grid-cols-2">
+        {CHECKLIST.map((item) => {
+          const isOpen = openKey === item.key;
+
+          return (
+            <div
+              key={item.key}
+              className={`overflow-hidden rounded-2xl border transition ${
+                isOpen
+                  ? "border-sky-200 bg-sky-50/50"
+                  : "border-slate-200 bg-slate-50"
               }`}
             >
-              بله
-            </button>
-            <button
-              type="button"
-              onClick={() => onChange(key, false)}
-              className={`rounded-lg px-2 py-1 text-xs font-bold ${
-                value[key] === false
-                  ? "bg-rose-600 text-white"
-                  : "bg-white text-slate-500"
-              }`}
-            >
-              خیر
-            </button>
-          </div>
-        </div>
-      ))}
+              <div className="flex items-center gap-2 p-2.5">
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-label={`توضیح ${item.label}`}
+                  onClick={() => setOpenKey(isOpen ? null : item.key)}
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-lg font-black text-slate-600 ring-1 ring-slate-200 transition hover:bg-sky-50 hover:text-sky-700"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`transition-transform ${isOpen ? "rotate-180" : ""}`}
+                  >
+                    ⌄
+                  </span>
+                </button>
+
+                <span className="min-w-0 flex-1 text-sm font-semibold text-slate-700">
+                  {item.label}
+                </span>
+
+                <div className="flex shrink-0 gap-1">
+                  <button
+                    type="button"
+                    onClick={() => onChange(item.key, true)}
+                    className={`rounded-lg px-2.5 py-1.5 text-xs font-bold ${
+                      value[item.key] === true
+                        ? "bg-emerald-600 text-white"
+                        : "bg-white text-slate-500 ring-1 ring-slate-200"
+                    }`}
+                  >
+                    بله
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onChange(item.key, false)}
+                    className={`rounded-lg px-2.5 py-1.5 text-xs font-bold ${
+                      value[item.key] === false
+                        ? "bg-rose-600 text-white"
+                        : "bg-white text-slate-500 ring-1 ring-slate-200"
+                    }`}
+                  >
+                    خیر
+                  </button>
+                </div>
+              </div>
+
+              {isOpen && (
+                <div className="border-t border-sky-100 bg-white px-4 py-3 text-sm leading-7 text-slate-600">
+                  <p>{item.help}</p>
+                  <p className="mt-1 text-xs font-semibold text-sky-700">{item.hint}</p>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -293,33 +440,34 @@ export default function TeacherReviewPage() {
   const [evidenceReference, setEvidenceReference] = useState("");
   const [accessCode, setAccessCode] = useState("");
   const [token, setToken] = useState("");
+  const [demoMode, setDemoMode] = useState(PREVIEW_MODE);
   const [reviewer, setReviewer] = useState<Reviewer | null>(() =>
     PREVIEW_MODE
       ? {
-          reviewer_id: "preview-teacher",
-          reviewer_name: "معلم نمایشی",
-          reviewer_role: "grade_8_mathematics_teacher",
+          reviewer_id: "DEMO-NON-HUMAN",
+          reviewer_name: "دموی محصول — بدون بازبین انسانی",
+          reviewer_role: "demo_only",
           qualification_evidence: {
-            kind: "teaching_credential",
-            reference: "PREVIEW-ONLY",
+            kind: "demo_only",
+            reference: "NON-AUTHORITATIVE",
           },
         }
       : null,
   );
   const [catalog, setCatalog] = useState<BatchSummary[]>(() =>
-    PREVIEW_MODE ? PREVIEW_BATCHES : [],
+    PREVIEW_MODE ? [PREVIEW_BATCHES[0]] : [],
   );
   const [batchKey, setBatchKey] = useState("ch01");
   const [batch, setBatch] = useState<Batch | null>(() =>
     PREVIEW_MODE ? initialPreviewBatch : null,
   );
   const [draft, setDraft] = useState<Draft | null>(() =>
-    PREVIEW_MODE ? emptyDraft(initialPreviewBatch) : null,
+    PREVIEW_MODE ? demoCompletedDraft(initialPreviewBatch) : null,
   );
   const [tab, setTab] = useState<"skills" | "diagnostics">("skills");
   const [status, setStatus] = useState(
     PREVIEW_MODE
-      ? "حالت پیش‌نمایش آنلاین — ارسال غیرفعال است"
+      ? "دموی کامل فصل ۱ — تصمیم‌ها نمونه و ارسال واقعی غیرفعال است"
       : "آماده",
   );
   const [error, setError] = useState("");
@@ -327,7 +475,7 @@ export default function TeacherReviewPage() {
   const [loadingBatch, setLoadingBatch] = useState(false);
 
   useEffect(() => {
-    if (PREVIEW_MODE || !token || !draft || !batch) return;
+    if (PREVIEW_MODE || demoMode || !token || !draft || !batch) return;
 
     const activeKey = batch.key;
     const timer = window.setTimeout(async () => {
@@ -358,7 +506,7 @@ export default function TeacherReviewPage() {
     }, 700);
 
     return () => window.clearTimeout(timer);
-  }, [batch, draft, token]);
+  }, [batch, demoMode, draft, token]);
 
   const progress = useMemo(() => {
     if (!draft) return { done: 0, total: 0 };
@@ -379,6 +527,58 @@ export default function TeacherReviewPage() {
     [catalog],
   );
 
+  const demoSummary = useMemo(() => {
+    if (!draft || !demoMode) {
+      return { accept: 0, revise: 0, reject: 0 };
+    }
+
+    const all = [...draft.skill_decisions, ...draft.diagnostic_decisions];
+
+    return {
+      accept: all.filter((item) => item.decision === "accept").length,
+      revise: all.filter((item) => item.decision === "revise").length,
+      reject: all.filter((item) => item.decision === "reject").length,
+    };
+  }, [demoMode, draft]);
+
+  function startChapterOneDemo() {
+    const demo = demoBatch("ch01");
+
+    setDemoMode(true);
+    setToken("");
+    setReviewer({
+      reviewer_id: "DEMO-NON-HUMAN",
+      reviewer_name: "دموی محصول — بدون بازبین انسانی",
+      reviewer_role: "demo_only",
+      qualification_evidence: {
+        kind: "demo_only",
+        reference: "NON-AUTHORITATIVE",
+      },
+    });
+    setCatalog([PREVIEW_BATCHES[0]]);
+    setBatchKey("ch01");
+    setBatch(demo);
+    setDraft(demoCompletedDraft(demo));
+    setTab("skills");
+    setSubmissionId("");
+    setError("");
+    setStatus("دموی کامل فصل ۱ — ۴۰ مورد با تصمیم نمونه تکمیل شده است");
+  }
+
+  function exitDemo() {
+    if (PREVIEW_MODE) return;
+
+    setDemoMode(false);
+    setReviewer(null);
+    setCatalog([]);
+    setBatch(null);
+    setDraft(null);
+    setToken("");
+    setSubmissionId("");
+    setError("");
+    setStatus("آماده");
+  }
+
   async function loadBatch(nextKey: string, sessionToken: string) {
     setError("");
     setSubmissionId("");
@@ -386,13 +586,13 @@ export default function TeacherReviewPage() {
     setStatus("در حال دریافت بسته بازبینی…");
 
     try {
-      if (PREVIEW_MODE) {
-        const demo = demoBatch(nextKey);
-        setBatchKey(nextKey);
+      if (PREVIEW_MODE || demoMode) {
+        const demo = demoBatch("ch01");
+        setBatchKey("ch01");
         setBatch(demo);
-        setDraft(emptyDraft(demo));
+        setDraft(demoCompletedDraft(demo));
         setTab("skills");
-        setStatus("حالت پیش‌نمایش آنلاین — ارسال غیرفعال است");
+        setStatus("دموی کامل فصل ۱ — تصمیم‌ها نمونه و ارسال واقعی غیرفعال است");
         return;
       }
 
@@ -490,7 +690,7 @@ export default function TeacherReviewPage() {
   }
 
   async function submit() {
-    if (!draft || !token || PREVIEW_MODE || !batch) return;
+    if (!draft || !token || PREVIEW_MODE || demoMode || !batch) return;
 
     setError("");
     setStatus("در حال ثبت بازبینی انسانی…");
@@ -531,7 +731,7 @@ export default function TeacherReviewPage() {
         <div className="mx-auto max-w-3xl">
           <div className="mb-8 rounded-3xl bg-slate-950 p-7 text-white shadow-xl">
             <p className="mb-2 text-sm font-semibold text-sky-300">
-              AI Learning Twin · M1.6
+              AI Learning Twin · M1.7.1
             </p>
             <h1 className="text-3xl font-black sm:text-4xl">
               پنل بازبینی معلم ریاضی پایه هشتم
@@ -605,8 +805,25 @@ export default function TeacherReviewPage() {
               onClick={login}
               className="w-full rounded-xl bg-slate-950 px-5 py-3 font-bold text-white hover:bg-slate-800"
             >
-              ورود به بازبینی ۹۸ مهارت
+              ورود معلم به بازبینی ۹۸ مهارت
             </button>
+
+            <div className="flex items-center gap-3 py-1 text-xs text-slate-400">
+              <span className="h-px flex-1 bg-slate-200" />
+              یا
+              <span className="h-px flex-1 bg-slate-200" />
+            </div>
+
+            <button
+              type="button"
+              onClick={startChapterOneDemo}
+              className="w-full rounded-xl border border-sky-200 bg-sky-50 px-5 py-3 font-black text-sky-800 transition hover:bg-sky-100"
+            >
+              مشاهده دموی کامل فصل ۱ — بدون نیاز به ورود
+            </button>
+            <p className="text-center text-xs leading-6 text-slate-500">
+              در دمو، تصمیم‌ها و توضیح‌ها صرفاً نمونه‌اند و هیچ پذیرش واقعی در curriculum ثبت نمی‌شود.
+            </p>
           </section>
         </div>
       </main>
@@ -634,11 +851,11 @@ export default function TeacherReviewPage() {
           <div>
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-800">
-                M1.6 · Multi-Batch Teacher Review
+                M1.7.1 · Teacher Review UX + Demo
               </span>
-              {PREVIEW_MODE && (
+              {demoMode && (
                 <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
-                  پیش‌نمایش آنلاین · داده نمونه · ارسال غیرفعال
+                  دموی فصل ۱ · تصمیم‌های نمونه · بدون پذیرش واقعی
                 </span>
               )}
             </div>
@@ -648,6 +865,15 @@ export default function TeacherReviewPage() {
             <p className="mt-2 text-sm text-slate-500">
               {reviewer.reviewer_name} · {reviewer.reviewer_id}
             </p>
+            {demoMode && !PREVIEW_MODE && (
+              <button
+                type="button"
+                onClick={exitDemo}
+                className="mt-3 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50"
+              >
+                خروج از دمو و بازگشت به ورود معلم
+              </button>
+            )}
           </div>
 
           <div className="grid grid-cols-4 gap-2 text-center">
@@ -700,6 +926,29 @@ export default function TeacherReviewPage() {
             </div>
           </section>
 
+          {demoMode && (
+            <section className="rounded-3xl border border-amber-200 bg-amber-50 p-5 shadow-sm">
+              <p className="text-xs font-bold text-amber-700">خلاصه دموی فصل ۱</p>
+              <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+                <div className="rounded-xl bg-white p-2">
+                  <strong className="block text-lg text-emerald-700">{faNumber(demoSummary.accept)}</strong>
+                  <span className="text-[11px] text-slate-500">تأیید نمونه</span>
+                </div>
+                <div className="rounded-xl bg-white p-2">
+                  <strong className="block text-lg text-amber-700">{faNumber(demoSummary.revise)}</strong>
+                  <span className="text-[11px] text-slate-500">اصلاح نمونه</span>
+                </div>
+                <div className="rounded-xl bg-white p-2">
+                  <strong className="block text-lg text-rose-700">{faNumber(demoSummary.reject)}</strong>
+                  <span className="text-[11px] text-slate-500">رد نمونه</span>
+                </div>
+              </div>
+              <p className="mt-3 text-xs leading-6 text-amber-800">
+                این اعداد فقط برای نمایش جریان کامل محصول هستند و هیچ رکورد انسانی یا acceptance واقعی ایجاد نمی‌کنند.
+              </p>
+            </section>
+          )}
+
           <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
             <p className="text-xs font-bold text-slate-400">وضعیت</p>
             <p className="mt-2 text-sm font-semibold leading-6">{status}</p>
@@ -746,9 +995,9 @@ export default function TeacherReviewPage() {
 
           <section className="rounded-3xl border border-slate-200 bg-white p-5 text-sm leading-7 text-slate-600 shadow-sm">
             <strong className="block text-slate-900">قانون پذیرش</strong>
-            تصمیم «تأیید» فقط وقتی معتبر است که هر هفت معیار بازبینی مثبت باشند.
-            Submit آنلاین فقط review record می‌سازد. اعمال acceptance روی curriculum در
-            چرخه جداگانه M1.4 انجام می‌شود و پیش‌نیازهای کل گراف را کنترل می‌کند.
+            {demoMode
+              ? "در حالت دمو، تصمیم‌ها و معیارها از قبل با داده نمونه پر شده‌اند تا مسیر کامل محصول دیده شود؛ هیچ‌کدام review انسانی محسوب نمی‌شوند."
+              : "تصمیم «تأیید» فقط وقتی معتبر است که هر هفت معیار بازبینی مثبت باشند. Submit آنلاین فقط review record می‌سازد. اعمال acceptance روی curriculum در چرخه جداگانه M1.4 انجام می‌شود و پیش‌نیازهای کل گراف را کنترل می‌کند."}
           </section>
         </aside>
 
@@ -862,25 +1111,32 @@ export default function TeacherReviewPage() {
           })}
 
           <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-            <label className="flex items-start gap-3">
-              <input
-                type="checkbox"
-                checked={draft.human_attestation}
-                onChange={(event) =>
-                  setDraft((current) =>
-                    current
-                      ? { ...current, human_attestation: event.target.checked }
-                      : current,
-                  )
-                }
-                className="mt-1 h-5 w-5"
-              />
-              <span className="text-sm leading-7">
-                تأیید می‌کنم این بسته را شخصاً به‌عنوان معلم واجدصلاحیت ریاضی پایه
-                هشتم بازبینی کرده‌ام و تصمیم‌ها و دلایل ثبت‌شده متعلق به بازبینی
-                انسانی من هستند.
-              </span>
-            </label>
+            {demoMode ? (
+              <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-900">
+                <strong className="block">Human Attestation در دمو ثبت نمی‌شود</strong>
+                این صفحه فقط تجربه کامل محصول را نشان می‌دهد. برای پذیرش واقعی، معلم واجدصلاحیت باید با هویت واقعی وارد شود و شخصاً attestation را تأیید کند.
+              </div>
+            ) : (
+              <label className="flex items-start gap-3">
+                <input
+                  type="checkbox"
+                  checked={draft.human_attestation}
+                  onChange={(event) =>
+                    setDraft((current) =>
+                      current
+                        ? { ...current, human_attestation: event.target.checked }
+                        : current,
+                    )
+                  }
+                  className="mt-1 h-5 w-5"
+                />
+                <span className="text-sm leading-7">
+                  تأیید می‌کنم این بسته را شخصاً به‌عنوان معلم واجدصلاحیت ریاضی پایه
+                  هشتم بازبینی کرده‌ام و تصمیم‌ها و دلایل ثبت‌شده متعلق به بازبینی
+                  انسانی من هستند.
+                </span>
+              </label>
+            )}
 
             {error && (
               <p className="mt-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700">
@@ -896,12 +1152,12 @@ export default function TeacherReviewPage() {
 
             <button
               type="button"
-              disabled={PREVIEW_MODE || loadingBatch}
+              disabled={PREVIEW_MODE || demoMode || loadingBatch}
               onClick={submit}
               className="mt-5 w-full rounded-xl bg-sky-600 px-5 py-3 font-black text-white disabled:cursor-not-allowed disabled:bg-slate-300"
             >
-              {PREVIEW_MODE
-                ? "ارسال در پیش‌نمایش غیرفعال است"
+              {demoMode
+                ? "دمو کامل است — ثبت واقعی انجام نمی‌شود"
                 : `ثبت نهایی بازبینی ${batch.title_fa}`}
             </button>
           </section>
