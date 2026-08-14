@@ -53,3 +53,10 @@ button {
   background: #ddd6fe;
   color: #2e1065;
 }
+
+.math-inline-number {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}

@@ -72,12 +72,62 @@ type AttemptResponse = {
   next_skill: Skill | null;
 };
 
+const ARABIC_INDIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+const MATH_NUMBER_SPLIT =
+  /([+\-−]?[0-9۰-۹٠-٩]+(?:[٫.][0-9۰-۹٠-٩]+)?(?:\/[0-9۰-۹٠-٩]+(?:[٫.][0-9۰-۹٠-٩]+)?)?)/g;
+const MATH_NUMBER_EXACT =
+  /^[+\-−]?[0-9۰-۹٠-٩]+(?:[٫.][0-9۰-۹٠-٩]+)?(?:\/[0-9۰-۹٠-٩]+(?:[٫.][0-9۰-۹٠-٩]+)?)?$/;
+
 function toPersianDigits(value: string | number): string {
-  return String(value).replace(/\d/g, (digit) => PERSIAN_DIGITS[Number(digit)]);
+  return String(value)
+    .replace(/\d/g, (digit) => PERSIAN_DIGITS[Number(digit)])
+    .replace(/[٠-٩]/g, (digit) => {
+      const index = ARABIC_INDIC_DIGITS.indexOf(digit);
+      return index >= 0 ? PERSIAN_DIGITS[index] : digit;
+    });
 }
 
 function toPersianText(value: string): string {
   return toPersianDigits(value);
+}
+
+function normalizeMathNumberToken(token: string): string {
+  const isNegative = token.startsWith("-") || token.startsWith("−");
+  const hasPlus = token.startsWith("+");
+  const unsigned = isNegative || hasPlus ? token.slice(1) : token;
+  const localized = toPersianDigits(unsigned);
+
+  if (isNegative) {
+    return `−${localized}`;
+  }
+
+  if (hasPlus) {
+    return `+${localized}`;
+  }
+
+  return localized;
+}
+
+function renderPersianMathText(value: string) {
+  return value.split(MATH_NUMBER_SPLIT).map((part, index) => {
+    if (!part) {
+      return null;
+    }
+
+    if (MATH_NUMBER_EXACT.test(part)) {
+      return (
+        <bdi
+          key={`${index}-${part}`}
+          dir="ltr"
+          className="math-inline-number"
+        >
+          {normalizeMathNumberToken(part)}
+        </bdi>
+      );
+    }
+
+    return <span key={`${index}-${part}`}>{toPersianDigits(part)}</span>;
+  });
 }
 
 function faNumber(value: number): string {
@@ -311,7 +361,7 @@ export default function Home() {
             <div className="max-w-3xl">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-violet-50 px-3 py-1.5 text-xs font-extrabold text-violet-700">
-                  نسخهٔ آزمایشی ۱٫۲٫۲
+                  نسخهٔ آزمایشی ۱٫۲٫۳
                 </span>
                 <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">
                   ریاضی پایهٔ هشتم
@@ -425,7 +475,7 @@ export default function Home() {
                         {toPersianText(currentSkill.id)}
                       </p>
                       <h2 className="mt-2 text-2xl font-black leading-10 text-slate-950 sm:text-3xl">
-                        {toPersianText(currentSkill.title_fa)}
+                        {renderPersianMathText(currentSkill.title_fa)}
                       </h2>
                     </div>
 
@@ -473,7 +523,7 @@ export default function Home() {
                         سؤال تشخیصی
                       </p>
                       <h3 className="mt-2 text-xl font-black leading-9 text-slate-950 sm:text-2xl sm:leading-10">
-                        {toPersianText(diagnostic.prompt_fa)}
+                        {renderPersianMathText(diagnostic.prompt_fa)}
                       </h3>
                     </div>
                     <span
@@ -530,7 +580,7 @@ export default function Home() {
                           >
                             {faNumber(index + 1)}
                           </span>
-                          <span>{toPersianText(option)}</span>
+                          <span>{renderPersianMathText(option)}</span>
                         </button>
                       );
                     })}
@@ -601,9 +651,9 @@ export default function Home() {
                               key={item.id}
                               className="mt-3 border-t border-amber-200/70 pt-3 text-sm leading-7 first:border-0 first:pt-0"
                             >
-                              <strong>{toPersianText(item.title_fa)}</strong>
+                              <strong>{renderPersianMathText(item.title_fa)}</strong>
                               <p className="mt-1 text-amber-900/75">
-                                {toPersianText(item.observable_pattern_fa)}
+                                {renderPersianMathText(item.observable_pattern_fa)}
                               </p>
                             </div>
                           ))}
