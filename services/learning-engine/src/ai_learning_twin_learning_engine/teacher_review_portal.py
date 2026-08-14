@@ -7,6 +7,7 @@ import os
 import re
 import secrets
 import sqlite3
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Literal
@@ -14,8 +15,6 @@ from typing import Any, Literal
 from fastapi import APIRouter, Header, HTTPException
 from pydantic import BaseModel, Field
 
-BATCH_ID = "CH01-BATCH-01"
-CHAPTER_ID = "IR-MATH-G8-CH-01"
 REQUIRED_ROLE = "grade_8_mathematics_teacher"
 SOURCE_SHA256 = "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758"
 CHECKLIST_KEYS = (
@@ -27,6 +26,61 @@ CHECKLIST_KEYS = (
     "diagnostic_clarity",
     "age_appropriate_language",
 )
+
+
+@dataclass(frozen=True)
+class BatchSpec:
+    key: str
+    batch_id: str
+    title_fa: str
+    chapter_ids: tuple[str, ...]
+    diagnostics_file: str
+    expected_skill_count: int
+    expected_diagnostic_count: int
+    review_id_code: str
+
+
+BATCH_SPECS: dict[str, BatchSpec] = {
+    "ch01": BatchSpec(
+        key="ch01",
+        batch_id="CH01-BATCH-01",
+        title_fa="فصل ۱ · عددهای صحیح و گویا",
+        chapter_ids=("IR-MATH-G8-CH-01",),
+        diagnostics_file="diagnostics-ch01.json",
+        expected_skill_count=20,
+        expected_diagnostic_count=20,
+        review_id_code="CH01",
+    ),
+    "ch02-ch03": BatchSpec(
+        key="ch02-ch03",
+        batch_id="CH02-CH03-BATCH-02",
+        title_fa="فصل‌های ۲ و ۳ · عددهای اول و چندضلعی‌ها",
+        chapter_ids=("IR-MATH-G8-CH-02", "IR-MATH-G8-CH-03"),
+        diagnostics_file="diagnostics-ch02-ch03.json",
+        expected_skill_count=34,
+        expected_diagnostic_count=34,
+        review_id_code="CH02-CH03",
+    ),
+    "ch04-ch06": BatchSpec(
+        key="ch04-ch06",
+        batch_id="CH04-CH06-BATCH-03",
+        title_fa="فصل‌های ۴ تا ۶ · جبر و معادله، بردار و مختصات، مثلث",
+        chapter_ids=(
+            "IR-MATH-G8-CH-04",
+            "IR-MATH-G8-CH-05",
+            "IR-MATH-G8-CH-06",
+        ),
+        diagnostics_file="diagnostics-ch04-ch06.json",
+        expected_skill_count=44,
+        expected_diagnostic_count=44,
+        review_id_code="CH04-CH06",
+    ),
+}
+BATCH_BY_ID = {spec.batch_id: spec for spec in BATCH_SPECS.values()}
+
+# M1.5 compatibility constants.
+BATCH_ID = BATCH_SPECS["ch01"].batch_id
+CHAPTER_ID = BATCH_SPECS["ch01"].chapter_ids[0]
 
 
 def _utc_now() -> datetime:
@@ -101,9 +155,22 @@ def _record_sha256(record: dict[str, Any]) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest().upper()
 
 
-def _safe_id(value: str) -> str:
-    normalized = re.sub(r"[^A-Z0-9-]+", "-", value.upper()).strip("-")
-    return normalized or "TEACHER"
+def _reviewer_token(reviewer_id: str) -> str:
+    return hashlib.sha256(reviewer_id.encode("utf-8")).hexdigest()[:8].upper()
+
+
+def get_batch_spec(batch_key: str) -> BatchSpec:
+    spec = BATCH_SPECS.get(batch_key)
+    if spec is None:
+        raise HTTPException(status_code=404, detail="Teacher review batch was not found.")
+    return spec
+
+
+def get_batch_spec_by_id(batch_id: str) -> BatchSpec:
+    spec = BATCH_BY_ID.get(batch_id)
+    if spec is None:
+        raise ValueError(f"Unknown teacher review batch_id: {batch_id}")
+    return spec
 
 
 class QualificationEvidence(BaseModel):
@@ -160,15 +227,27 @@ class DraftRequest(BaseModel):
 
 
 class DraftResponse(BaseModel):
-    batch_id: Literal["CH01-BATCH-01"]
+    batch_id: str
     reviewer_id: str
     updated_at: str | None
     draft: DraftRequest
 
 
+class BatchSummary(BaseModel):
+    key: str
+    batch_id: str
+    title_fa: str
+    chapter_ids: list[str]
+    skill_count: int
+    diagnostic_count: int
+    accepted_skill_count: int
+
+
 class BatchResponse(BaseModel):
-    batch_id: Literal["CH01-BATCH-01"]
-    chapter_id: Literal["IR-MATH-G8-CH-01"]
+    key: str
+    batch_id: str
+    title_fa: str
+    chapter_ids: list[str]
     required_reviewer_role: Literal["grade_8_mathematics_teacher"]
     source_artifact_sha256: str
     skills: list[dict[str, Any]]
@@ -179,6 +258,7 @@ class BatchResponse(BaseModel):
 class SubmitResponse(BaseModel):
     submission_id: str
     review_id: str
+    batch_id: str
     record_sha256: str
     submitted_at: str
     status: Literal["submitted_for_acceptance_lifecycle"]
@@ -296,7 +376,12 @@ class TeacherReviewStore:
             ),
         )
 
-    def save_draft(self, reviewer_id: str, draft: DraftRequest) -> str:
+    def save_draft(
+        self,
+        reviewer_id: str,
+        batch_id: str,
+        draft: DraftRequest,
+    ) -> str:
         updated_at = _iso(_utc_now())
         payload = json.dumps(
             draft.model_dump(mode="json"),
@@ -314,12 +399,16 @@ class TeacherReviewStore:
                     payload_json = excluded.payload_json,
                     updated_at = excluded.updated_at
                 """,
-                (reviewer_id, BATCH_ID, payload, updated_at),
+                (reviewer_id, batch_id, payload, updated_at),
             )
 
         return updated_at
 
-    def load_draft(self, reviewer_id: str) -> tuple[DraftRequest | None, str | None]:
+    def load_draft(
+        self,
+        reviewer_id: str,
+        batch_id: str,
+    ) -> tuple[DraftRequest | None, str | None]:
         with self._connect() as connection:
             row = connection.execute(
                 """
@@ -327,7 +416,7 @@ class TeacherReviewStore:
                 FROM teacher_review_drafts
                 WHERE reviewer_id = ? AND batch_id = ?
                 """,
-                (reviewer_id, BATCH_ID),
+                (reviewer_id, batch_id),
             ).fetchone()
 
         if row is None:
@@ -341,6 +430,7 @@ class TeacherReviewStore:
     def save_submission(
         self,
         reviewer_id: str,
+        batch_id: str,
         review_id: str,
         record: dict[str, Any],
     ) -> tuple[str, str, str]:
@@ -365,7 +455,7 @@ class TeacherReviewStore:
                 (
                     submission_id,
                     reviewer_id,
-                    BATCH_ID,
+                    batch_id,
                     review_id,
                     record_json,
                     record_sha256,
@@ -404,23 +494,44 @@ def _bearer(authorization: str | None) -> str:
     return token
 
 
-def _load_batch(root: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]], int]:
+def load_review_batch(
+    root: Path,
+    batch_key: str,
+) -> tuple[BatchSpec, list[dict[str, Any]], list[dict[str, Any]], int]:
+    spec = get_batch_spec(batch_key)
     skills_doc = _read_json(root / "skills.json")
-    diagnostics_doc = _read_json(root / "diagnostics-ch01.json")
+    diagnostics_doc = _read_json(root / spec.diagnostics_file)
 
     skills = [
         item
         for item in skills_doc["skills"]
-        if item["chapter_id"] == CHAPTER_ID
+        if item["chapter_id"] in set(spec.chapter_ids)
     ]
     diagnostics = list(diagnostics_doc["diagnostics"])
 
-    if len(skills) != 20 or len(diagnostics) != 20:
+    if len(skills) != spec.expected_skill_count:
         raise RuntimeError(
-            "M1.5 requires exactly 20 Chapter 1 skills and 20 diagnostics."
+            f"{spec.batch_id} requires exactly {spec.expected_skill_count} skills."
         )
 
-    return skills, diagnostics, int(skills_doc["accepted_skill_count"])
+    if len(diagnostics) != spec.expected_diagnostic_count:
+        raise RuntimeError(
+            f"{spec.batch_id} requires exactly {spec.expected_diagnostic_count} diagnostics."
+        )
+
+    skill_ids = {item["id"] for item in skills}
+    for diagnostic in diagnostics:
+        linked = set(diagnostic.get("skill_ids", []))
+        if not linked or not linked.issubset(skill_ids):
+            raise RuntimeError(
+                f"Diagnostic {diagnostic['id']} is not contained in batch {spec.batch_id}."
+            )
+
+    accepted_in_batch = sum(
+        1 for item in skills if item.get("review_status") == "accepted"
+    )
+
+    return spec, skills, diagnostics, accepted_in_batch
 
 
 def _empty_draft(
@@ -525,6 +636,9 @@ def _validate_submission(
         if item.decision == "accept"
     }
 
+    # Enforce prerequisite closure inside this batch. Cross-batch prerequisites are
+    # intentionally left to the M1.4 repository acceptance gate, which evaluates
+    # the full accepted graph when records are applied in sequence.
     for skill_id in accepted_skills:
         for prerequisite_id in skill_map[skill_id]["prerequisite_ids"]:
             if prerequisite_id in skill_map and prerequisite_id not in accepted_skills:
@@ -551,14 +665,15 @@ def _validate_submission(
 def _make_record(
     reviewer: ReviewerProfile,
     draft: DraftRequest,
+    spec: BatchSpec,
 ) -> tuple[str, dict[str, Any]]:
     now = _utc_now()
     nonce = secrets.token_hex(4).upper()
     review_id = (
-        "IR-MATH-G8-REVIEW-CH01-"
+        f"IR-MATH-G8-REVIEW-{spec.review_id_code}-"
         + now.strftime("%Y%m%dT%H%M%SZ")
         + "-"
-        + _safe_id(reviewer.reviewer_id)
+        + _reviewer_token(reviewer.reviewer_id)
         + "-"
         + nonce
     )
@@ -648,16 +763,42 @@ def create_teacher_review_router(
     ) -> ReviewerProfile:
         return require_reviewer(authorization)
 
-    @router.get("/batches/ch01", response_model=BatchResponse)
+    @router.get("/batches", response_model=list[BatchSummary])
+    def list_batches(
+        authorization: str | None = Header(default=None),
+    ) -> list[BatchSummary]:
+        require_reviewer(authorization)
+        output: list[BatchSummary] = []
+
+        for spec in BATCH_SPECS.values():
+            _, skills, diagnostics, accepted_count = load_review_batch(root, spec.key)
+            output.append(
+                BatchSummary(
+                    key=spec.key,
+                    batch_id=spec.batch_id,
+                    title_fa=spec.title_fa,
+                    chapter_ids=list(spec.chapter_ids),
+                    skill_count=len(skills),
+                    diagnostic_count=len(diagnostics),
+                    accepted_skill_count=accepted_count,
+                )
+            )
+
+        return output
+
+    @router.get("/batches/{batch_key}", response_model=BatchResponse)
     def get_batch(
+        batch_key: str,
         authorization: str | None = Header(default=None),
     ) -> BatchResponse:
         require_reviewer(authorization)
-        skills, diagnostics, accepted_count = _load_batch(root)
+        spec, skills, diagnostics, accepted_count = load_review_batch(root, batch_key)
 
         return BatchResponse(
-            batch_id=BATCH_ID,
-            chapter_id=CHAPTER_ID,
+            key=spec.key,
+            batch_id=spec.batch_id,
+            title_fa=spec.title_fa,
+            chapter_ids=list(spec.chapter_ids),
             required_reviewer_role=REQUIRED_ROLE,
             source_artifact_sha256=SOURCE_SHA256,
             skills=skills,
@@ -665,28 +806,30 @@ def create_teacher_review_router(
             accepted_skill_count=accepted_count,
         )
 
-    @router.get("/drafts/ch01", response_model=DraftResponse)
+    @router.get("/drafts/{batch_key}", response_model=DraftResponse)
     def get_draft(
+        batch_key: str,
         authorization: str | None = Header(default=None),
     ) -> DraftResponse:
         reviewer = require_reviewer(authorization)
-        skills, diagnostics, _ = _load_batch(root)
-        saved, updated_at = store.load_draft(reviewer.reviewer_id)
+        spec, skills, diagnostics, _ = load_review_batch(root, batch_key)
+        saved, updated_at = store.load_draft(reviewer.reviewer_id, spec.batch_id)
 
         return DraftResponse(
-            batch_id=BATCH_ID,
+            batch_id=spec.batch_id,
             reviewer_id=reviewer.reviewer_id,
             updated_at=updated_at,
             draft=saved or _empty_draft(skills, diagnostics),
         )
 
-    @router.put("/drafts/ch01", response_model=DraftResponse)
+    @router.put("/drafts/{batch_key}", response_model=DraftResponse)
     def save_draft(
+        batch_key: str,
         request: DraftRequest,
         authorization: str | None = Header(default=None),
     ) -> DraftResponse:
         reviewer = require_reviewer(authorization)
-        skills, diagnostics, _ = _load_batch(root)
+        spec, skills, diagnostics, _ = load_review_batch(root, batch_key)
 
         _index_complete(
             request.skill_decisions,
@@ -699,35 +842,42 @@ def create_teacher_review_router(
             "diagnostic",
         )
 
-        updated_at = store.save_draft(reviewer.reviewer_id, request)
+        updated_at = store.save_draft(
+            reviewer.reviewer_id,
+            spec.batch_id,
+            request,
+        )
 
         return DraftResponse(
-            batch_id=BATCH_ID,
+            batch_id=spec.batch_id,
             reviewer_id=reviewer.reviewer_id,
             updated_at=updated_at,
             draft=request,
         )
 
-    @router.post("/submit/ch01", response_model=SubmitResponse)
+    @router.post("/submit/{batch_key}", response_model=SubmitResponse)
     def submit_review(
+        batch_key: str,
         request: DraftRequest,
         authorization: str | None = Header(default=None),
     ) -> SubmitResponse:
         reviewer = require_reviewer(authorization)
-        skills, diagnostics, _ = _load_batch(root)
+        spec, skills, diagnostics, _ = load_review_batch(root, batch_key)
 
         _validate_submission(request, skills, diagnostics)
-        review_id, record = _make_record(reviewer, request)
+        review_id, record = _make_record(reviewer, request, spec)
         submission_id, record_sha256, submitted_at = store.save_submission(
             reviewer.reviewer_id,
+            spec.batch_id,
             review_id,
             record,
         )
-        store.save_draft(reviewer.reviewer_id, request)
+        store.save_draft(reviewer.reviewer_id, spec.batch_id, request)
 
         return SubmitResponse(
             submission_id=submission_id,
             review_id=review_id,
+            batch_id=spec.batch_id,
             record_sha256=record_sha256,
             submitted_at=submitted_at,
             status="submitted_for_acceptance_lifecycle",

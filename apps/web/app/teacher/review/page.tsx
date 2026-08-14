@@ -18,11 +18,46 @@ const CHECKLIST = [
   ["age_appropriate_language", "زبان مناسب پایه هشتم"],
 ] as const;
 
+const PREVIEW_BATCHES: BatchSummary[] = [
+  {
+    key: "ch01",
+    batch_id: "CH01-BATCH-01-DEMO",
+    title_fa: "فصل ۱ · عددهای صحیح و گویا",
+    chapter_ids: ["IR-MATH-G8-CH-01"],
+    skill_count: 20,
+    diagnostic_count: 20,
+    accepted_skill_count: 0,
+  },
+  {
+    key: "ch02-ch03",
+    batch_id: "CH02-CH03-BATCH-02-DEMO",
+    title_fa: "فصل‌های ۲ و ۳ · عددهای اول و چندضلعی‌ها",
+    chapter_ids: ["IR-MATH-G8-CH-02", "IR-MATH-G8-CH-03"],
+    skill_count: 34,
+    diagnostic_count: 34,
+    accepted_skill_count: 0,
+  },
+  {
+    key: "ch04-ch06",
+    batch_id: "CH04-CH06-BATCH-03-DEMO",
+    title_fa: "فصل‌های ۴ تا ۶ · جبر و معادله، بردار و مختصات، مثلث",
+    chapter_ids: [
+      "IR-MATH-G8-CH-04",
+      "IR-MATH-G8-CH-05",
+      "IR-MATH-G8-CH-06",
+    ],
+    skill_count: 44,
+    diagnostic_count: 44,
+    accepted_skill_count: 0,
+  },
+];
+
 type ChecklistKey = (typeof CHECKLIST)[number][0];
 type Decision = "accept" | "revise" | "reject" | null;
 
 type Skill = {
   id: string;
+  chapter_id: string;
   title_fa: string;
   description_fa: string;
   prerequisite_ids: string[];
@@ -39,11 +74,24 @@ type Diagnostic = {
   misconception_ids: string[];
 };
 
-type Batch = {
+type BatchSummary = {
+  key: string;
   batch_id: string;
-  chapter_id: string;
+  title_fa: string;
+  chapter_ids: string[];
+  skill_count: number;
+  diagnostic_count: number;
+  accepted_skill_count: number;
+};
+
+type Batch = {
+  key: string;
+  batch_id: string;
+  title_fa: string;
+  chapter_ids: string[];
   skills: Skill[];
   diagnostics: Diagnostic[];
+  accepted_skill_count: number;
 };
 
 type ChecklistState = Record<ChecklistKey, boolean | null>;
@@ -87,31 +135,46 @@ function emptyChecklist(): ChecklistState {
   };
 }
 
-function demoBatch(): Batch {
-  const skills = Array.from({ length: 20 }, (_, index) => ({
-    id: `DEMO-SKILL-${String(index + 1).padStart(3, "0")}`,
+function demoBatch(key: string): Batch {
+  const summary =
+    PREVIEW_BATCHES.find((item) => item.key === key) ?? PREVIEW_BATCHES[0];
+  const skills = Array.from({ length: summary.skill_count }, (_, index) => ({
+    id: `DEMO-${summary.key.toUpperCase()}-SKILL-${String(index + 1).padStart(3, "0")}`,
+    chapter_id: summary.chapter_ids[Math.min(index, summary.chapter_ids.length - 1)],
     title_fa: `مهارت نمونه ${faNumber(index + 1)}`,
     description_fa:
       "این محتوای نمایشی فقط برای بررسی ظاهر و تجربه کاربری پنل است و جزو محتوای واقعی برنامه درسی نیست.",
-    prerequisite_ids: index === 0 ? [] : [`DEMO-SKILL-${String(index).padStart(3, "0")}`],
+    prerequisite_ids:
+      index === 0
+        ? []
+        : [
+            `DEMO-${summary.key.toUpperCase()}-SKILL-${String(index).padStart(3, "0")}`,
+          ],
     mastery_evidence: ["دانش‌آموز بتواند مفهوم را با یک مثال توضیح دهد."],
-    misconception_ids: [`DEMO-MIS-${String(index + 1).padStart(3, "0")}`],
+    misconception_ids: [
+      `DEMO-${summary.key.toUpperCase()}-MIS-${String(index + 1).padStart(3, "0")}`,
+    ],
   }));
 
   const diagnostics = skills.map((skill, index) => ({
-    id: `DEMO-DIAG-${String(index + 1).padStart(3, "0")}`,
+    id: `DEMO-${summary.key.toUpperCase()}-DIAG-${String(index + 1).padStart(3, "0")}`,
     skill_ids: [skill.id],
     prompt_fa: `سؤال نمایشی ${faNumber(index + 1)} برای بررسی رابط کاربری`,
     options_fa: ["گزینه نمونه الف", "گزینه نمونه ب", "گزینه نمونه پ", "گزینه نمونه ت"],
     correct_option_index: 1,
-    misconception_ids: [`DEMO-MIS-${String(index + 1).padStart(3, "0")}`],
+    misconception_ids: [
+      `DEMO-${summary.key.toUpperCase()}-MIS-${String(index + 1).padStart(3, "0")}`,
+    ],
   }));
 
   return {
-    batch_id: "CH01-BATCH-01-DEMO",
-    chapter_id: "IR-MATH-G8-CH-01",
+    key: summary.key,
+    batch_id: summary.batch_id,
+    title_fa: summary.title_fa,
+    chapter_ids: summary.chapter_ids,
     skills,
     diagnostics,
+    accepted_skill_count: 0,
   };
 }
 
@@ -223,6 +286,7 @@ function ChecklistEditor({
 }
 
 export default function TeacherReviewPage() {
+  const initialPreviewBatch = demoBatch("ch01");
   const [reviewerId, setReviewerId] = useState("");
   const [reviewerName, setReviewerName] = useState("");
   const [evidenceKind, setEvidenceKind] = useState("teaching_credential");
@@ -242,13 +306,16 @@ export default function TeacherReviewPage() {
         }
       : null,
   );
-  const [batch, setBatch] = useState<Batch | null>(() =>
-    PREVIEW_MODE ? demoBatch() : null,
+  const [catalog, setCatalog] = useState<BatchSummary[]>(() =>
+    PREVIEW_MODE ? PREVIEW_BATCHES : [],
   );
-  const [draft, setDraft] = useState<Draft | null>(() => {
-    if (!PREVIEW_MODE) return null;
-    return emptyDraft(demoBatch());
-  });
+  const [batchKey, setBatchKey] = useState("ch01");
+  const [batch, setBatch] = useState<Batch | null>(() =>
+    PREVIEW_MODE ? initialPreviewBatch : null,
+  );
+  const [draft, setDraft] = useState<Draft | null>(() =>
+    PREVIEW_MODE ? emptyDraft(initialPreviewBatch) : null,
+  );
   const [tab, setTab] = useState<"skills" | "diagnostics">("skills");
   const [status, setStatus] = useState(
     PREVIEW_MODE
@@ -257,23 +324,27 @@ export default function TeacherReviewPage() {
   );
   const [error, setError] = useState("");
   const [submissionId, setSubmissionId] = useState("");
-
+  const [loadingBatch, setLoadingBatch] = useState(false);
 
   useEffect(() => {
     if (PREVIEW_MODE || !token || !draft || !batch) return;
 
+    const activeKey = batch.key;
     const timer = window.setTimeout(async () => {
       setStatus("در حال ذخیره خودکار…");
 
       try {
-        const response = await fetch(`${API_BASE}/v1/teacher-review/drafts/ch01`, {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
+        const response = await fetch(
+          `${API_BASE}/v1/teacher-review/drafts/${activeKey}`,
+          {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify(draft),
           },
-          body: JSON.stringify(draft),
-        });
+        );
 
         if (!response.ok) {
           throw new Error("ذخیره خودکار انجام نشد.");
@@ -290,7 +361,7 @@ export default function TeacherReviewPage() {
   }, [batch, draft, token]);
 
   const progress = useMemo(() => {
-    if (!draft) return { done: 0, total: 40 };
+    if (!draft) return { done: 0, total: 0 };
 
     const items = [...draft.skill_decisions, ...draft.diagnostic_decisions];
     const done = items.filter(
@@ -302,6 +373,58 @@ export default function TeacherReviewPage() {
 
     return { done, total: items.length };
   }, [draft]);
+
+  const totalReviewable = useMemo(
+    () => catalog.reduce((sum, item) => sum + item.skill_count, 0),
+    [catalog],
+  );
+
+  async function loadBatch(nextKey: string, sessionToken: string) {
+    setError("");
+    setSubmissionId("");
+    setLoadingBatch(true);
+    setStatus("در حال دریافت بسته بازبینی…");
+
+    try {
+      if (PREVIEW_MODE) {
+        const demo = demoBatch(nextKey);
+        setBatchKey(nextKey);
+        setBatch(demo);
+        setDraft(emptyDraft(demo));
+        setTab("skills");
+        setStatus("حالت پیش‌نمایش آنلاین — ارسال غیرفعال است");
+        return;
+      }
+
+      const auth = { Authorization: `Bearer ${sessionToken}` };
+      const [batchResponse, draftResponse] = await Promise.all([
+        fetch(`${API_BASE}/v1/teacher-review/batches/${nextKey}`, {
+          headers: auth,
+        }),
+        fetch(`${API_BASE}/v1/teacher-review/drafts/${nextKey}`, {
+          headers: auth,
+        }),
+      ]);
+
+      if (!batchResponse.ok || !draftResponse.ok) {
+        throw new Error("دریافت بسته بازبینی از سرور ناموفق بود.");
+      }
+
+      const batchPayload = (await batchResponse.json()) as Batch;
+      const draftPayload = (await draftResponse.json()) as { draft: Draft };
+
+      setBatchKey(nextKey);
+      setBatch(batchPayload);
+      setDraft(draftPayload.draft);
+      setTab("skills");
+      setStatus("بسته آماده است — ذخیره خودکار فعال است");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "خطای ناشناخته");
+      setStatus("دریافت بسته ناموفق بود");
+    } finally {
+      setLoadingBatch(false);
+    }
+  }
 
   async function login() {
     setError("");
@@ -331,22 +454,17 @@ export default function TeacherReviewPage() {
       setToken(sessionToken);
       setReviewer(session.reviewer);
 
-      const auth = { Authorization: `Bearer ${sessionToken}` };
-      const [batchResponse, draftResponse] = await Promise.all([
-        fetch(`${API_BASE}/v1/teacher-review/batches/ch01`, { headers: auth }),
-        fetch(`${API_BASE}/v1/teacher-review/drafts/ch01`, { headers: auth }),
-      ]);
+      const catalogResponse = await fetch(`${API_BASE}/v1/teacher-review/batches`, {
+        headers: { Authorization: `Bearer ${sessionToken}` },
+      });
 
-      if (!batchResponse.ok || !draftResponse.ok) {
-        throw new Error("دریافت بسته بازبینی از سرور ناموفق بود.");
+      if (!catalogResponse.ok) {
+        throw new Error("دریافت فهرست بسته‌های بازبینی ناموفق بود.");
       }
 
-      const batchPayload = await batchResponse.json();
-      const draftPayload = await draftResponse.json();
-
-      setBatch(batchPayload);
-      setDraft(draftPayload.draft);
-      setStatus("ورود موفق — ذخیره خودکار فعال است");
+      const catalogPayload = (await catalogResponse.json()) as BatchSummary[];
+      setCatalog(catalogPayload);
+      await loadBatch(catalogPayload[0]?.key ?? "ch01", sessionToken);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "خطای ناشناخته");
       setStatus("ورود ناموفق");
@@ -372,20 +490,23 @@ export default function TeacherReviewPage() {
   }
 
   async function submit() {
-    if (!draft || !token || PREVIEW_MODE) return;
+    if (!draft || !token || PREVIEW_MODE || !batch) return;
 
     setError("");
     setStatus("در حال ثبت بازبینی انسانی…");
 
     try {
-      const response = await fetch(`${API_BASE}/v1/teacher-review/submit/ch01`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
+      const response = await fetch(
+        `${API_BASE}/v1/teacher-review/submit/${batch.key}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify(draft),
         },
-        body: JSON.stringify(draft),
-      });
+      );
 
       const payload = await response.json();
 
@@ -410,14 +531,15 @@ export default function TeacherReviewPage() {
         <div className="mx-auto max-w-3xl">
           <div className="mb-8 rounded-3xl bg-slate-950 p-7 text-white shadow-xl">
             <p className="mb-2 text-sm font-semibold text-sky-300">
-              AI Learning Twin · M1.5
+              AI Learning Twin · M1.6
             </p>
             <h1 className="text-3xl font-black sm:text-4xl">
               پنل بازبینی معلم ریاضی پایه هشتم
             </h1>
             <p className="mt-4 leading-8 text-slate-300">
-              برای ورود، هویت حرفه‌ای و مرجع صلاحیت خود را ثبت کنید. نقش
-              بازبین توسط سرور روی معلم ریاضی پایه هشتم قفل می‌شود.
+              سه بسته بازبینی، مجموعاً ۹۸ مهارت و ۹۸ سؤال تشخیصی، برای بازبینی
+              انسانی فصل‌های ۱ تا ۶ آماده است. هویت و صلاحیت معلم در رکورد
+              بازبینی ثبت می‌شود و پذیرش curriculum همچنان یک مرحله جداگانه است.
             </p>
           </div>
 
@@ -483,7 +605,7 @@ export default function TeacherReviewPage() {
               onClick={login}
               className="w-full rounded-xl bg-slate-950 px-5 py-3 font-bold text-white hover:bg-slate-800"
             >
-              ورود به بازبینی فصل اول
+              ورود به بازبینی ۹۸ مهارت
             </button>
           </section>
         </div>
@@ -499,8 +621,7 @@ export default function TeacherReviewPage() {
     );
   }
 
-  const items =
-    tab === "skills" ? batch.skills : batch.diagnostics;
+  const items = tab === "skills" ? batch.skills : batch.diagnostics;
   const decisions =
     tab === "skills" ? draft.skill_decisions : draft.diagnostic_decisions;
   const section =
@@ -513,7 +634,7 @@ export default function TeacherReviewPage() {
           <div>
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-800">
-                M1.5 · Teacher Review Portal
+                M1.6 · Multi-Batch Teacher Review
               </span>
               {PREVIEW_MODE && (
                 <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
@@ -522,21 +643,25 @@ export default function TeacherReviewPage() {
               )}
             </div>
             <h1 className="text-2xl font-black sm:text-3xl">
-              بازبینی ریاضی هشتم · فصل اول
+              بازبینی ریاضی هشتم · {batch.title_fa}
             </h1>
             <p className="mt-2 text-sm text-slate-500">
               {reviewer.reviewer_name} · {reviewer.reviewer_id}
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 text-center">
+          <div className="grid grid-cols-4 gap-2 text-center">
             <div className="rounded-2xl bg-slate-950 px-4 py-3 text-white">
               <strong className="block text-xl">{faNumber(batch.skills.length)}</strong>
-              <span className="text-xs text-slate-300">مهارت</span>
+              <span className="text-xs text-slate-300">مهارت این بسته</span>
             </div>
             <div className="rounded-2xl bg-white px-4 py-3 ring-1 ring-slate-200">
               <strong className="block text-xl">{faNumber(batch.diagnostics.length)}</strong>
-              <span className="text-xs text-slate-500">سؤال</span>
+              <span className="text-xs text-slate-500">سؤال این بسته</span>
+            </div>
+            <div className="rounded-2xl bg-white px-4 py-3 ring-1 ring-slate-200">
+              <strong className="block text-xl">{faNumber(totalReviewable)}</strong>
+              <span className="text-xs text-slate-500">کل مهارت‌ها</span>
             </div>
             <div className="rounded-2xl bg-emerald-50 px-4 py-3 text-emerald-900 ring-1 ring-emerald-200">
               <strong className="block text-xl">{faNumber(progress.done)}</strong>
@@ -546,19 +671,51 @@ export default function TeacherReviewPage() {
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-8 lg:grid-cols-[280px_1fr]">
+      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-8 lg:grid-cols-[300px_1fr]">
         <aside className="h-fit space-y-4 lg:sticky lg:top-6">
+          <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+            <p className="text-xs font-bold text-slate-400">بسته‌های بازبینی</p>
+            <div className="mt-3 space-y-2">
+              {catalog.map((item, index) => (
+                <button
+                  key={item.key}
+                  type="button"
+                  disabled={loadingBatch}
+                  onClick={() => void loadBatch(item.key, token)}
+                  className={`w-full rounded-2xl border p-3 text-right transition ${
+                    batchKey === item.key
+                      ? "border-sky-500 bg-sky-50"
+                      : "border-slate-200 bg-white hover:border-slate-300"
+                  }`}
+                >
+                  <span className="block text-xs font-bold text-sky-700">
+                    بسته {faNumber(index + 1)}
+                  </span>
+                  <strong className="mt-1 block text-sm leading-6">{item.title_fa}</strong>
+                  <span className="mt-1 block text-xs text-slate-500">
+                    {faNumber(item.skill_count)} مهارت · {faNumber(item.diagnostic_count)} سؤال
+                  </span>
+                </button>
+              ))}
+            </div>
+          </section>
+
           <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
             <p className="text-xs font-bold text-slate-400">وضعیت</p>
             <p className="mt-2 text-sm font-semibold leading-6">{status}</p>
             <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-100">
               <div
                 className="h-full rounded-full bg-sky-600 transition-all"
-                style={{ width: `${(progress.done / progress.total) * 100}%` }}
+                style={{
+                  width:
+                    progress.total > 0
+                      ? `${(progress.done / progress.total) * 100}%`
+                      : "0%",
+                }}
               />
             </div>
             <p className="mt-2 text-xs text-slate-500">
-              {faNumber(progress.done)} از {faNumber(progress.total)} مورد
+              {faNumber(progress.done)} از {faNumber(progress.total)} مورد این بسته
             </p>
           </section>
 
@@ -590,8 +747,8 @@ export default function TeacherReviewPage() {
           <section className="rounded-3xl border border-slate-200 bg-white p-5 text-sm leading-7 text-slate-600 shadow-sm">
             <strong className="block text-slate-900">قانون پذیرش</strong>
             تصمیم «تأیید» فقط وقتی معتبر است که هر هفت معیار بازبینی مثبت باشند.
-            ثبت آنلاین فقط یک review record می‌سازد و به‌تنهایی curriculum را accepted
-            نمی‌کند.
+            Submit آنلاین فقط review record می‌سازد. اعمال acceptance روی curriculum در
+            چرخه جداگانه M1.4 انجام می‌شود و پیش‌نیازهای کل گراف را کنترل می‌کند.
           </section>
         </aside>
 
@@ -719,8 +876,8 @@ export default function TeacherReviewPage() {
                 className="mt-1 h-5 w-5"
               />
               <span className="text-sm leading-7">
-                تأیید می‌کنم این بازبینی را شخصاً به‌عنوان معلم واجدصلاحیت ریاضی
-                پایه هشتم انجام داده‌ام و تصمیم‌ها و دلایل ثبت‌شده متعلق به بازبینی
+                تأیید می‌کنم این بسته را شخصاً به‌عنوان معلم واجدصلاحیت ریاضی پایه
+                هشتم بازبینی کرده‌ام و تصمیم‌ها و دلایل ثبت‌شده متعلق به بازبینی
                 انسانی من هستند.
               </span>
             </label>
@@ -739,13 +896,13 @@ export default function TeacherReviewPage() {
 
             <button
               type="button"
-              disabled={PREVIEW_MODE}
+              disabled={PREVIEW_MODE || loadingBatch}
               onClick={submit}
               className="mt-5 w-full rounded-xl bg-sky-600 px-5 py-3 font-black text-white disabled:cursor-not-allowed disabled:bg-slate-300"
             >
               {PREVIEW_MODE
                 ? "ارسال در پیش‌نمایش غیرفعال است"
-                : "ثبت نهایی بازبینی انسانی"}
+                : `ثبت نهایی بازبینی ${batch.title_fa}`}
             </button>
           </section>
         </section>
