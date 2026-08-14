@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0.0",
+  "milestone_state": "blocked_on_official_source",
+  "curriculum": {
+    "country": "IR",
+    "subject": "MATH",
+    "grade": "G8",
+    "locale": "fa-IR",
+    "authority": "chap.sch.ir"
+  },
+  "ids": {
+    "skill_pattern": "^IR-MATH-G8-[A-Z]{2,8}-[0-9]{3}$",
+    "misconception_pattern": "^IR-MATH-G8-MIS-[0-9]{3}$",
+    "chapter_pattern": "^IR-MATH-G8-CH-[0-9]{2}$"
+  },
+  "review_states": [
+    "draft",
+    "source-aligned",
+    "teacher-reviewed",
+    "accepted",
+    "rejected"
+  ],
+  "completion_thresholds": {
+    "accepted_skill_min": 80,
+    "accepted_skill_max": 150,
+    "requires_acyclic_prerequisites": true,
+    "requires_mastery_evidence": true,
+    "requires_teacher_review": true,
+    "requires_verified_chapter_alignment": true,
+    "requires_live_verified_official_source": true
+  },
+  "chapter_slots": [
+    {
+      "id": "IR-MATH-G8-CH-01",
+      "ordinal": 1,
+      "title_fa": null,
+      "verification_status": "pending_official_toc_verification"
+    },
+    {
+      "id": "IR-MATH-G8-CH-02",
+      "ordinal": 2,
+      "title_fa": null,
+      "verification_status": "pending_official_toc_verification"
+    },
+    {
+      "id": "IR-MATH-G8-CH-03",
+      "ordinal": 3,
+      "title_fa": null,
+      "verification_status": "pending_official_toc_verification"
+    },
+    {
+      "id": "IR-MATH-G8-CH-04",
+      "ordinal": 4,
+      "title_fa": null,
+      "verification_status": "pending_official_toc_verification"
+    },
+    {
+      "id": "IR-MATH-G8-CH-05",
+      "ordinal": 5,
+      "title_fa": null,
+      "verification_status": "pending_official_toc_verification"
+    },
+    {
+      "id": "IR-MATH-G8-CH-06",
+      "ordinal": 6,
+      "title_fa": null,
+      "verification_status": "pending_official_toc_verification"
+    },
+    {
+      "id": "IR-MATH-G8-CH-07",
+      "ordinal": 7,
+      "title_fa": null,
+      "verification_status": "pending_official_toc_verification"
+    },
+    {
+      "id": "IR-MATH-G8-CH-08",
+      "ordinal": 8,
+      "title_fa": null,
+      "verification_status": "pending_official_toc_verification"
+    },
+    {
+      "id": "IR-MATH-G8-CH-09",
+      "ordinal": 9,
+      "title_fa": null,
+      "verification_status": "pending_official_toc_verification"
+    }
+  ]
+}

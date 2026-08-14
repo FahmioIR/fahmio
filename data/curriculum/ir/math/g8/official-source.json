@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "authority": "Iran Ministry of Education — Organization for Educational Research and Planning",
+  "authority_portal": "chap.sch.ir",
+  "subject": "mathematics",
+  "grade": 8,
+  "locale": "fa-IR",
+  "source_status": "tls_certificate_expired",
+  "live_verified": false,
+  "candidate_page_url": "https://www.chap.sch.ir/books/13171",
+  "effective_url_observed": "https://www.chap.sch.ir/books/13171",
+  "blocked_at": "2026-08-14T12:13:40.0001844+03:30",
+  "secure_fetch_exit_code": 35,
+  "page_sha256": null,
+  "observed_title": null,
+  "observed_book_code": null,
+  "observed_school_year": null,
+  "retention_policy": "metadata-and-hashes-only",
+  "security_policy": "Never bypass TLS certificate validation for official curriculum verification.",
+  "copyright_policy": "Do not commit or redistribute textbook PDFs or full textbook text."
+}

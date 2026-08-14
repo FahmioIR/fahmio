@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Learning Twin Grade 8 Mathematics Misconception Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title_fa",
+    "observable_pattern_fa",
+    "diagnostic_evidence",
+    "review_status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^IR-MATH-G8-MIS-[0-9]{3}$"
+    },
+    "title_fa": {
+      "type": "string",
+      "minLength": 3
+    },
+    "observable_pattern_fa": {
+      "type": "string",
+      "minLength": 10
+    },
+    "diagnostic_evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 8
+      }
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "source-aligned",
+        "teacher-reviewed",
+        "accepted",
+        "rejected"
+      ]
+    }
+  }
+}
