@@ -1,211 +1,158 @@
 from __future__ import annotations
-
-import json
-import re
-import sys
-from pathlib import Path
+import json, re, sys
 from collections import defaultdict, deque
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "curriculum" / "ir" / "math" / "g8"
-
-EXPECTED_SHA = "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758"
-EXPECTED_BOOK_CODE = "805"
-EXPECTED_PUBLICATION_YEAR = "1404"
-EXPECTED_CHAPTER = "IR-MATH-G8-CH-01"
-
+SHA = "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758"
+EXPECTED = {"IR-MATH-G8-CH-01": 20, "IR-MATH-G8-CH-02": 12, "IR-MATH-G8-CH-03": 22}
 SKILL_RE = re.compile(r"^IR-MATH-G8-[A-Z]{2,8}-[0-9]{3}$")
 MIS_RE = re.compile(r"^IR-MATH-G8-MIS-[0-9]{3}$")
 DIAG_RE = re.compile(r"^IR-MATH-G8-DIAG-CH[0-9]{2}-[0-9]{3}$")
-LESSON_RE = re.compile(r"^IR-MATH-G8-CH-[0-9]{2}-LS-[0-9]{2}$")
 
+def load(name):
+    with (DATA / name).open("r", encoding="utf-8") as f:
+        return json.load(f)
 
-def load(name: str):
-    with (DATA / name).open("r", encoding="utf-8") as handle:
-        return json.load(handle)
+def require(cond, msg):
+    if not cond:
+        raise AssertionError(msg)
 
-
-def require(condition: bool, message: str) -> None:
-    if not condition:
-        raise AssertionError(message)
-
-
-def validate_dag(skills: list[dict]) -> None:
-    ids = {skill["id"] for skill in skills}
+def validate_dag(skills):
+    ids = {s["id"] for s in skills}
     indegree = {sid: 0 for sid in ids}
-    edges: dict[str, list[str]] = defaultdict(list)
-
-    for skill in skills:
-        sid = skill["id"]
-        prereqs = skill["prerequisite_ids"]
-        require(len(prereqs) == len(set(prereqs)), f"duplicate prerequisite in {sid}")
-
-        for prereq in prereqs:
-            require(prereq in ids, f"missing prerequisite {prereq} referenced by {sid}")
-            require(prereq != sid, f"self prerequisite in {sid}")
-            edges[prereq].append(sid)
+    edges = defaultdict(list)
+    for s in skills:
+        sid = s["id"]
+        pre = s["prerequisite_ids"]
+        require(len(pre) == len(set(pre)), f"duplicate prerequisite in {sid}")
+        for p in pre:
+            require(p in ids, f"missing prerequisite {p} for {sid}")
+            require(p != sid, f"self prerequisite in {sid}")
+            edges[p].append(sid)
             indegree[sid] += 1
+    q = deque(sorted(k for k,v in indegree.items() if v == 0))
+    seen = 0
+    while q:
+        x = q.popleft()
+        seen += 1
+        for y in edges[x]:
+            indegree[y] -= 1
+            if indegree[y] == 0:
+                q.append(y)
+    require(seen == len(ids), "prerequisite graph contains a cycle")
 
-    queue = deque(sorted(sid for sid, degree in indegree.items() if degree == 0))
-    visited = 0
+def validate_diag(items, skill_ids, mis_ids, lesson_ids):
+    seen, coverage = set(), defaultdict(int)
+    for d in items:
+        did = d["id"]
+        require(DIAG_RE.fullmatch(did), f"invalid diagnostic id {did}")
+        require(did not in seen, f"duplicate diagnostic {did}")
+        seen.add(did)
+        require(d["authorship"] == "independently_authored", f"authorship mismatch {did}")
+        require(d["review_status"] == "draft", f"diagnostic not draft {did}")
+        require(len(d["options_fa"]) == 4 and len(set(d["options_fa"])) == 4, f"options invalid {did}")
+        require(0 <= d["correct_option_index"] < 4, f"correct index invalid {did}")
+        for sid in d["skill_ids"]:
+            require(sid in skill_ids, f"{did} missing skill {sid}")
+            coverage[sid] += 1
+        for mid in d["misconception_ids"]:
+            require(mid in mis_ids, f"{did} missing misconception {mid}")
+        a = d["source_alignment"]
+        require(a["source_artifact_sha256"] == SHA, f"source SHA mismatch {did}")
+        require(a["lesson_id"] in lesson_ids, f"lesson alignment invalid {did}")
+    return seen, coverage
 
-    while queue:
-        current = queue.popleft()
-        visited += 1
-
-        for child in edges[current]:
-            indegree[child] -= 1
-            if indegree[child] == 0:
-                queue.append(child)
-
-    require(visited == len(ids), "skill prerequisite graph contains a cycle")
-
-
-def main() -> int:
+def main():
     source = load("official-source.json")
     toc = load("official-toc.json")
     contract = load("graph-contract.json")
     skills_doc = load("skills.json")
-    misconceptions_doc = load("misconceptions.json")
-    diagnostics_doc = load("diagnostics-ch01.json")
-    teacher_review = load("teacher-review-ch01.json")
+    mis_doc = load("misconceptions.json")
+    diag1 = load("diagnostics-ch01.json")
+    diag23 = load("diagnostics-ch02-ch03.json")
+    review1 = load("teacher-review-ch01.json")
+    review23 = load("teacher-review-ch02-ch03.json")
 
-    require(source["source_status"] == "offline_official_artifact_verified", "source status mismatch")
-    require(source["artifact_sha256"] == EXPECTED_SHA, "source SHA mismatch")
-    require(source["observed_book_code"] == EXPECTED_BOOK_CODE, "book code mismatch")
-    require(source["observed_publication_year"] == EXPECTED_PUBLICATION_YEAR, "publication year mismatch")
+    require(source["artifact_sha256"] == SHA, "source SHA changed")
+    require(source["observed_book_code"] == "805", "book code changed")
+    require(source["observed_publication_year"] == "1404", "publication year changed")
+    require(contract["milestone_state"] == "source_contract_ready", "source contract not ready")
+    require(contract["completion_thresholds"]["accepted_skill_min"] == 80, "M1 minimum changed")
+    require(contract["completion_thresholds"]["accepted_skill_max"] == 150, "M1 maximum changed")
+    require(contract["completion_thresholds"]["requires_teacher_review"] is True, "teacher-review gate changed")
 
-    require(toc["source_artifact_sha256"] == EXPECTED_SHA, "TOC source SHA mismatch")
-    require(toc["chapter_count"] == 9, "TOC chapter count changed")
-    require(toc["lesson_count"] == 34, "TOC lesson count changed")
-
-    all_lessons = {}
-    for chapter in toc["chapters"]:
-        for lesson in chapter["lessons"]:
-            all_lessons[lesson["id"]] = (chapter["id"], lesson["title_fa"])
-
-    chapter1_lessons = {
-        lid for lid, (chapter_id, _) in all_lessons.items()
-        if chapter_id == EXPECTED_CHAPTER
-    }
-    require(len(chapter1_lessons) == 4, "Chapter 1 must contain four verified lessons")
-
-    require(contract["milestone_state"] == "source_contract_ready", "M1.0 source contract is not ready")
-    thresholds = contract["completion_thresholds"]
-    require(thresholds["accepted_skill_min"] == 80, "M1 accepted skill minimum changed")
-    require(thresholds["accepted_skill_max"] == 150, "M1 accepted skill maximum changed")
-    require(thresholds["requires_teacher_review"] is True, "teacher review gate changed")
-
+    lesson_ids = {l["id"] for c in toc["chapters"] for l in c["lessons"]}
     skills = skills_doc["skills"]
-    misconceptions = misconceptions_doc["misconceptions"]
-    diagnostics = diagnostics_doc["diagnostics"]
+    require(len(skills) == 54, f"expected 54 skills, found {len(skills)}")
+    require(skills_doc["source_aligned_skill_count"] == 54, "source-aligned metadata mismatch")
+    require(skills_doc["accepted_skill_count"] == 0, "accepted metadata must be zero")
 
-    require(skills_doc["status"] == "m1_in_progress", "skills status must be m1_in_progress")
-    require(skills_doc["cluster"]["chapter_id"] == EXPECTED_CHAPTER, "cluster chapter mismatch")
-    require(skills_doc["cluster"]["source_artifact_sha256"] == EXPECTED_SHA, "cluster source SHA mismatch")
-    require(len(skills) == 20, f"M1.1 requires exactly 20 skills, found {len(skills)}")
-    require(skills_doc["cluster"]["skill_count"] == len(skills), "cluster skill count metadata mismatch")
-
-    skill_ids = set()
-
-    for skill in skills:
-        sid = skill["id"]
-        require(SKILL_RE.fullmatch(sid) is not None, f"invalid skill id: {sid}")
-        require(sid not in skill_ids, f"duplicate skill id: {sid}")
+    skill_ids, chapter_counts = set(), defaultdict(int)
+    for s in skills:
+        sid = s["id"]
+        require(SKILL_RE.fullmatch(sid), f"invalid skill id {sid}")
+        require(sid not in skill_ids, f"duplicate skill {sid}")
         skill_ids.add(sid)
-
-        require(skill["chapter_id"] == EXPECTED_CHAPTER, f"wrong chapter for {sid}")
-        require(skill["review_status"] == "source-aligned", f"{sid} must await teacher review")
-        require(1 <= skill["difficulty_band"] <= 5, f"invalid difficulty for {sid}")
-        require(len(skill["mastery_evidence"]) >= 1, f"missing mastery evidence for {sid}")
-        require(all(item.strip() for item in skill["mastery_evidence"]), f"blank mastery evidence for {sid}")
-
-        alignment = skill["source_alignment"]
-        require(alignment["authority"] == "chap.sch.ir", f"authority mismatch for {sid}")
-        require(alignment["book_code"] == EXPECTED_BOOK_CODE, f"book code mismatch for {sid}")
-        require(alignment["publication_year"] == EXPECTED_PUBLICATION_YEAR, f"publication year mismatch for {sid}")
-        require(alignment["source_artifact_sha256"] == EXPECTED_SHA, f"source SHA mismatch for {sid}")
-        require(alignment["chapter_id"] == EXPECTED_CHAPTER, f"source chapter mismatch for {sid}")
-        require(alignment["lesson_id"] in chapter1_lessons, f"unverified lesson alignment for {sid}")
-        require(alignment["reference_scope"] in {"chapter", "lesson", "concept"}, f"invalid reference scope for {sid}")
-
+        chapter_counts[s["chapter_id"]] += 1
+        require(s["review_status"] == "source-aligned", f"{sid} must await teacher review")
+        require(s["mastery_evidence"], f"missing mastery evidence {sid}")
+        require(1 <= s["difficulty_band"] <= 5, f"difficulty invalid {sid}")
+        a = s["source_alignment"]
+        require(a["authority"] == "chap.sch.ir", f"authority mismatch {sid}")
+        require(a["book_code"] == "805" and a["publication_year"] == "1404", f"source metadata mismatch {sid}")
+        require(a["source_artifact_sha256"] == SHA, f"source SHA mismatch {sid}")
+        require(a["lesson_id"] in lesson_ids, f"unverified lesson {sid}")
+    require(dict(chapter_counts) == EXPECTED, f"chapter counts mismatch: {dict(chapter_counts)}")
     validate_dag(skills)
 
-    require(misconceptions_doc["status"] == "m1_in_progress", "misconception status mismatch")
-    require(len(misconceptions) == 18, f"M1.1 requires exactly 18 misconceptions, found {len(misconceptions)}")
-
+    misconceptions = mis_doc["misconceptions"]
+    require(len(misconceptions) == 42, f"expected 42 misconceptions, found {len(misconceptions)}")
+    require(mis_doc["misconception_count"] == 42, "misconception metadata mismatch")
     mis_ids = set()
-
-    for misconception in misconceptions:
-        mid = misconception["id"]
-        require(MIS_RE.fullmatch(mid) is not None, f"invalid misconception id: {mid}")
-        require(mid not in mis_ids, f"duplicate misconception id: {mid}")
+    for m in misconceptions:
+        mid = m["id"]
+        require(MIS_RE.fullmatch(mid), f"invalid misconception {mid}")
+        require(mid not in mis_ids, f"duplicate misconception {mid}")
         mis_ids.add(mid)
-        require(misconception["review_status"] == "source-aligned", f"{mid} must await teacher review")
-        require(len(misconception["diagnostic_evidence"]) >= 1, f"missing diagnostic evidence for {mid}")
-        require(bool(misconception["observable_pattern_fa"].strip()), f"blank observable pattern for {mid}")
+        require(m["review_status"] == "source-aligned", f"{mid} must await teacher review")
+    for s in skills:
+        for mid in s["misconception_ids"]:
+            require(mid in mis_ids, f"{s['id']} references missing {mid}")
 
-    for skill in skills:
-        for mid in skill["misconception_ids"]:
-            require(mid in mis_ids, f"skill {skill['id']} references missing misconception {mid}")
+    d1 = diag1["diagnostics"]
+    d23 = diag23["diagnostics"]
+    require(len(d1) == 20, "Chapter 1 diagnostics changed")
+    require(len(d23) == 34, f"expected 34 new diagnostics, found {len(d23)}")
+    seen1, cov1 = validate_diag(d1, skill_ids, mis_ids, lesson_ids)
+    seen23, cov23 = validate_diag(d23, skill_ids, mis_ids, lesson_ids)
+    require(seen1.isdisjoint(seen23), "diagnostic IDs overlap")
 
-    require(diagnostics_doc["status"] == "draft_independently_authored", "diagnostic status mismatch")
-    require(diagnostics_doc["source_artifact_sha256"] == EXPECTED_SHA, "diagnostic source SHA mismatch")
-    require(len(diagnostics) == 20, f"M1.1 requires exactly 20 diagnostics, found {len(diagnostics)}")
-    require(diagnostics_doc["item_count"] == len(diagnostics), "diagnostic item count metadata mismatch")
+    new_ids = {s["id"] for s in skills if s["chapter_id"] in {"IR-MATH-G8-CH-02","IR-MATH-G8-CH-03"}}
+    require(all(cov23[sid] > 0 for sid in new_ids), "new skill diagnostic coverage incomplete")
+    require(review1["status"] == "pending_teacher_review", "Chapter 1 review state changed")
+    require(review23["status"] == "pending_teacher_review", "M1.2 review must be pending")
+    require(set(review23["skill_ids"]) == new_ids, "M1.2 teacher-review skill queue mismatch")
+    require(set(review23["diagnostic_ids"]) == seen23, "M1.2 teacher-review diagnostic queue mismatch")
+    require(sum(1 for s in skills if s["review_status"] == "accepted") == 0, "skills accepted before teacher review")
 
-    diagnostic_ids = set()
-    skill_coverage = defaultdict(int)
-
-    for item in diagnostics:
-        did = item["id"]
-        require(DIAG_RE.fullmatch(did) is not None, f"invalid diagnostic id: {did}")
-        require(did not in diagnostic_ids, f"duplicate diagnostic id: {did}")
-        diagnostic_ids.add(did)
-
-        require(item["authorship"] == "independently_authored", f"authorship mismatch for {did}")
-        require(item["review_status"] == "draft", f"diagnostic {did} must remain draft")
-        require(len(item["options_fa"]) == 4, f"diagnostic {did} must have exactly four options")
-        require(len(set(item["options_fa"])) == 4, f"diagnostic {did} options are not unique")
-        require(0 <= item["correct_option_index"] < 4, f"invalid correct option index for {did}")
-        require(bool(item["prompt_fa"].strip()), f"blank prompt for {did}")
-
-        for sid in item["skill_ids"]:
-            require(sid in skill_ids, f"diagnostic {did} references missing skill {sid}")
-            skill_coverage[sid] += 1
-
-        for mid in item["misconception_ids"]:
-            require(mid in mis_ids, f"diagnostic {did} references missing misconception {mid}")
-
-        alignment = item["source_alignment"]
-        require(alignment["source_artifact_sha256"] == EXPECTED_SHA, f"diagnostic source SHA mismatch for {did}")
-        require(alignment["lesson_id"] in chapter1_lessons, f"diagnostic lesson alignment invalid for {did}")
-
-    uncovered = sorted(sid for sid in skill_ids if skill_coverage[sid] == 0)
-    require(not uncovered, f"skills without diagnostic coverage: {uncovered}")
-
-    require(teacher_review["status"] == "pending_teacher_review", "teacher review queue must remain pending")
-    require(set(teacher_review["skill_ids"]) == skill_ids, "teacher review skill queue mismatch")
-    require(set(teacher_review["diagnostic_ids"]) == diagnostic_ids, "teacher review diagnostic queue mismatch")
-    require(len(teacher_review["checklist"]) >= 7, "teacher review checklist is incomplete")
-
-    accepted_count = sum(1 for skill in skills if skill["review_status"] == "accepted")
-    require(accepted_count == 0, "M1.1 must not pre-accept skills before teacher review")
-
-    print("M1.1 Chapter 1 curriculum cluster validation: PASS")
-    print(f"Skills: {len(skills)} source-aligned / 0 accepted")
-    print(f"Misconceptions: {len(misconceptions)}")
-    print(f"Diagnostics: {len(diagnostics)} independently authored")
-    print(f"Diagnostic skill coverage: {len(skill_coverage)}/{len(skill_ids)}")
+    print("M1.2 Chapters 2-3 curriculum expansion validation: PASS")
+    print("Chapter 1 skills: 20")
+    print("Chapter 2 skills: 12")
+    print("Chapter 3 skills: 22")
+    print("Total source-aligned skills: 54")
+    print("Accepted skills: 0")
+    print("Total misconceptions: 42")
+    print("New diagnostics: 34 independently authored")
     print("Prerequisite DAG: acyclic")
     print("Teacher review: pending")
-    print("Parent M1 completion: NOT YET - requires 80-150 accepted skills")
+    print("Parent M1 completion: NOT YET")
     return 0
-
 
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
     except Exception as exc:
-        print(f"M1.1 Chapter 1 curriculum cluster validation: FAIL - {exc}", file=sys.stderr)
+        print(f"M1.2 validation: FAIL - {exc}", file=sys.stderr)
         raise

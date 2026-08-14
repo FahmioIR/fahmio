@@ -1,8 +1,17 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "1.2.0",
   "status": "m1_in_progress",
-  "cluster_id": "IR-MATH-G8-CH01-CLUSTER-01",
-  "misconception_count": 18,
+  "misconception_count": 42,
+  "clusters": [
+    {
+      "id": "IR-MATH-G8-CH01-CLUSTER-01",
+      "misconception_count": 18
+    },
+    {
+      "id": "IR-MATH-G8-CH02-CH03-CLUSTER-01",
+      "misconception_count": 24
+    }
+  ],
   "misconceptions": [
     {
       "id": "IR-MATH-G8-MIS-001",
@@ -181,6 +190,222 @@
       "diagnostic_evidence": [
         "در a/b ÷ c/d به‌جای c/d، کسر اول را معکوس می‌کند.",
         "قاعده تقسیم را در عبارت چندمرحله‌ای با ضرب اشتباه جایگزین می‌کند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-019",
+      "title_fa": "اول دانستن عدد یک",
+      "observable_pattern_fa": "عدد یک را عدد اول در نظر می‌گیرد.",
+      "diagnostic_evidence": [
+        "عدد 1 را در فهرست اعداد اول قرار می‌دهد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-020",
+      "title_fa": "مرکب دانستن عدد دو",
+      "observable_pattern_fa": "همه عددهای زوج را مرکب می‌داند و 2 را استثنا نمی‌کند.",
+      "diagnostic_evidence": [
+        "عدد 2 را مرکب طبقه‌بندی می‌کند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-021",
+      "title_fa": "آمیختن شمارنده و مضرب",
+      "observable_pattern_fa": "شمارنده‌های یک عدد را با مضرب‌های آن اشتباه می‌گیرد.",
+      "diagnostic_evidence": [
+        "برای شمارنده‌های 12 اعدادی مانند24 می‌نویسد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-022",
+      "title_fa": "پایان دادن تجزیه در عامل مرکب",
+      "observable_pattern_fa": "نمودار درختی را با برگ مرکب پایان می‌دهد.",
+      "diagnostic_evidence": [
+        "در تجزیه یک عدد عامل مرکب را برگ نهایی می‌گذارد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-023",
+      "title_fa": "اول بودن دو عدد را شرط نسبت به هم اول بودن می‌داند",
+      "observable_pattern_fa": "دو عدد مرکب بدون عامل اول مشترک را نسبت به هم اول نمی‌داند.",
+      "diagnostic_evidence": [
+        "8 و9 را نسبت به هم اول نمی‌داند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-024",
+      "title_fa": "خط زدن خود عدد اول در غربال",
+      "observable_pattern_fa": "خود پایه اول را همراه مضرب‌های مرکب حذف می‌کند.",
+      "diagnostic_evidence": [
+        "در غربال عدد3 یا5 را خط می‌زند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-025",
+      "title_fa": "نتیجه‌گیری زودهنگام در آزمون اول بودن",
+      "observable_pattern_fa": "بدون بررسی کافی عدد را اول اعلام می‌کند.",
+      "diagnostic_evidence": [
+        "بعد از چند تقسیم محدود نتیجه قطعی می‌دهد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-026",
+      "title_fa": "حذف مرحله در دستورالعمل تشخیص",
+      "observable_pattern_fa": "یک شرط یا شاخه تصمیم را در الگوریتم رد می‌کند.",
+      "diagnostic_evidence": [
+        "مسیر نمودار تصمیم را بدون بررسی یک شرط ادامه می‌دهد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-027",
+      "title_fa": "چندضلعی دانستن شکل باز یا خمیده",
+      "observable_pattern_fa": "شکل باز یا دارای مرز خمیده را چندضلعی می‌داند.",
+      "diagnostic_evidence": [
+        "یک شکل باز را چندضلعی طبقه‌بندی می‌کند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-028",
+      "title_fa": "وابسته دانستن محدب یا مقعر بودن به جهت رسم",
+      "observable_pattern_fa": "با چرخش شکل طبقه‌بندی محدب یا مقعر را تغییر می‌دهد.",
+      "diagnostic_evidence": [
+        "یک چندضلعی مقعر چرخیده را محدب می‌نامد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-029",
+      "title_fa": "هر خط عبوری از مرکز را محور تقارن دانستن",
+      "observable_pattern_fa": "بدون آزمون انطباق، هر خط مرکزی را محور تقارن می‌داند.",
+      "diagnostic_evidence": [
+        "برای مستطیل قطر را محور تقارن اعلام می‌کند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-030",
+      "title_fa": "نیاز دانستن مرکز تقارن به محور تقارن",
+      "observable_pattern_fa": "مرکز تقارن را فقط در صورت وجود محور تقارن می‌پذیرد.",
+      "diagnostic_evidence": [
+        "آزمون چرخش180 درجه را به کار نمی‌برد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-031",
+      "title_fa": "آمیختن توازی و تعامد",
+      "observable_pattern_fa": "خط‌های موازی و عمود را با هم اشتباه می‌گیرد.",
+      "diagnostic_evidence": [
+        "زاویه90 درجه را نشانه موازی بودن می‌داند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-032",
+      "title_fa": "انتخاب نادرست زاویه‌های مساوی در خطوط موازی",
+      "observable_pattern_fa": "هر دو زاویه ظاهراً مشابه را مساوی می‌گیرد.",
+      "diagnostic_evidence": [
+        "دو زاویه غیرمتناظر را مساوی اعلام می‌کند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-033",
+      "title_fa": "یکی دانستن زاویه‌های مساوی و مکمل",
+      "observable_pattern_fa": "مکمل بودن را با برابر بودن اشتباه می‌گیرد.",
+      "diagnostic_evidence": [
+        "مکمل60 درجه را60 می‌نویسد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-034",
+      "title_fa": "وابسته دانستن متوازی‌الاضلاع به ظاهر استاندارد",
+      "observable_pattern_fa": "شکل چرخیده یا کج را متوازی‌الاضلاع نمی‌داند.",
+      "diagnostic_evidence": [
+        "تعریف را با ظاهر جایگزین می‌کند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-035",
+      "title_fa": "مستطیل را خارج از خانواده متوازی‌الاضلاع دانستن",
+      "observable_pattern_fa": "رابطه شمول مستطیل و متوازی‌الاضلاع را رد می‌کند.",
+      "diagnostic_evidence": [
+        "گزاره هر مستطیل متوازی‌الاضلاع است را نادرست می‌داند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-036",
+      "title_fa": "مربع دانستن هر لوزی",
+      "observable_pattern_fa": "برابری چهار ضلع را برای مربع بودن کافی می‌داند.",
+      "diagnostic_evidence": [
+        "لوزی غیرقائم را مربع می‌نامد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-037",
+      "title_fa": "مربع را نه مستطیل و نه لوزی دانستن",
+      "observable_pattern_fa": "مربع را دسته‌ای کاملاً جدا می‌داند.",
+      "diagnostic_evidence": [
+        "مربع را از ویژگی‌های مستطیل و لوزی حذف می‌کند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-038",
+      "title_fa": "تعمیم نادرست ویژگی قطرها",
+      "observable_pattern_fa": "ویژگی قطر یک نوع چهارضلعی را به همه تعمیم می‌دهد.",
+      "diagnostic_evidence": [
+        "برابر بودن قطرها را برای هر لوزی ادعا می‌کند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-039",
+      "title_fa": "استفاده از n×180 برای مجموع زاویه‌های داخلی",
+      "observable_pattern_fa": "به جای n-2 از n استفاده می‌کند.",
+      "diagnostic_evidence": [
+        "مجموع داخلی چهارضلعی را720 می‌نویسد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-040",
+      "title_fa": "یکی دانستن مجموع داخلی با یک زاویه منتظم",
+      "observable_pattern_fa": "مجموع زاویه‌های داخلی را اندازه یک زاویه می‌گیرد.",
+      "diagnostic_evidence": [
+        "برای شش‌ضلعی منتظم720 درجه را یک زاویه می‌داند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-041",
+      "title_fa": "وابسته دانستن مجموع زاویه‌های خارجی به تعداد ضلع‌ها",
+      "observable_pattern_fa": "مجموع زاویه‌های خارجی را متغیر با n می‌داند.",
+      "diagnostic_evidence": [
+        "برای چهارضلعی مجموع خارجی را720 می‌نویسد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-042",
+      "title_fa": "نادیده گرفتن مکمل بودن زاویه داخلی و خارجی",
+      "observable_pattern_fa": "زاویه داخلی و خارجی مجاور را مستقل می‌داند.",
+      "diagnostic_evidence": [
+        "برای داخلی120 درجه خارجی را120 می‌نویسد."
       ],
       "review_status": "source-aligned"
     }
