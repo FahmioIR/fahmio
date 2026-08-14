@@ -1,5 +1,575 @@
 {
-  "schema_version": "1.0.0",
-  "status": "blocked_no_accepted_skills",
-  "skills": []
+  "schema_version": "1.1.0",
+  "status": "m1_in_progress",
+  "cluster": {
+    "id": "IR-MATH-G8-CH01-CLUSTER-01",
+    "chapter_id": "IR-MATH-G8-CH-01",
+    "title_fa": "عددهای صحیح و گویا",
+    "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+    "skill_count": 20,
+    "review_state": "source-aligned-awaiting-teacher-review"
+  },
+  "skills": [
+    {
+      "id": "IR-MATH-G8-NUM-001",
+      "chapter_id": "IR-MATH-G8-CH-01",
+      "title_fa": "طبقه‌بندی عدد به طبیعی، صحیح و گویا",
+      "description_fa": "دانش‌آموز تشخیص می‌دهد یک عدد در کدام مجموعه‌های طبیعی، صحیح و گویا قرار می‌گیرد و رابطهٔ شمول این مجموعه‌ها را توضیح می‌دهد.",
+      "prerequisite_ids": [],
+      "mastery_evidence": [
+        "حداقل ۸ عدد با نمایش‌های متفاوت را با دقت ۸۰٪ یا بیشتر در مجموعه‌های درست طبقه‌بندی کند.",
+        "برای دست‌کم دو مورد توضیح دهد چرا هر عدد صحیح را می‌توان به صورت یک عدد گویا نوشت."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-001"
+      ],
+      "difficulty_band": 1,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-01",
+        "lesson_id": "IR-MATH-G8-CH-01-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-NUM-002",
+      "chapter_id": "IR-MATH-G8-CH-01",
+      "title_fa": "تفسیر مکان و جهت عدد صحیح روی محور",
+      "description_fa": "دانش‌آموز عدد صحیح متناظر با یک نقطه یا حرکت روی محور را تعیین و جهت مثبت و منفی را درست تفسیر می‌کند.",
+      "prerequisite_ids": [],
+      "mastery_evidence": [
+        "برای ۶ نقطه یا حرکت روی محور، عدد صحیح متناظر را با حداقل ۵ پاسخ درست تعیین کند.",
+        "در پاسخ شفاهی یا نوشتاری جهت حرکت و علامت عدد را به‌درستی توضیح دهد."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-002"
+      ],
+      "difficulty_band": 1,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-01",
+        "lesson_id": "IR-MATH-G8-CH-01-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-NUM-003",
+      "chapter_id": "IR-MATH-G8-CH-01",
+      "title_fa": "مقایسه و مرتب‌سازی عددهای صحیح",
+      "description_fa": "دانش‌آموز عددهای صحیح را با استفاده از جایگاه روی محور مقایسه و از کوچک به بزرگ یا برعکس مرتب می‌کند.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-NUM-002"
+      ],
+      "mastery_evidence": [
+        "یک مجموعه شامل دست‌کم ۷ عدد صحیح مثبت، منفی و صفر را بدون خطا مرتب کند.",
+        "برای مقایسه دو عدد منفی از استدلال مبتنی بر محور استفاده کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-003"
+      ],
+      "difficulty_band": 1,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-01",
+        "lesson_id": "IR-MATH-G8-CH-01-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-NUM-004",
+      "chapter_id": "IR-MATH-G8-CH-01",
+      "title_fa": "جمع و تفریق عددهای صحیح",
+      "description_fa": "دانش‌آموز جمع و تفریق عددهای صحیح را با حفظ علامت‌ها و تفسیر تفریق به‌عنوان تغییر مقدار به‌درستی انجام می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-NUM-003"
+      ],
+      "mastery_evidence": [
+        "از ۱۰ عبارت جمع و تفریق صحیح با ترکیب علامت‌ها دست‌کم ۸ مورد را درست محاسبه کند.",
+        "در یک نمونه خطای علامت را شناسایی و اصلاح کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-004"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-01",
+        "lesson_id": "IR-MATH-G8-CH-01-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-NUM-005",
+      "chapter_id": "IR-MATH-G8-CH-01",
+      "title_fa": "ضرب و تقسیم عددهای صحیح با تعیین علامت",
+      "description_fa": "دانش‌آموز ابتدا علامت حاصل ضرب یا تقسیم دو عدد صحیح را تعیین و سپس مقدار عددی را محاسبه می‌کند.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-NUM-001"
+      ],
+      "mastery_evidence": [
+        "در ۸ ضرب یا تقسیم با ترکیب علامت‌های مختلف حداقل ۷ پاسخ درست ارائه کند.",
+        "قاعده علامت حاصل را با یک مثال مثبت و یک مثال منفی توضیح دهد."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-005"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-01",
+        "lesson_id": "IR-MATH-G8-CH-01-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-NUM-006",
+      "chapter_id": "IR-MATH-G8-CH-01",
+      "title_fa": "محاسبه عبارت صحیح با رعایت ترتیب عملیات",
+      "description_fa": "دانش‌آموز عبارت شامل پرانتز، جمع، تفریق، ضرب و تقسیم عددهای صحیح را طبق ترتیب عملیات محاسبه می‌کند.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-NUM-004",
+        "IR-MATH-G8-NUM-005"
+      ],
+      "mastery_evidence": [
+        "در ۶ عبارت چندعملیاتی دست‌کم ۵ مورد را با مراحل روشن و ترتیب عملیات صحیح حل کند.",
+        "در یک راه‌حل نادرست، اولین مرحله‌ای را که ترتیب عملیات نقض شده مشخص کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-006",
+        "IR-MATH-G8-MIS-007"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-01",
+        "lesson_id": "IR-MATH-G8-CH-01-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-NUM-007",
+      "chapter_id": "IR-MATH-G8-CH-01",
+      "title_fa": "بازآرایی عبارت صحیح برای محاسبه کارآمد",
+      "description_fa": "دانش‌آموز با گروه‌بندی و بازآرایی مجاز جمله‌ها راهی کوتاه‌تر و قابل توضیح برای محاسبه عبارت صحیح پیدا می‌کند.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-NUM-006"
+      ],
+      "mastery_evidence": [
+        "برای دست‌کم ۳ عبارت، یک بازآرایی معتبر ارائه کند که محاسبه را ساده‌تر کند.",
+        "توضیح دهد چرا بازآرایی انتخاب‌شده مقدار عبارت را تغییر نمی‌دهد."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-007"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-01",
+        "lesson_id": "IR-MATH-G8-CH-01-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-NUM-008",
+      "chapter_id": "IR-MATH-G8-CH-01",
+      "title_fa": "تبدیل نمایش‌های متداول عدد گویا",
+      "description_fa": "دانش‌آموز بین کسر، عدد مخلوط و نمایش اعشاری متناهی در موارد مناسب تبدیل انجام می‌دهد و علامت عدد را حفظ می‌کند.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-NUM-001"
+      ],
+      "mastery_evidence": [
+        "در ۸ تبدیل میان کسر، عدد مخلوط و اعشار حداقل ۷ پاسخ درست ارائه کند.",
+        "علامت منفی را در تبدیل عدد مخلوط و کسر به‌صورت سازگار نگه دارد."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-008"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-01",
+        "lesson_id": "IR-MATH-G8-CH-01-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-NUM-009",
+      "chapter_id": "IR-MATH-G8-CH-01",
+      "title_fa": "تشخیص عدد گویا از تعریف کسری",
+      "description_fa": "دانش‌آموز تشخیص می‌دهد عددی گویاست اگر بتوان آن را به صورت a/b با a و b صحیح و b ناصفر نوشت.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-NUM-008"
+      ],
+      "mastery_evidence": [
+        "برای ۶ عدد مختلف، امکان یا نحوهٔ نمایش به صورت a/b با مخرج ناصفر را توضیح دهد.",
+        "توضیح دهد چرا مخرج صفر در تعریف عدد گویا مجاز نیست."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-001",
+        "IR-MATH-G8-MIS-009"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-01",
+        "lesson_id": "IR-MATH-G8-CH-01-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-NUM-010",
+      "chapter_id": "IR-MATH-G8-CH-01",
+      "title_fa": "ساخت و تشخیص کسرهای مساوی",
+      "description_fa": "دانش‌آموز کسرهای مساوی را با ضرب یا تقسیم هم‌زمان صورت و مخرج در عدد ناصفر تولید و تشخیص می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-NUM-008"
+      ],
+      "mastery_evidence": [
+        "برای ۵ کسر، دست‌کم دو کسر مساوی معتبر تولید کند.",
+        "در یک جفت کسر توضیح دهد چرا نسبت‌ها برابر یا نابرابرند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-010"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-01",
+        "lesson_id": "IR-MATH-G8-CH-01-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-NUM-011",
+      "chapter_id": "IR-MATH-G8-CH-01",
+      "title_fa": "نمایش عدد گویا روی محور",
+      "description_fa": "دانش‌آموز یک عدد گویای مثبت یا منفی را با تقسیم مناسب فاصله واحد روی محور مکان‌یابی می‌کند.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-NUM-002",
+        "IR-MATH-G8-NUM-008"
+      ],
+      "mastery_evidence": [
+        "۶ عدد گویای مثبت و منفی را روی محور با خطای مکانی ناچیز نمایش دهد.",
+        "برای یک کسر توضیح دهد فاصله واحد را به چند قسمت مساوی تقسیم کرده است."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-002",
+        "IR-MATH-G8-MIS-011"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-01",
+        "lesson_id": "IR-MATH-G8-CH-01-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-NUM-012",
+      "chapter_id": "IR-MATH-G8-CH-01",
+      "title_fa": "مقایسه و مرتب‌سازی عددهای گویا",
+      "description_fa": "دانش‌آموز عددهای گویای مثبت و منفی را با استفاده از محور، کسرهای هم‌مخرج یا تبدیل مناسب مقایسه و مرتب می‌کند.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-NUM-010",
+        "IR-MATH-G8-NUM-011"
+      ],
+      "mastery_evidence": [
+        "یک مجموعه ۷تایی از عددهای گویای متنوع را بدون خطا مرتب کند.",
+        "برای مقایسه دو کسر منفی استدلال معتبر ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-003",
+        "IR-MATH-G8-MIS-011"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-01",
+        "lesson_id": "IR-MATH-G8-CH-01-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-NUM-013",
+      "chapter_id": "IR-MATH-G8-CH-01",
+      "title_fa": "استدلال درباره چگالی عددهای گویا",
+      "description_fa": "دانش‌آموز توضیح می‌دهد بین هر دو عدد گویای متمایز بی‌شمار عدد گویا وجود دارد و یک یا چند نمونه میان آن دو می‌سازد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-NUM-011",
+        "IR-MATH-G8-NUM-012"
+      ],
+      "mastery_evidence": [
+        "بین دو عدد گویای داده‌شده دست‌کم سه عدد گویای متفاوت بسازد.",
+        "با یک استدلال قابل فهم توضیح دهد چرا فرایند یافتن عدد میانی را می‌توان ادامه داد."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-012"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-01",
+        "lesson_id": "IR-MATH-G8-CH-01-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-NUM-014",
+      "chapter_id": "IR-MATH-G8-CH-01",
+      "title_fa": "تبدیل تفریق عدد گویا به جمع قرینه",
+      "description_fa": "دانش‌آموز تفریق یک عدد گویا را به جمع قرینهٔ آن تبدیل می‌کند و علامت‌ها را به‌درستی مدیریت می‌کند.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-NUM-004",
+        "IR-MATH-G8-NUM-011"
+      ],
+      "mastery_evidence": [
+        "در ۸ عبارت تفریق گویا، همه را ابتدا به جمع قرینه تبدیل و دست‌کم ۷ مورد را درست ادامه دهد.",
+        "تفاوت قرینه و معکوس را در یک مثال توضیح دهد."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-004",
+        "IR-MATH-G8-MIS-013"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-01",
+        "lesson_id": "IR-MATH-G8-CH-01-LS-03",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-NUM-015",
+      "chapter_id": "IR-MATH-G8-CH-01",
+      "title_fa": "جمع و تفریق عددهای گویا با مخرج‌های متفاوت",
+      "description_fa": "دانش‌آموز برای جمع یا تفریق کسرهای گویا مخرج مشترک مناسب می‌سازد، صورت‌ها را ترکیب و نتیجه را ساده می‌کند.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-NUM-010",
+        "IR-MATH-G8-NUM-014"
+      ],
+      "mastery_evidence": [
+        "در ۸ جمع یا تفریق با مخرج‌های متفاوت حداقل ۷ پاسخ درست و ساده‌شده ارائه کند.",
+        "در یک پاسخ نادرست از نوع جمع صورت و مخرج، خطا را توضیح دهد."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-010",
+        "IR-MATH-G8-MIS-014"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-01",
+        "lesson_id": "IR-MATH-G8-CH-01-LS-03",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-NUM-016",
+      "chapter_id": "IR-MATH-G8-CH-01",
+      "title_fa": "برآورد حاصل عبارت گویا برای کنترل معقول‌بودن پاسخ",
+      "description_fa": "دانش‌آموز پیش یا پس از محاسبه دقیق، عددهای گویا را به مقادیر ساده‌تر نزدیک می‌کند تا معقول‌بودن حاصل را بررسی کند.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-NUM-012",
+        "IR-MATH-G8-NUM-015"
+      ],
+      "mastery_evidence": [
+        "برای ۴ عبارت گویا یک برآورد عددی مناسب ارائه و آن را با پاسخ دقیق مقایسه کند.",
+        "یک پاسخ نامعقول را با استناد به برآورد رد کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-015"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-01",
+        "lesson_id": "IR-MATH-G8-CH-01-LS-03",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-NUM-017",
+      "chapter_id": "IR-MATH-G8-CH-01",
+      "title_fa": "ضرب عددهای گویا با تعیین علامت و ساده‌سازی",
+      "description_fa": "دانش‌آموز علامت حاصل ضرب عددهای گویا را تعیین، صورت‌ها و مخرج‌ها را ضرب و در صورت امکان پیش یا پس از ضرب ساده‌سازی می‌کند.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-NUM-005",
+        "IR-MATH-G8-NUM-010"
+      ],
+      "mastery_evidence": [
+        "در ۸ ضرب گویا با علامت‌های مختلف حداقل ۷ پاسخ درست و ساده‌شده ارائه کند.",
+        "در یک مثال، ساده‌سازی پیش از ضرب را برای کاهش محاسبات به‌کار ببرد."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-005",
+        "IR-MATH-G8-MIS-016"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-01",
+        "lesson_id": "IR-MATH-G8-CH-01-LS-04",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-NUM-018",
+      "chapter_id": "IR-MATH-G8-CH-01",
+      "title_fa": "پیداکردن معکوس عدد گویای ناصفر",
+      "description_fa": "دانش‌آموز معکوس یک عدد گویای ناصفر را می‌سازد، حاصل ضرب عدد و معکوسش را یک می‌داند و توضیح می‌دهد صفر معکوس ندارد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-NUM-009",
+        "IR-MATH-G8-NUM-017"
+      ],
+      "mastery_evidence": [
+        "معکوس ۶ عدد گویای ناصفر با نمایش‌های مختلف را بدون خطا بنویسد.",
+        "با استدلال مبتنی بر تعریف توضیح دهد چرا صفر معکوس ندارد."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-009",
+        "IR-MATH-G8-MIS-013",
+        "IR-MATH-G8-MIS-017"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-01",
+        "lesson_id": "IR-MATH-G8-CH-01-LS-04",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-NUM-019",
+      "chapter_id": "IR-MATH-G8-CH-01",
+      "title_fa": "تقسیم عددهای گویا با ضرب در معکوس",
+      "description_fa": "دانش‌آموز تقسیم بر عدد گویای ناصفر را به ضرب در معکوس مقسوم‌علیه تبدیل و حاصل را با علامت صحیح ساده می‌کند.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-NUM-017",
+        "IR-MATH-G8-NUM-018"
+      ],
+      "mastery_evidence": [
+        "در ۸ تقسیم گویا حداقل ۷ مورد را با تبدیل صریح به ضرب در معکوس درست حل کند.",
+        "در یک نمونه توضیح دهد چرا تقسیم بر صفر مجاز نیست."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-017",
+        "IR-MATH-G8-MIS-018"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-01",
+        "lesson_id": "IR-MATH-G8-CH-01-LS-04",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-NUM-020",
+      "chapter_id": "IR-MATH-G8-CH-01",
+      "title_fa": "محاسبه عبارت چندعملیاتی شامل عددهای گویا",
+      "description_fa": "دانش‌آموز عبارت شامل جمع، تفریق، ضرب، تقسیم، پرانتز و عددهای گویای مثبت و منفی را با ترتیب عملیات و ساده‌سازی مناسب محاسبه می‌کند.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-NUM-006",
+        "IR-MATH-G8-NUM-015",
+        "IR-MATH-G8-NUM-017",
+        "IR-MATH-G8-NUM-019"
+      ],
+      "mastery_evidence": [
+        "در ۶ عبارت چندمرحله‌ای گویا دست‌کم ۵ پاسخ صحیح با مراحل قابل پیگیری ارائه کند.",
+        "پاسخ نهایی را با برآورد یا روش جایگزین از نظر معقول‌بودن کنترل کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-006",
+        "IR-MATH-G8-MIS-014",
+        "IR-MATH-G8-MIS-018"
+      ],
+      "difficulty_band": 4,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-01",
+        "lesson_id": "IR-MATH-G8-CH-01-LS-04",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    }
+  ]
 }

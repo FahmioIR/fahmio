@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Learning Twin Grade 8 Mathematics Diagnostic Item",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "skill_ids",
+    "prompt_fa",
+    "options_fa",
+    "correct_option_index",
+    "misconception_ids",
+    "source_alignment",
+    "authorship",
+    "review_status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^IR-MATH-G8-DIAG-CH[0-9]{2}-[0-9]{3}$"
+    },
+    "skill_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^IR-MATH-G8-[A-Z]{2,8}-[0-9]{3}$"
+      }
+    },
+    "prompt_fa": {
+      "type": "string",
+      "minLength": 8
+    },
+    "options_fa": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "correct_option_index": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "misconception_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^IR-MATH-G8-MIS-[0-9]{3}$"
+      }
+    },
+    "source_alignment": {
+      "type": "object"
+    },
+    "authorship": {
+      "type": "string",
+      "const": "independently_authored"
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "teacher-reviewed",
+        "accepted",
+        "rejected"
+      ]
+    }
+  }
+}
