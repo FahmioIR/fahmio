@@ -1,0 +1,12 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# pnpm 10.26+ replacement for onlyBuiltDependencies.
+# sharp is the only reviewed dependency install/build script currently required.
+allowBuilds:
+  sharp: true
+
+# Any newly introduced dependency build script must fail CI until reviewed
+# and explicitly allowlisted above.
+strictDepBuilds: true
