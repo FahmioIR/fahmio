@@ -1,0 +1,969 @@
+{
+  "schema_version": "1.0.0",
+  "status": "draft_independently_authored",
+  "cluster_ids": [
+    "IR-MATH-G8-CH02-CLUSTER-01",
+    "IR-MATH-G8-CH03-CLUSTER-01"
+  ],
+  "item_count": 34,
+  "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+  "diagnostics": [
+    {
+      "id": "IR-MATH-G8-DIAG-CH02-001",
+      "skill_ids": [
+        "IR-MATH-G8-PRI-001"
+      ],
+      "prompt_fa": "کدام عدد شمارنده 18 است؟",
+      "options_fa": [
+        "4",
+        "6",
+        "12",
+        "36"
+      ],
+      "correct_option_index": 1,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-021"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-01",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH02-002",
+      "skill_ids": [
+        "IR-MATH-G8-PRI-002"
+      ],
+      "prompt_fa": "کدام گزاره درباره عدد 1 درست است؟",
+      "options_fa": [
+        "اول است",
+        "مرکب است",
+        "نه اول است نه مرکب",
+        "هر دو"
+      ],
+      "correct_option_index": 2,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-019"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-01",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH02-003",
+      "skill_ids": [
+        "IR-MATH-G8-PRI-003"
+      ],
+      "prompt_fa": "برای رد اول بودن 21 کدام دلیل کافی است؟",
+      "options_fa": [
+        "فرد است",
+        "بر3 بخش‌پذیر است",
+        "دو رقمی است",
+        "از20 بزرگ‌تر است"
+      ],
+      "correct_option_index": 1,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-025"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-01",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH02-004",
+      "skill_ids": [
+        "IR-MATH-G8-PRI-004"
+      ],
+      "prompt_fa": "برگ‌های نهایی تجزیه 42 کدام‌اند؟",
+      "options_fa": [
+        "6 و7",
+        "2 و21",
+        "2 و3 و7",
+        "1 و42"
+      ],
+      "correct_option_index": 2,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-022"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-01",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH02-005",
+      "skill_ids": [
+        "IR-MATH-G8-PRI-005"
+      ],
+      "prompt_fa": "تجزیه اول 30 کدام است؟",
+      "options_fa": [
+        "2×3×5",
+        "3×10",
+        "5×6",
+        "2×15"
+      ],
+      "correct_option_index": 0,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-022"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-01",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH02-006",
+      "skill_ids": [
+        "IR-MATH-G8-PRI-006"
+      ],
+      "prompt_fa": "کدام دو عدد نسبت به هم اول‌اند؟",
+      "options_fa": [
+        "8 و9",
+        "6 و9",
+        "10 و15",
+        "14 و21"
+      ],
+      "correct_option_index": 0,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-023"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-01",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH02-007",
+      "skill_ids": [
+        "IR-MATH-G8-PRI-007"
+      ],
+      "prompt_fa": "برای اثبات مرکب بودن 35 کدام شاهد مناسب است؟",
+      "options_fa": [
+        "بزرگ است",
+        "فرد است",
+        "5 شمارنده آن است",
+        "دو رقمی است"
+      ],
+      "correct_option_index": 2,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-025"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-02",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH02-008",
+      "skill_ids": [
+        "IR-MATH-G8-PRI-008"
+      ],
+      "prompt_fa": "کدام نتیجه درباره49 درست است؟",
+      "options_fa": [
+        "اول چون فرد است",
+        "مرکب چون بر7 بخش‌پذیر است",
+        "اول چون بر2 بخش‌پذیر نیست",
+        "نه اول نه مرکب"
+      ],
+      "correct_option_index": 1,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-025"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-02",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH02-009",
+      "skill_ids": [
+        "IR-MATH-G8-PRI-009"
+      ],
+      "prompt_fa": "در غربال1 تا30 کدام عدد باقی می‌ماند؟",
+      "options_fa": [
+        "21",
+        "25",
+        "29",
+        "27"
+      ],
+      "correct_option_index": 2,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-024"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-02",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH02-010",
+      "skill_ids": [
+        "IR-MATH-G8-PRI-010"
+      ],
+      "prompt_fa": "چرا حذف مضرب‌های4 بعد از مضرب‌های2 تکراری است؟",
+      "options_fa": [
+        "4 اول است",
+        "همه مضرب‌های4 مضرب2 هم هستند",
+        "4 فرد است",
+        "مضرب‌های4 اول‌اند"
+      ],
+      "correct_option_index": 1,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-024"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-02",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH02-011",
+      "skill_ids": [
+        "IR-MATH-G8-PRI-011"
+      ],
+      "prompt_fa": "در نمودار تصمیم اگر یک شرط برقرار است چه می‌کنیم؟",
+      "options_fa": [
+        "شرط را حذف می‌کنیم",
+        "شاخه متناظر را دنبال می‌کنیم",
+        "تصادفی انتخاب می‌کنیم",
+        "بدون نتیجه می‌ایستیم"
+      ],
+      "correct_option_index": 1,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-026"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-02",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH02-012",
+      "skill_ids": [
+        "IR-MATH-G8-PRI-012"
+      ],
+      "prompt_fa": "کدام دلیل برای مرکب بودن77 معتبر است؟",
+      "options_fa": [
+        "بزرگ است",
+        "77=7×11",
+        "فرد است",
+        "دو رقمی است"
+      ],
+      "correct_option_index": 1,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-025",
+        "IR-MATH-G8-MIS-026"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-02",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH03-001",
+      "skill_ids": [
+        "IR-MATH-G8-GEO-001"
+      ],
+      "prompt_fa": "کدام شکل حتماً چندضلعی است؟",
+      "options_fa": [
+        "شکل باز",
+        "شکل بسته با چهار پاره‌خط",
+        "دایره",
+        "نیم‌دایره"
+      ],
+      "correct_option_index": 1,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-027"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-01",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH03-002",
+      "skill_ids": [
+        "IR-MATH-G8-GEO-002"
+      ],
+      "prompt_fa": "ویژگی یک چندضلعی مقعر چیست؟",
+      "options_fa": [
+        "همه ضلع‌ها برابر",
+        "دارای فرورفتگی",
+        "چهار ضلع دارد",
+        "محور تقارن دارد"
+      ],
+      "correct_option_index": 1,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-028"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-01",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH03-003",
+      "skill_ids": [
+        "IR-MATH-G8-GEO-003"
+      ],
+      "prompt_fa": "یک خط چه زمانی محور تقارن است؟",
+      "options_fa": [
+        "از مرکز بگذرد",
+        "دو نیمه پس از بازتاب منطبق شوند",
+        "با ضلع موازی باشد",
+        "شکل را نصف کند"
+      ],
+      "correct_option_index": 1,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-029"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-01",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH03-004",
+      "skill_ids": [
+        "IR-MATH-G8-GEO-004"
+      ],
+      "prompt_fa": "برای بررسی مرکز تقارن کدام تبدیل مناسب است؟",
+      "options_fa": [
+        "انتقال",
+        "چرخش180 درجه",
+        "چرخش90 درجه",
+        "بزرگ‌نمایی"
+      ],
+      "correct_option_index": 1,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-030"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-01",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH03-005",
+      "skill_ids": [
+        "IR-MATH-G8-GEO-005"
+      ],
+      "prompt_fa": "کدام عبارت درست است؟",
+      "options_fa": [
+        "تقارن محوری حول نقطه است",
+        "تقارن مرکزی با نیم‌دور حول نقطه سنجیده می‌شود",
+        "مرکز تقارن خط است",
+        "محور تقارن زاویه است"
+      ],
+      "correct_option_index": 1,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-029",
+        "IR-MATH-G8-MIS-030"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-01",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH03-006",
+      "skill_ids": [
+        "IR-MATH-G8-GEO-006"
+      ],
+      "prompt_fa": "دو خط با زاویه90 درجه چه رابطه‌ای دارند؟",
+      "options_fa": [
+        "موازی",
+        "عمود",
+        "منطبق",
+        "هیچ‌کدام"
+      ],
+      "correct_option_index": 1,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-031"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-02",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH03-007",
+      "skill_ids": [
+        "IR-MATH-G8-GEO-007"
+      ],
+      "prompt_fa": "زاویه متناظر با65 درجه در دو خط موازی چند درجه است؟",
+      "options_fa": [
+        "25",
+        "65",
+        "115",
+        "180"
+      ],
+      "correct_option_index": 1,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-032"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-02",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH03-008",
+      "skill_ids": [
+        "IR-MATH-G8-GEO-008"
+      ],
+      "prompt_fa": "مکمل70 درجه کدام است؟",
+      "options_fa": [
+        "20",
+        "70",
+        "110",
+        "290"
+      ],
+      "correct_option_index": 2,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-033"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-02",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH03-009",
+      "skill_ids": [
+        "IR-MATH-G8-GEO-009"
+      ],
+      "prompt_fa": "اگر زاویه‌ای120 درجه باشد مکمل آن چند درجه است؟",
+      "options_fa": [
+        "60",
+        "120",
+        "180",
+        "240"
+      ],
+      "correct_option_index": 0,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-032",
+        "IR-MATH-G8-MIS-033"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-02",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH03-010",
+      "skill_ids": [
+        "IR-MATH-G8-GEO-010"
+      ],
+      "prompt_fa": "تعریف متوازی‌الاضلاع چیست؟",
+      "options_fa": [
+        "دو جفت ضلع روبه‌رو موازی",
+        "چهار ضلع برابر",
+        "چهار زاویه قائمه",
+        "دارای قطر"
+      ],
+      "correct_option_index": 0,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-034"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-03",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH03-011",
+      "skill_ids": [
+        "IR-MATH-G8-GEO-011"
+      ],
+      "prompt_fa": "کدام گزاره درباره مستطیل درست است؟",
+      "options_fa": [
+        "متوازی‌الاضلاعی با زاویه‌های قائمه است",
+        "لوزی بدون قائمه است",
+        "ضلع موازی ندارد",
+        "اگر مربع نباشد مستطیل است"
+      ],
+      "correct_option_index": 0,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-035"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-03",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH03-012",
+      "skill_ids": [
+        "IR-MATH-G8-GEO-012"
+      ],
+      "prompt_fa": "تعریف لوزی چیست؟",
+      "options_fa": [
+        "متوازی‌الاضلاعی با چهار ضلع برابر",
+        "هر مستطیل",
+        "چهارضلعی با دو ضلع برابر",
+        "شکل بدون قطر"
+      ],
+      "correct_option_index": 0,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-036"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-03",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH03-013",
+      "skill_ids": [
+        "IR-MATH-G8-GEO-013"
+      ],
+      "prompt_fa": "کدام گزاره درباره مربع درست است؟",
+      "options_fa": [
+        "نه مستطیل نه لوزی",
+        "هم مستطیل هم لوزی",
+        "متوازی‌الاضلاع نیست",
+        "فقط لوزی است"
+      ],
+      "correct_option_index": 1,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-037"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-03",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH03-014",
+      "skill_ids": [
+        "IR-MATH-G8-GEO-014"
+      ],
+      "prompt_fa": "کدام گزاره همیشه درست است؟",
+      "options_fa": [
+        "هر لوزی مربع است",
+        "هر مربع مستطیل است",
+        "هر مستطیل لوزی است",
+        "هر متوازی‌الاضلاع مربع است"
+      ],
+      "correct_option_index": 1,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-035",
+        "IR-MATH-G8-MIS-036",
+        "IR-MATH-G8-MIS-037"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-03",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH03-015",
+      "skill_ids": [
+        "IR-MATH-G8-GEO-015"
+      ],
+      "prompt_fa": "کدام ویژگی برای هر متوازی‌الاضلاع درست است؟",
+      "options_fa": [
+        "قطرها همدیگر را نصف می‌کنند",
+        "قطرها برابرند",
+        "قطرها عمودند",
+        "همه زاویه‌ها90 درجه‌اند"
+      ],
+      "correct_option_index": 0,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-038"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-03",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH03-016",
+      "skill_ids": [
+        "IR-MATH-G8-GEO-016"
+      ],
+      "prompt_fa": "مجموع زاویه‌های داخلی پنج‌ضلعی چند درجه است؟",
+      "options_fa": [
+        "360",
+        "540",
+        "720",
+        "900"
+      ],
+      "correct_option_index": 1,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-039"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-04",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH03-017",
+      "skill_ids": [
+        "IR-MATH-G8-GEO-017"
+      ],
+      "prompt_fa": "هر زاویه داخلی شش‌ضلعی منتظم چند درجه است؟",
+      "options_fa": [
+        "60",
+        "90",
+        "120",
+        "180"
+      ],
+      "correct_option_index": 2,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-040"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-04",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH03-018",
+      "skill_ids": [
+        "IR-MATH-G8-GEO-018"
+      ],
+      "prompt_fa": "در چهارضلعی سه زاویه90،80 و100 هستند. چهارمی؟",
+      "options_fa": [
+        "80",
+        "90",
+        "100",
+        "110"
+      ],
+      "correct_option_index": 1,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-039"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-04",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH03-019",
+      "skill_ids": [
+        "IR-MATH-G8-GEO-019"
+      ],
+      "prompt_fa": "مجموع زاویه‌های خارجی هشت‌ضلعی چقدر است؟",
+      "options_fa": [
+        "180",
+        "360",
+        "720",
+        "1080"
+      ],
+      "correct_option_index": 1,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-041"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-05",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH03-020",
+      "skill_ids": [
+        "IR-MATH-G8-GEO-020"
+      ],
+      "prompt_fa": "هر زاویه خارجی هشت‌ضلعی منتظم چند درجه است؟",
+      "options_fa": [
+        "45",
+        "90",
+        "135",
+        "180"
+      ],
+      "correct_option_index": 0,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-041"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-05",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH03-021",
+      "skill_ids": [
+        "IR-MATH-G8-GEO-021"
+      ],
+      "prompt_fa": "اگر زاویه داخلی125 درجه باشد خارجی مجاور چند درجه است؟",
+      "options_fa": [
+        "45",
+        "55",
+        "125",
+        "235"
+      ],
+      "correct_option_index": 1,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-042"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-05",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    },
+    {
+      "id": "IR-MATH-G8-DIAG-CH03-022",
+      "skill_ids": [
+        "IR-MATH-G8-GEO-022"
+      ],
+      "prompt_fa": "اگر زاویه داخلی یک رأس مثلث70 درجه باشد خارجی مجاور؟",
+      "options_fa": [
+        "70",
+        "90",
+        "110",
+        "290"
+      ],
+      "correct_option_index": 2,
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-042"
+      ],
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-05",
+        "reference_scope": "concept"
+      },
+      "authorship": "independently_authored",
+      "review_status": "draft"
+    }
+  ]
+}

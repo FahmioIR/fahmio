@@ -1,14 +1,34 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "1.2.0",
   "status": "m1_in_progress",
-  "cluster": {
-    "id": "IR-MATH-G8-CH01-CLUSTER-01",
-    "chapter_id": "IR-MATH-G8-CH-01",
-    "title_fa": "عددهای صحیح و گویا",
-    "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
-    "skill_count": 20,
-    "review_state": "source-aligned-awaiting-teacher-review"
-  },
+  "source_aligned_skill_count": 54,
+  "accepted_skill_count": 0,
+  "clusters": [
+    {
+      "id": "IR-MATH-G8-CH01-CLUSTER-01",
+      "chapter_id": "IR-MATH-G8-CH-01",
+      "title_fa": "عددهای صحیح و گویا",
+      "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+      "skill_count": 20,
+      "review_state": "source-aligned-awaiting-teacher-review"
+    },
+    {
+      "id": "IR-MATH-G8-CH02-CLUSTER-01",
+      "chapter_id": "IR-MATH-G8-CH-02",
+      "title_fa": "عددهای اول",
+      "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+      "skill_count": 12,
+      "review_state": "source-aligned-awaiting-teacher-review"
+    },
+    {
+      "id": "IR-MATH-G8-CH03-CLUSTER-01",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "چندضلعی‌ها",
+      "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+      "skill_count": 22,
+      "review_state": "source-aligned-awaiting-teacher-review"
+    }
+  ],
   "skills": [
     {
       "id": "IR-MATH-G8-NUM-001",
@@ -567,6 +587,908 @@
         "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
         "chapter_id": "IR-MATH-G8-CH-01",
         "lesson_id": "IR-MATH-G8-CH-01-LS-04",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-PRI-001",
+      "chapter_id": "IR-MATH-G8-CH-02",
+      "title_fa": "یافتن شمارنده‌های یک عدد طبیعی",
+      "description_fa": "دانش‌آموز مهارت «یافتن شمارنده‌های یک عدد طبیعی» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-NUM-001"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «یافتن شمارنده‌های یک عدد طبیعی» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-021"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-PRI-002",
+      "chapter_id": "IR-MATH-G8-CH-02",
+      "title_fa": "تشخیص عدد اول، مرکب و عدد یک",
+      "description_fa": "دانش‌آموز مهارت «تشخیص عدد اول، مرکب و عدد یک» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-PRI-001"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تشخیص عدد اول، مرکب و عدد یک» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-019",
+        "IR-MATH-G8-MIS-020"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-PRI-003",
+      "chapter_id": "IR-MATH-G8-CH-02",
+      "title_fa": "استفاده از بخش‌پذیری برای یافتن شمارنده",
+      "description_fa": "دانش‌آموز مهارت «استفاده از بخش‌پذیری برای یافتن شمارنده» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-PRI-001"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «استفاده از بخش‌پذیری برای یافتن شمارنده» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-021",
+        "IR-MATH-G8-MIS-025"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-PRI-004",
+      "chapter_id": "IR-MATH-G8-CH-02",
+      "title_fa": "ساخت نمودار درختی تجزیه",
+      "description_fa": "دانش‌آموز مهارت «ساخت نمودار درختی تجزیه» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-PRI-002"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «ساخت نمودار درختی تجزیه» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-022"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-PRI-005",
+      "chapter_id": "IR-MATH-G8-CH-02",
+      "title_fa": "نوشتن تجزیه عدد مرکب به عامل‌های اول",
+      "description_fa": "دانش‌آموز مهارت «نوشتن تجزیه عدد مرکب به عامل‌های اول» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-PRI-004"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «نوشتن تجزیه عدد مرکب به عامل‌های اول» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-022"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-PRI-006",
+      "chapter_id": "IR-MATH-G8-CH-02",
+      "title_fa": "تشخیص دو عدد نسبت به هم اول",
+      "description_fa": "دانش‌آموز مهارت «تشخیص دو عدد نسبت به هم اول» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-PRI-005"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تشخیص دو عدد نسبت به هم اول» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-023"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-PRI-007",
+      "chapter_id": "IR-MATH-G8-CH-02",
+      "title_fa": "رد اول‌بودن با ارائه یک شمارنده",
+      "description_fa": "دانش‌آموز مهارت «رد اول‌بودن با ارائه یک شمارنده» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-PRI-002",
+        "IR-MATH-G8-PRI-003"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «رد اول‌بودن با ارائه یک شمارنده» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-025"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-PRI-008",
+      "chapter_id": "IR-MATH-G8-CH-02",
+      "title_fa": "آزمون اول یا مرکب بودن با تقسیم",
+      "description_fa": "دانش‌آموز مهارت «آزمون اول یا مرکب بودن با تقسیم» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-PRI-003",
+        "IR-MATH-G8-PRI-007"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «آزمون اول یا مرکب بودن با تقسیم» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-025"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-PRI-009",
+      "chapter_id": "IR-MATH-G8-CH-02",
+      "title_fa": "اجرای روش غربال در یک بازه",
+      "description_fa": "دانش‌آموز مهارت «اجرای روش غربال در یک بازه» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-PRI-002"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «اجرای روش غربال در یک بازه» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-024"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-PRI-010",
+      "chapter_id": "IR-MATH-G8-CH-02",
+      "title_fa": "تشخیص مراحل تکراری و غیرضروری در غربال",
+      "description_fa": "دانش‌آموز مهارت «تشخیص مراحل تکراری و غیرضروری در غربال» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-PRI-009"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تشخیص مراحل تکراری و غیرضروری در غربال» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-024"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-PRI-011",
+      "chapter_id": "IR-MATH-G8-CH-02",
+      "title_fa": "دنبال کردن دستورالعمل یا نمودار تشخیص اول بودن",
+      "description_fa": "دانش‌آموز مهارت «دنبال کردن دستورالعمل یا نمودار تشخیص اول بودن» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-PRI-008"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «دنبال کردن دستورالعمل یا نمودار تشخیص اول بودن» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-026"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-PRI-012",
+      "chapter_id": "IR-MATH-G8-CH-02",
+      "title_fa": "توجیه اول یا مرکب بودن با شواهد شمارنده",
+      "description_fa": "دانش‌آموز مهارت «توجیه اول یا مرکب بودن با شواهد شمارنده» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-PRI-008",
+        "IR-MATH-G8-PRI-011"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «توجیه اول یا مرکب بودن با شواهد شمارنده» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-025",
+        "IR-MATH-G8-MIS-026"
+      ],
+      "difficulty_band": 4,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-02",
+        "lesson_id": "IR-MATH-G8-CH-02-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-GEO-001",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "تشخیص چندضلعی و اجزای آن",
+      "description_fa": "دانش‌آموز مهارت «تشخیص چندضلعی و اجزای آن» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تشخیص چندضلعی و اجزای آن» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-027"
+      ],
+      "difficulty_band": 1,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-GEO-002",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "تشخیص چندضلعی محدب و مقعر",
+      "description_fa": "دانش‌آموز مهارت «تشخیص چندضلعی محدب و مقعر» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-GEO-001"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تشخیص چندضلعی محدب و مقعر» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-028"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-GEO-003",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "یافتن محورهای تقارن یک شکل",
+      "description_fa": "دانش‌آموز مهارت «یافتن محورهای تقارن یک شکل» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-GEO-001"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «یافتن محورهای تقارن یک شکل» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-029"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-GEO-004",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "بررسی وجود مرکز تقارن",
+      "description_fa": "دانش‌آموز مهارت «بررسی وجود مرکز تقارن» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-GEO-001"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «بررسی وجود مرکز تقارن» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-030"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-GEO-005",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "تمایز تقارن محوری و مرکزی",
+      "description_fa": "دانش‌آموز مهارت «تمایز تقارن محوری و مرکزی» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-GEO-003",
+        "IR-MATH-G8-GEO-004"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تمایز تقارن محوری و مرکزی» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-029",
+        "IR-MATH-G8-MIS-030"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-GEO-006",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "تشخیص توازی و تعامد دو خط",
+      "description_fa": "دانش‌آموز مهارت «تشخیص توازی و تعامد دو خط» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تشخیص توازی و تعامد دو خط» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-031"
+      ],
+      "difficulty_band": 1,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-GEO-007",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "یافتن زاویه‌های مساوی در دو خط موازی و مورب",
+      "description_fa": "دانش‌آموز مهارت «یافتن زاویه‌های مساوی در دو خط موازی و مورب» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-GEO-006"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «یافتن زاویه‌های مساوی در دو خط موازی و مورب» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-032"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-GEO-008",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "یافتن زاویه‌های مکمل در دو خط موازی و مورب",
+      "description_fa": "دانش‌آموز مهارت «یافتن زاویه‌های مکمل در دو خط موازی و مورب» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-GEO-006",
+        "IR-MATH-G8-GEO-007"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «یافتن زاویه‌های مکمل در دو خط موازی و مورب» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-033"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-GEO-009",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "حل زاویه مجهول با روابط توازی و تعامد",
+      "description_fa": "دانش‌آموز مهارت «حل زاویه مجهول با روابط توازی و تعامد» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-GEO-007",
+        "IR-MATH-G8-GEO-008"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «حل زاویه مجهول با روابط توازی و تعامد» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-032",
+        "IR-MATH-G8-MIS-033"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-GEO-010",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "تشخیص متوازی‌الاضلاع از تعریف",
+      "description_fa": "دانش‌آموز مهارت «تشخیص متوازی‌الاضلاع از تعریف» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-GEO-001",
+        "IR-MATH-G8-GEO-006"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تشخیص متوازی‌الاضلاع از تعریف» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-034"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-03",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-GEO-011",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "تشخیص مستطیل به‌عنوان متوازی‌الاضلاع با زاویه‌های قائمه",
+      "description_fa": "دانش‌آموز مهارت «تشخیص مستطیل به‌عنوان متوازی‌الاضلاع با زاویه‌های قائمه» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-GEO-010"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تشخیص مستطیل به‌عنوان متوازی‌الاضلاع با زاویه‌های قائمه» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-035"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-03",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-GEO-012",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "تشخیص لوزی به‌عنوان متوازی‌الاضلاع با ضلع‌های برابر",
+      "description_fa": "دانش‌آموز مهارت «تشخیص لوزی به‌عنوان متوازی‌الاضلاع با ضلع‌های برابر» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-GEO-010"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تشخیص لوزی به‌عنوان متوازی‌الاضلاع با ضلع‌های برابر» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-036"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-03",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-GEO-013",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "تشخیص مربع و جایگاه آن میان چهارضلعی‌ها",
+      "description_fa": "دانش‌آموز مهارت «تشخیص مربع و جایگاه آن میان چهارضلعی‌ها» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-GEO-011",
+        "IR-MATH-G8-GEO-012"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تشخیص مربع و جایگاه آن میان چهارضلعی‌ها» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-037"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-03",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-GEO-014",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "مقایسه سلسله‌مراتب و ویژگی‌های چهارضلعی‌ها",
+      "description_fa": "دانش‌آموز مهارت «مقایسه سلسله‌مراتب و ویژگی‌های چهارضلعی‌ها» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-GEO-010",
+        "IR-MATH-G8-GEO-011",
+        "IR-MATH-G8-GEO-012",
+        "IR-MATH-G8-GEO-013"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «مقایسه سلسله‌مراتب و ویژگی‌های چهارضلعی‌ها» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-035",
+        "IR-MATH-G8-MIS-036",
+        "IR-MATH-G8-MIS-037"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-03",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-GEO-015",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "استنتاج ویژگی چهارضلعی از ضلع، زاویه و قطر",
+      "description_fa": "دانش‌آموز مهارت «استنتاج ویژگی چهارضلعی از ضلع، زاویه و قطر» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-GEO-014"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «استنتاج ویژگی چهارضلعی از ضلع، زاویه و قطر» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-038"
+      ],
+      "difficulty_band": 4,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-03",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-GEO-016",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "محاسبه مجموع زاویه‌های داخلی چندضلعی",
+      "description_fa": "دانش‌آموز مهارت «محاسبه مجموع زاویه‌های داخلی چندضلعی» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-GEO-001",
+        "IR-MATH-G8-NUM-005"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «محاسبه مجموع زاویه‌های داخلی چندضلعی» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-039"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-04",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-GEO-017",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "محاسبه زاویه داخلی چندضلعی منتظم",
+      "description_fa": "دانش‌آموز مهارت «محاسبه زاویه داخلی چندضلعی منتظم» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-GEO-016"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «محاسبه زاویه داخلی چندضلعی منتظم» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-040"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-04",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-GEO-018",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "حل زاویه مجهول با مجموع زاویه‌های داخلی",
+      "description_fa": "دانش‌آموز مهارت «حل زاویه مجهول با مجموع زاویه‌های داخلی» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-GEO-016"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «حل زاویه مجهول با مجموع زاویه‌های داخلی» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-039",
+        "IR-MATH-G8-MIS-040"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-04",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-GEO-019",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "استنتاج مجموع زاویه‌های خارجی چندضلعی",
+      "description_fa": "دانش‌آموز مهارت «استنتاج مجموع زاویه‌های خارجی چندضلعی» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-GEO-016"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «استنتاج مجموع زاویه‌های خارجی چندضلعی» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-041"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-05",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-GEO-020",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "محاسبه زاویه خارجی چندضلعی منتظم",
+      "description_fa": "دانش‌آموز مهارت «محاسبه زاویه خارجی چندضلعی منتظم» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-GEO-019"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «محاسبه زاویه خارجی چندضلعی منتظم» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-041"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-05",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-GEO-021",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "استفاده از مکمل بودن زاویه داخلی و خارجی یک رأس",
+      "description_fa": "دانش‌آموز مهارت «استفاده از مکمل بودن زاویه داخلی و خارجی یک رأس» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-GEO-008",
+        "IR-MATH-G8-GEO-019"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «استفاده از مکمل بودن زاویه داخلی و خارجی یک رأس» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-042"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-05",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-GEO-022",
+      "chapter_id": "IR-MATH-G8-CH-03",
+      "title_fa": "یافتن زاویه خارجی یک رأس مثلث",
+      "description_fa": "دانش‌آموز مهارت «یافتن زاویه خارجی یک رأس مثلث» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-GEO-018",
+        "IR-MATH-G8-GEO-021"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «یافتن زاویه خارجی یک رأس مثلث» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-042"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-03",
+        "lesson_id": "IR-MATH-G8-CH-03-LS-05",
         "reference_scope": "concept"
       },
       "review_status": "source-aligned"
