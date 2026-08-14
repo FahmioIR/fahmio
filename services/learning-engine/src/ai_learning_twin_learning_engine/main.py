@@ -75,6 +75,7 @@ class CurriculumRepository:
         for name in (
             "diagnostics-ch01.json",
             "diagnostics-ch02-ch03.json",
+            "diagnostics-ch04-ch06.json",
         ):
             payload = self._read_json(name)
             diagnostics.extend(payload["diagnostics"])

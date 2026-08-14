@@ -26,8 +26,8 @@ def test_runtime_exposes_all_source_aligned_skills(client: TestClient) -> None:
 
     assert response.status_code == 200
     payload = response.json()
-    assert payload["count"] == 54
-    assert payload["total_source_aligned_skills"] == 54
+    assert payload["count"] == 98
+    assert payload["total_source_aligned_skills"] == 98
     assert payload["skills"][0]["id"] == "IR-MATH-G8-NUM-001"
     assert payload["skills"][0]["review_status"] == "source-aligned"
 
