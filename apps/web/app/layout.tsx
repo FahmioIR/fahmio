@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/vazirmatn/wght.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AI Learning Twin",
-  description: "معلم شخصی تطبیقی فارسی‌محور"
+  title: "همزاد یادگیری هوشمند | AI Learning Twin",
+  description: "محیط یادگیری تطبیقی فارسی برای ریاضی پایهٔ هشتم"
 };
 
 export default function RootLayout({

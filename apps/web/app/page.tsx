@@ -5,6 +5,8 @@ import { useEffect, useMemo, useState } from "react";
 const API_BASE =
   process.env.NEXT_PUBLIC_LEARNING_ENGINE_URL ?? "http://127.0.0.1:8000";
 
+const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+
 type Skill = {
   id: string;
   chapter_id: string;
@@ -70,6 +72,48 @@ type AttemptResponse = {
   next_skill: Skill | null;
 };
 
+function toPersianDigits(value: string | number): string {
+  return String(value).replace(/\d/g, (digit) => PERSIAN_DIGITS[Number(digit)]);
+}
+
+function toPersianText(value: string): string {
+  return toPersianDigits(value);
+}
+
+function faNumber(value: number): string {
+  return new Intl.NumberFormat("fa-IR").format(value);
+}
+
+function faPercent(value: number): string {
+  return new Intl.NumberFormat("fa-IR", {
+    style: "percent",
+    maximumFractionDigits: 0
+  }).format(value);
+}
+
+function masteryLabel(label: string): string {
+  const labels: Record<string, string> = {
+    LEARNING: "در حال یادگیری",
+    AT_RISK: "نیازمند تقویت",
+    MASTERED: "مسلط",
+    NOT_STARTED: "شروع‌نشده"
+  };
+
+  return labels[label] ?? toPersianText(label.replaceAll("_", " "));
+}
+
+function reviewLabel(status: string): string {
+  const labels: Record<string, string> = {
+    "source-aligned": "هم‌تراز با منبع",
+    source_aligned: "هم‌تراز با منبع",
+    draft: "پیش‌نویس",
+    accepted: "تأییدشده",
+    pending: "در انتظار بازبینی"
+  };
+
+  return labels[status] ?? toPersianText(status.replaceAll("_", " "));
+}
+
 async function api<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE}${path}`, {
     ...init,
@@ -85,19 +129,38 @@ async function api<T>(path: string, init?: RequestInit): Promise<T> {
     const detail =
       payload && typeof payload.detail === "string"
         ? payload.detail
-        : `HTTP ${response.status}`;
-    throw new Error(detail);
+        : `خطای ${response.status}`;
+    throw new Error(toPersianText(detail));
   }
 
   return payload as T;
 }
 
-function percent(value: number): string {
-  return `${Math.round(value * 100)}٪`;
+function MetricCard({
+  value,
+  label,
+  tone
+}: {
+  value: string;
+  label: string;
+  tone: "violet" | "emerald" | "slate";
+}) {
+  const tones = {
+    violet: "border-violet-100 bg-violet-50 text-violet-950",
+    emerald: "border-emerald-100 bg-emerald-50 text-emerald-950",
+    slate: "border-slate-200 bg-slate-950 text-white"
+  };
+
+  return (
+    <div className={`rounded-2xl border p-4 ${tones[tone]}`}>
+      <div className="text-2xl font-black leading-none">{value}</div>
+      <div className="mt-2 text-xs font-semibold opacity-70">{label}</div>
+    </div>
+  );
 }
 
 export default function Home() {
-  const [studentId, setStudentId] = useState("demo-student-001");
+  const [studentId, setStudentId] = useState("دانش‌آموز-آزمایشی-الف");
   const [skillCount, setSkillCount] = useState(0);
   const [state, setState] = useState<StudentState | null>(null);
   const [currentSkill, setCurrentSkill] = useState<Skill | null>(null);
@@ -123,7 +186,7 @@ export default function Home() {
     const normalized = targetStudentId.trim();
 
     if (!normalized) {
-      setError("شناسه دانش‌آموز نمی‌تواند خالی باشد.");
+      setError("شناسهٔ دانش‌آموز نمی‌تواند خالی باشد.");
       return;
     }
 
@@ -157,8 +220,8 @@ export default function Home() {
     } catch (caught) {
       setError(
         caught instanceof Error
-          ? caught.message
-          : "خطای ناشناخته در ارتباط با Learning Engine"
+          ? toPersianText(caught.message)
+          : "ارتباط با موتور یادگیری با خطا روبه‌رو شد."
       );
     } finally {
       setBusy(false);
@@ -195,7 +258,7 @@ export default function Home() {
     } catch (caught) {
       setError(
         caught instanceof Error
-          ? caught.message
+          ? toPersianText(caught.message)
           : "ثبت پاسخ با خطا روبه‌رو شد."
       );
     } finally {
@@ -209,6 +272,7 @@ export default function Home() {
 
   async function resetStudent() {
     const normalized = studentId.trim();
+
     if (!normalized) {
       return;
     }
@@ -225,7 +289,7 @@ export default function Home() {
     } catch (caught) {
       setError(
         caught instanceof Error
-          ? caught.message
+          ? toPersianText(caught.message)
           : "بازنشانی وضعیت با خطا روبه‌رو شد."
       );
       setBusy(false);
@@ -233,63 +297,75 @@ export default function Home() {
   }
 
   useEffect(() => {
-    void loadStudent("demo-student-001");
+    void loadStudent("دانش‌آموز-آزمایشی-الف");
   }, []);
 
+  const attemptCount = state?.attempt_count ?? 0;
+  const observedSkills = state?.mastery_records.length ?? 0;
+
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top_right,_#e0f2fe,_transparent_34%),linear-gradient(180deg,#f8fafc_0%,#eef2ff_100%)] px-4 py-8 text-slate-900 sm:px-6 lg:px-8">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6">
-        <header className="overflow-hidden rounded-3xl border border-white/80 bg-white/90 p-6 shadow-xl shadow-slate-200/60 backdrop-blur sm:p-8">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div className="space-y-3">
-              <div className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">
-                M1.2.1 · Student Runtime Demo
+    <main className="min-h-screen bg-[#f5f7fb] text-slate-950">
+      <div className="mx-auto max-w-[1380px] px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
+        <header className="rounded-[28px] border border-slate-200/80 bg-white px-5 py-5 shadow-[0_18px_60px_rgba(15,23,42,0.06)] sm:px-7 sm:py-6">
+          <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
+            <div className="max-w-3xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-violet-50 px-3 py-1.5 text-xs font-extrabold text-violet-700">
+                  نسخهٔ آزمایشی ۱٫۲٫۲
+                </span>
+                <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">
+                  ریاضی پایهٔ هشتم
+                </span>
               </div>
-              <h1 className="text-3xl font-black tracking-tight sm:text-5xl">
-                AI Learning Twin
-              </h1>
-              <p className="max-w-3xl text-base leading-8 text-slate-600 sm:text-lg">
-                اولین برش عمودی قابل‌تست: مهارت واقعی، سؤال تشخیصی، ثبت
-                تلاش، به‌روزرسانی تسلط و پیشنهاد قدم بعدی یادگیری.
-              </p>
-              <p className="text-sm text-amber-700">
-                مهارت‌ها فعلاً source-aligned هستند و بازبینی معلم هنوز
-                در انتظار است؛ این صفحه ادعای accepted بودن آن‌ها را ندارد.
+
+              <div className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <h1 className="text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
+                  همزاد یادگیری هوشمند
+                </h1>
+                <span className="text-sm font-bold tracking-wide text-slate-400">
+                  AI Learning Twin
+                </span>
+              </div>
+
+              <p className="mt-3 max-w-2xl text-sm font-medium leading-7 text-slate-600 sm:text-base sm:leading-8">
+                مسیر یادگیری هر دانش‌آموز را از روی مهارت واقعی، پاسخ تشخیصی و
+                سابقهٔ تلاش‌ها دنبال می‌کنیم تا قدم بعدی روشن و قابل توضیح باشد.
               </p>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 text-center sm:min-w-[360px]">
-              <div className="rounded-2xl bg-slate-950 p-4 text-white">
-                <div className="text-2xl font-black">{skillCount || "—"}</div>
-                <div className="mt-1 text-xs text-slate-300">مهارت واقعی</div>
-              </div>
-              <div className="rounded-2xl bg-emerald-50 p-4 text-emerald-950">
-                <div className="text-2xl font-black">
-                  {state?.attempt_count ?? 0}
-                </div>
-                <div className="mt-1 text-xs text-emerald-700">تلاش ثبت‌شده</div>
-              </div>
-              <div className="rounded-2xl bg-indigo-50 p-4 text-indigo-950">
-                <div className="text-2xl font-black">
-                  {state?.mastery_records.length ?? 0}
-                </div>
-                <div className="mt-1 text-xs text-indigo-700">مهارت مشاهده‌شده</div>
-              </div>
+            <div className="grid grid-cols-3 gap-2 sm:min-w-[390px]">
+              <MetricCard
+                value={faNumber(skillCount)}
+                label="مهارت در نقشه"
+                tone="slate"
+              />
+              <MetricCard
+                value={faNumber(attemptCount)}
+                label="تلاش ثبت‌شده"
+                tone="emerald"
+              />
+              <MetricCard
+                value={faNumber(observedSkills)}
+                label="مهارت مشاهده‌شده"
+                tone="violet"
+              />
             </div>
           </div>
         </header>
 
-        <section className="rounded-3xl border bg-white p-5 shadow-sm sm:p-6">
-          <div className="grid gap-4 lg:grid-cols-[1fr_auto_auto] lg:items-end">
-            <label className="space-y-2">
-              <span className="text-sm font-bold text-slate-700">
-                شناسه دانش‌آموز آزمایشی
+        <section className="mt-5 rounded-[24px] border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+          <div className="grid gap-3 lg:grid-cols-[1fr_auto_auto] lg:items-end">
+            <label className="block">
+              <span className="mb-2 block text-xs font-extrabold text-slate-500">
+                شناسهٔ دانش‌آموز آزمایشی
               </span>
               <input
                 value={studentId}
-                onChange={(event) => setStudentId(event.target.value)}
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-left outline-none ring-indigo-500 transition focus:ring-2"
-                dir="ltr"
+                onChange={(event) =>
+                  setStudentId(toPersianDigits(event.target.value))
+                }
+                className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-violet-400 focus:bg-white focus:ring-4 focus:ring-violet-100"
+                autoComplete="off"
               />
             </label>
 
@@ -297,7 +373,7 @@ export default function Home() {
               type="button"
               disabled={busy}
               onClick={() => void loadStudent()}
-              className="rounded-2xl bg-indigo-600 px-5 py-3 font-bold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="h-12 rounded-xl bg-violet-600 px-5 text-sm font-extrabold text-white shadow-sm transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
               بارگذاری وضعیت
             </button>
@@ -306,107 +382,133 @@ export default function Home() {
               type="button"
               disabled={busy}
               onClick={() => void resetStudent()}
-              className="rounded-2xl border border-slate-300 px-5 py-3 font-bold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+              className="h-12 rounded-xl border border-slate-200 bg-white px-5 text-sm font-extrabold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
             >
               شروع دوباره
             </button>
           </div>
 
           {error ? (
-            <div className="mt-4 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm leading-7 text-rose-800">
-              <strong>ارتباط با Learning Engine برقرار نشد:</strong>{" "}
+            <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold leading-7 text-rose-800">
               {error}
             </div>
           ) : null}
         </section>
 
-        <section className="grid gap-6 lg:grid-cols-[1.35fr_.65fr]">
-          <article className="rounded-3xl border bg-white p-5 shadow-sm sm:p-7">
+        <section className="mt-5 grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_330px]">
+          <article className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-[0_18px_60px_rgba(15,23,42,0.05)]">
             {busy && !currentSkill ? (
-              <div className="py-16 text-center text-slate-500">
-                در حال بارگذاری مسیر یادگیری…
+              <div className="flex min-h-[520px] items-center justify-center p-8 text-center text-sm font-bold text-slate-400">
+                در حال آماده‌کردن مسیر یادگیری…
               </div>
             ) : currentSkill && diagnostic ? (
-              <div className="space-y-6">
-                <div className="space-y-3">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">
-                      {currentSkill.chapter_id}
-                    </span>
-                    <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">
-                      سطح {currentSkill.difficulty_band}
-                    </span>
-                    <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700">
-                      {currentSkill.review_status}
-                    </span>
+              <>
+                <div className="border-b border-slate-100 px-5 py-5 sm:px-7">
+                  <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-full bg-violet-50 px-3 py-1 text-xs font-extrabold text-violet-700">
+                          {toPersianText(currentSkill.chapter_id)}
+                        </span>
+                        <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">
+                          سطح {faNumber(currentSkill.difficulty_band)}
+                        </span>
+                        <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700">
+                          {reviewLabel(currentSkill.review_status)}
+                        </span>
+                      </div>
+
+                      <p
+                        className="mt-5 text-xs font-bold tracking-wide text-slate-400"
+                        dir="ltr"
+                      >
+                        {toPersianText(currentSkill.id)}
+                      </p>
+                      <h2 className="mt-2 text-2xl font-black leading-10 text-slate-950 sm:text-3xl">
+                        {toPersianText(currentSkill.title_fa)}
+                      </h2>
+                    </div>
+
+                    <div className="min-w-[180px] rounded-2xl bg-slate-50 p-4">
+                      <p className="text-xs font-bold text-slate-400">
+                        تسلط فعلی
+                      </p>
+                      <p className="mt-1 text-2xl font-black text-slate-950">
+                        {currentMastery
+                          ? faPercent(currentMastery.probability)
+                          : "شروع‌نشده"}
+                      </p>
+                      {currentMastery ? (
+                        <p className="mt-1 text-xs font-bold text-violet-600">
+                          {masteryLabel(currentMastery.label)}
+                        </p>
+                      ) : null}
+                    </div>
                   </div>
 
-                  <div>
-                    <p className="text-xs font-semibold text-slate-500" dir="ltr">
-                      {currentSkill.id}
-                    </p>
-                    <h2 className="mt-2 text-2xl font-black">
-                      {currentSkill.title_fa}
-                    </h2>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2 text-xs text-slate-600">
-                    <span className="font-bold">پیش‌نیازها:</span>
+                  <div className="mt-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
+                    <span>پیش‌نیاز:</span>
                     {currentSkill.prerequisite_ids.length ? (
                       currentSkill.prerequisite_ids.map((prerequisite) => (
                         <span
                           key={prerequisite}
-                          className="rounded-lg bg-slate-100 px-2 py-1"
+                          className="rounded-lg bg-slate-100 px-2.5 py-1.5 text-slate-600"
                           dir="ltr"
                         >
-                          {prerequisite}
+                          {toPersianText(prerequisite)}
                         </span>
                       ))
                     ) : (
-                      <span>بدون پیش‌نیاز</span>
+                      <span className="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-emerald-700">
+                        بدون پیش‌نیاز
+                      </span>
                     )}
                   </div>
                 </div>
 
-                <div className="rounded-3xl bg-slate-950 p-5 text-white sm:p-6">
-                  <div className="mb-4 flex items-center justify-between gap-4">
-                    <span className="text-xs font-bold text-slate-400">
-                      سؤال تشخیصی مستقل
-                    </span>
-                    <span className="text-xs text-slate-400" dir="ltr">
-                      {diagnostic.id}
+                <div className="px-5 py-6 sm:px-7 sm:py-7">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p className="text-xs font-extrabold text-violet-600">
+                        سؤال تشخیصی
+                      </p>
+                      <h3 className="mt-2 text-xl font-black leading-9 text-slate-950 sm:text-2xl sm:leading-10">
+                        {toPersianText(diagnostic.prompt_fa)}
+                      </h3>
+                    </div>
+                    <span
+                      className="text-[11px] font-bold text-slate-400"
+                      dir="ltr"
+                    >
+                      {toPersianText(diagnostic.id)}
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-bold leading-9">
-                    {diagnostic.prompt_fa}
-                  </h3>
-
-                  <div className="mt-5 grid gap-3">
+                  <div className="mt-6 grid gap-3">
                     {diagnostic.options_fa.map((option, index) => {
                       const selected = selectedOption === index;
                       const isCorrectAnswer =
                         result?.correct_option_index === index;
                       const isWrongSelection =
-                        result &&
-                        !result.correct &&
+                        Boolean(result) &&
+                        !result?.correct &&
                         selectedOption === index;
 
                       let className =
-                        "w-full rounded-2xl border px-4 py-3 text-right transition ";
+                        "group flex w-full items-center gap-3 rounded-2xl border px-4 py-4 text-right text-sm font-bold leading-7 transition sm:text-base ";
 
                       if (result && isCorrectAnswer) {
                         className +=
-                          "border-emerald-400 bg-emerald-400/15 text-emerald-100";
+                          "border-emerald-300 bg-emerald-50 text-emerald-950";
                       } else if (isWrongSelection) {
                         className +=
-                          "border-rose-400 bg-rose-400/15 text-rose-100";
+                          "border-rose-300 bg-rose-50 text-rose-950";
                       } else if (selected) {
                         className +=
-                          "border-indigo-400 bg-indigo-400/15 text-white";
+                          "border-violet-400 bg-violet-50 text-violet-950 ring-4 ring-violet-100";
                       } else {
                         className +=
-                          "border-slate-700 bg-slate-900 text-slate-200 hover:border-slate-500";
+                          "border-slate-200 bg-white text-slate-700 hover:border-violet-200 hover:bg-violet-50/40";
                       }
 
                       return (
@@ -417,10 +519,18 @@ export default function Home() {
                           onClick={() => setSelectedOption(index)}
                           className={className}
                         >
-                          <span className="ml-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-xs font-bold">
-                            {index + 1}
+                          <span
+                            className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xs font-black ${
+                              selected || (result && isCorrectAnswer)
+                                ? "bg-violet-600 text-white"
+                                : isWrongSelection
+                                  ? "bg-rose-600 text-white"
+                                  : "bg-slate-100 text-slate-500"
+                            }`}
+                          >
+                            {faNumber(index + 1)}
                           </span>
-                          {option}
+                          <span>{toPersianText(option)}</span>
                         </button>
                       );
                     })}
@@ -431,43 +541,69 @@ export default function Home() {
                       type="button"
                       disabled={selectedOption === null || busy}
                       onClick={() => void submitAttempt()}
-                      className="mt-5 w-full rounded-2xl bg-white px-5 py-3 font-black text-slate-950 transition hover:bg-indigo-50 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="mt-6 min-h-12 w-full rounded-2xl bg-slate-950 px-5 py-3.5 text-sm font-black text-white shadow-sm transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
                     >
-                      ثبت پاسخ و به‌روزرسانی تسلط
+                      {busy ? "در حال ثبت پاسخ…" : "ثبت پاسخ"}
                     </button>
                   ) : (
-                    <div className="mt-5 space-y-4">
+                    <div className="mt-6 space-y-4">
                       <div
-                        className={`rounded-2xl p-4 ${
+                        className={`rounded-2xl border p-5 ${
                           result.correct
-                            ? "bg-emerald-400/15 text-emerald-100"
-                            : "bg-rose-400/15 text-rose-100"
+                            ? "border-emerald-200 bg-emerald-50 text-emerald-950"
+                            : "border-rose-200 bg-rose-50 text-rose-950"
                         }`}
                       >
-                        <p className="font-black">
-                          {result.correct
-                            ? "پاسخ درست بود."
-                            : "این پاسخ نیاز به بازآموزی دارد."}
-                        </p>
-                        <p className="mt-2 text-sm leading-7">
-                          احتمال تسلط:{" "}
-                          <strong>{percent(result.mastery.probability)}</strong>
-                          {" · "}
-                          وضعیت: <strong>{result.mastery.label}</strong>
-                          {" · "}
-                          تلاش روی این مهارت:{" "}
-                          <strong>{result.mastery.attempt_count}</strong>
+                        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                          <div>
+                            <p className="text-lg font-black">
+                              {result.correct
+                                ? "آفرین، پاسخ درست است."
+                                : "این بخش به تمرین بیشتری نیاز دارد."}
+                            </p>
+                            <p className="mt-1 text-sm font-semibold opacity-75">
+                              {result.correct
+                                ? "این تلاش در سابقهٔ یادگیری ثبت شد."
+                                : "سوءبرداشت احتمالی را پایین‌تر می‌بینی."}
+                            </p>
+                          </div>
+
+                          <div className="flex gap-2">
+                            <div className="rounded-xl bg-white/70 px-4 py-2">
+                              <span className="block text-[11px] font-bold opacity-60">
+                                احتمال تسلط
+                              </span>
+                              <strong className="text-lg">
+                                {faPercent(result.mastery.probability)}
+                              </strong>
+                            </div>
+                            <div className="rounded-xl bg-white/70 px-4 py-2">
+                              <span className="block text-[11px] font-bold opacity-60">
+                                تلاش روی مهارت
+                              </span>
+                              <strong className="text-lg">
+                                {faNumber(result.mastery.attempt_count)}
+                              </strong>
+                            </div>
+                          </div>
+                        </div>
+
+                        <p className="mt-4 text-xs font-extrabold">
+                          وضعیت یادگیری: {masteryLabel(result.mastery.label)}
                         </p>
                       </div>
 
                       {result.misconceptions.length ? (
-                        <div className="rounded-2xl bg-amber-300/10 p-4 text-amber-100">
-                          <p className="font-black">سوءبرداشت محتمل</p>
+                        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-950">
+                          <p className="font-black">سوءبرداشت احتمالی</p>
                           {result.misconceptions.map((item) => (
-                            <div key={item.id} className="mt-2 text-sm leading-7">
-                              <strong>{item.title_fa}</strong>
-                              <p className="text-amber-100/80">
-                                {item.observable_pattern_fa}
+                            <div
+                              key={item.id}
+                              className="mt-3 border-t border-amber-200/70 pt-3 text-sm leading-7 first:border-0 first:pt-0"
+                            >
+                              <strong>{toPersianText(item.title_fa)}</strong>
+                              <p className="mt-1 text-amber-900/75">
+                                {toPersianText(item.observable_pattern_fa)}
                               </p>
                             </div>
                           ))}
@@ -478,62 +614,123 @@ export default function Home() {
                         type="button"
                         disabled={busy}
                         onClick={() => void continueLearning()}
-                        className="w-full rounded-2xl bg-indigo-500 px-5 py-3 font-black text-white transition hover:bg-indigo-400"
+                        className="min-h-12 w-full rounded-2xl bg-violet-600 px-5 py-3.5 text-sm font-black text-white shadow-sm transition hover:bg-violet-700 disabled:opacity-50"
                       >
                         رفتن به قدم بعدی
                       </button>
                     </div>
                   )}
                 </div>
-              </div>
+              </>
             ) : (
-              <div className="py-16 text-center">
-                <h2 className="text-2xl font-black">مسیر فعلی کامل شده است.</h2>
-                <p className="mt-3 text-slate-600">
-                  در این vertical slice مهارت آماده دیگری برای پیشنهاد وجود ندارد.
-                </p>
+              <div className="flex min-h-[520px] items-center justify-center p-8 text-center">
+                <div>
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-2xl">
+                    ✓
+                  </div>
+                  <h2 className="mt-4 text-2xl font-black">
+                    مسیر فعلی کامل شده است.
+                  </h2>
+                  <p className="mt-2 text-sm font-medium leading-7 text-slate-500">
+                    در این نسخه مهارت آمادهٔ دیگری برای پیشنهاد وجود ندارد.
+                  </p>
+                </div>
               </div>
             )}
           </article>
 
           <aside className="space-y-4">
-            <div className="rounded-3xl border bg-white p-5 shadow-sm">
-              <h2 className="font-black">Student State</h2>
-              <div className="mt-4 space-y-3 text-sm">
-                <div className="flex justify-between gap-4">
-                  <span className="text-slate-500">کل تلاش‌ها</span>
-                  <strong>{state?.attempt_count ?? 0}</strong>
+            <div className="rounded-[24px] border border-slate-200 bg-white p-5 shadow-sm">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="font-black text-slate-950">وضعیت یادگیری</h2>
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_0_5px_rgba(52,211,153,0.12)]" />
+              </div>
+
+              <dl className="mt-5 space-y-4">
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-sm font-semibold text-slate-500">
+                    کل تلاش‌ها
+                  </dt>
+                  <dd className="text-lg font-black text-slate-950">
+                    {faNumber(attemptCount)}
+                  </dd>
                 </div>
-                <div className="flex justify-between gap-4">
-                  <span className="text-slate-500">مهارت‌های مشاهده‌شده</span>
-                  <strong>{state?.mastery_records.length ?? 0}</strong>
+                <div className="h-px bg-slate-100" />
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-sm font-semibold text-slate-500">
+                    مهارت‌های مشاهده‌شده
+                  </dt>
+                  <dd className="text-lg font-black text-slate-950">
+                    {faNumber(observedSkills)}
+                  </dd>
                 </div>
-                <div className="flex justify-between gap-4">
-                  <span className="text-slate-500">تسلط مهارت جاری</span>
-                  <strong>
+                <div className="h-px bg-slate-100" />
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-sm font-semibold text-slate-500">
+                    تسلط مهارت جاری
+                  </dt>
+                  <dd className="text-lg font-black text-slate-950">
                     {currentMastery
-                      ? percent(currentMastery.probability)
-                      : "شروع نشده"}
-                  </strong>
+                      ? faPercent(currentMastery.probability)
+                      : "شروع‌نشده"}
+                  </dd>
                 </div>
+              </dl>
+            </div>
+
+            <div className="rounded-[24px] border border-slate-200 bg-white p-5 shadow-sm">
+              <h2 className="font-black text-slate-950">
+                قدم بعدی چگونه انتخاب می‌شود؟
+              </h2>
+              <div className="mt-5 space-y-4">
+                {[
+                  ["۱", "تقویت ضعف", "مهارت‌های نیازمند تقویت در اولویت‌اند."],
+                  [
+                    "۲",
+                    "رعایت پیش‌نیاز",
+                    "مهارت جدید وقتی پیشنهاد می‌شود که پیش‌نیازهایش آماده باشند."
+                  ],
+                  [
+                    "۳",
+                    "حفظ سابقه",
+                    "وضعیت یادگیری بین درخواست‌ها به‌صورت محلی ذخیره می‌شود."
+                  ]
+                ].map(([number, title, description]) => (
+                  <div key={number} className="flex gap-3">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-xs font-black text-violet-700">
+                      {number}
+                    </span>
+                    <div>
+                      <p className="text-sm font-extrabold text-slate-800">
+                        {title}
+                      </p>
+                      <p className="mt-1 text-xs font-medium leading-6 text-slate-500">
+                        {description}
+                      </p>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
 
-            <div className="rounded-3xl border bg-white p-5 shadow-sm">
-              <h2 className="font-black">قدم بعدی چگونه انتخاب می‌شود؟</h2>
-              <ol className="mt-4 space-y-3 text-sm leading-7 text-slate-600">
-                <li>۱. ابتدا مهارت‌های در معرض خطر تقویت می‌شوند.</li>
-                <li>۲. سپس مهارت جدیدی انتخاب می‌شود که پیش‌نیازهایش آماده‌اند.</li>
-                <li>۳. وضعیت بین درخواست‌ها در SQLite محلی ذخیره می‌شود.</li>
-              </ol>
+            <div className="rounded-[24px] border border-amber-100 bg-amber-50/70 p-5">
+              <p className="text-xs font-extrabold text-amber-700">
+                وضعیت محتوای آموزشی
+              </p>
+              <p className="mt-2 text-sm font-bold leading-7 text-amber-950">
+                مهارت‌ها با منبع رسمی هم‌تراز شده‌اند؛ تأیید نهایی معلم هنوز
+                انجام نشده است.
+              </p>
             </div>
 
-            <div className="rounded-3xl border border-indigo-100 bg-indigo-50 p-5">
-              <h2 className="font-black text-indigo-950">مرز این نسخه</h2>
-              <p className="mt-3 text-sm leading-7 text-indigo-900/80">
-                الگوریتم تسلط هنوز baseline قطعی و قابل ممیزی است. مدل
-                کالیبره‌شده BKT/item-calibrated در M2 می‌آید؛ LLM منبع حقیقت
-                تسلط یا curriculum نیست.
+            <div className="rounded-[24px] bg-slate-950 p-5 text-white">
+              <p className="text-xs font-extrabold text-violet-300">
+                مرز این نسخه
+              </p>
+              <p className="mt-2 text-sm font-semibold leading-7 text-slate-300">
+                مدل تسلط هنوز یک خط پایهٔ شفاف و قابل ممیزی است. مدل
+                کالیبره‌شده در مرحلهٔ بعدی توسعه می‌آید و مدل زبانی منبع حقیقت
+                برنامهٔ درسی یا تسلط نیست.
               </p>
             </div>
           </aside>
