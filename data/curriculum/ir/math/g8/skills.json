@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.2.0",
+  "schema_version": "1.3.0",
   "status": "m1_in_progress",
-  "source_aligned_skill_count": 54,
+  "source_aligned_skill_count": 98,
   "accepted_skill_count": 0,
   "clusters": [
     {
@@ -26,6 +26,30 @@
       "title_fa": "چندضلعی‌ها",
       "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
       "skill_count": 22,
+      "review_state": "source-aligned-awaiting-teacher-review"
+    },
+    {
+      "id": "IR-MATH-G8-CH04-CLUSTER-01",
+      "chapter_id": "IR-MATH-G8-CH-04",
+      "title_fa": "جبر و معادله",
+      "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+      "skill_count": 16,
+      "review_state": "source-aligned-awaiting-teacher-review"
+    },
+    {
+      "id": "IR-MATH-G8-CH05-CLUSTER-01",
+      "chapter_id": "IR-MATH-G8-CH-05",
+      "title_fa": "بردار و مختصات",
+      "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+      "skill_count": 12,
+      "review_state": "source-aligned-awaiting-teacher-review"
+    },
+    {
+      "id": "IR-MATH-G8-CH06-CLUSTER-01",
+      "chapter_id": "IR-MATH-G8-CH-06",
+      "title_fa": "مثلث",
+      "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+      "skill_count": 16,
       "review_state": "source-aligned-awaiting-teacher-review"
     }
   ],
@@ -1489,6 +1513,1157 @@
         "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
         "chapter_id": "IR-MATH-G8-CH-03",
         "lesson_id": "IR-MATH-G8-CH-03-LS-05",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-ALG-001",
+      "chapter_id": "IR-MATH-G8-CH-04",
+      "title_fa": "تشخیص جمله‌های هم‌نوع",
+      "description_fa": "دانش‌آموز مهارت «تشخیص جمله‌های هم‌نوع» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تشخیص جمله‌های هم‌نوع» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-043"
+      ],
+      "difficulty_band": 1,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-04",
+        "lesson_id": "IR-MATH-G8-CH-04-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-ALG-002",
+      "chapter_id": "IR-MATH-G8-CH-04",
+      "title_fa": "جمع و تفریق جمله‌های هم‌نوع",
+      "description_fa": "دانش‌آموز مهارت «جمع و تفریق جمله‌های هم‌نوع» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-ALG-001"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «جمع و تفریق جمله‌های هم‌نوع» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-043"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-04",
+        "lesson_id": "IR-MATH-G8-CH-04-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-ALG-003",
+      "chapter_id": "IR-MATH-G8-CH-04",
+      "title_fa": "حذف پرانتز با ضریب مثبت و منفی",
+      "description_fa": "دانش‌آموز مهارت «حذف پرانتز با ضریب مثبت و منفی» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-ALG-002"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «حذف پرانتز با ضریب مثبت و منفی» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-044"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-04",
+        "lesson_id": "IR-MATH-G8-CH-04-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-ALG-004",
+      "chapter_id": "IR-MATH-G8-CH-04",
+      "title_fa": "ساده‌سازی عبارت جبری خطی",
+      "description_fa": "دانش‌آموز مهارت «ساده‌سازی عبارت جبری خطی» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-ALG-002",
+        "IR-MATH-G8-ALG-003"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «ساده‌سازی عبارت جبری خطی» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-043",
+        "IR-MATH-G8-MIS-044"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-04",
+        "lesson_id": "IR-MATH-G8-CH-04-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-ALG-005",
+      "chapter_id": "IR-MATH-G8-CH-04",
+      "title_fa": "جایگذاری مقدار متغیر در عبارت",
+      "description_fa": "دانش‌آموز مهارت «جایگذاری مقدار متغیر در عبارت» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «جایگذاری مقدار متغیر در عبارت» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-045"
+      ],
+      "difficulty_band": 1,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-04",
+        "lesson_id": "IR-MATH-G8-CH-04-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-ALG-006",
+      "chapter_id": "IR-MATH-G8-CH-04",
+      "title_fa": "رعایت ترتیب عملیات در محاسبه عبارت",
+      "description_fa": "دانش‌آموز مهارت «رعایت ترتیب عملیات در محاسبه عبارت» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-ALG-005"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «رعایت ترتیب عملیات در محاسبه عبارت» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-046"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-04",
+        "lesson_id": "IR-MATH-G8-CH-04-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-ALG-007",
+      "chapter_id": "IR-MATH-G8-CH-04",
+      "title_fa": "محاسبه عبارت برای مقدار منفی متغیر",
+      "description_fa": "دانش‌آموز مهارت «محاسبه عبارت برای مقدار منفی متغیر» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-ALG-005"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «محاسبه عبارت برای مقدار منفی متغیر» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-047"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-04",
+        "lesson_id": "IR-MATH-G8-CH-04-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-ALG-008",
+      "chapter_id": "IR-MATH-G8-CH-04",
+      "title_fa": "مقایسه مقدار دو عبارت برای ورودی داده‌شده",
+      "description_fa": "دانش‌آموز مهارت «مقایسه مقدار دو عبارت برای ورودی داده‌شده» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-ALG-006",
+        "IR-MATH-G8-ALG-007"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «مقایسه مقدار دو عبارت برای ورودی داده‌شده» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-046"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-04",
+        "lesson_id": "IR-MATH-G8-CH-04-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-ALG-009",
+      "chapter_id": "IR-MATH-G8-CH-04",
+      "title_fa": "تشخیص عامل مشترک جمله‌های جبری",
+      "description_fa": "دانش‌آموز مهارت «تشخیص عامل مشترک جمله‌های جبری» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تشخیص عامل مشترک جمله‌های جبری» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-048"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-04",
+        "lesson_id": "IR-MATH-G8-CH-04-LS-03",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-ALG-010",
+      "chapter_id": "IR-MATH-G8-CH-04",
+      "title_fa": "خارج کردن عامل مشترک عددی",
+      "description_fa": "دانش‌آموز مهارت «خارج کردن عامل مشترک عددی» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-ALG-009"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «خارج کردن عامل مشترک عددی» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-048"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-04",
+        "lesson_id": "IR-MATH-G8-CH-04-LS-03",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-ALG-011",
+      "chapter_id": "IR-MATH-G8-CH-04",
+      "title_fa": "خارج کردن عامل مشترک متغیری",
+      "description_fa": "دانش‌آموز مهارت «خارج کردن عامل مشترک متغیری» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-ALG-009"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «خارج کردن عامل مشترک متغیری» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-049"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-04",
+        "lesson_id": "IR-MATH-G8-CH-04-LS-03",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-ALG-012",
+      "chapter_id": "IR-MATH-G8-CH-04",
+      "title_fa": "بررسی صحت تجزیه با توزیع",
+      "description_fa": "دانش‌آموز مهارت «بررسی صحت تجزیه با توزیع» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-ALG-010",
+        "IR-MATH-G8-ALG-011"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «بررسی صحت تجزیه با توزیع» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-049"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-04",
+        "lesson_id": "IR-MATH-G8-CH-04-LS-03",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-ALG-013",
+      "chapter_id": "IR-MATH-G8-CH-04",
+      "title_fa": "تشخیص معادله و مجهول",
+      "description_fa": "دانش‌آموز مهارت «تشخیص معادله و مجهول» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تشخیص معادله و مجهول» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-050"
+      ],
+      "difficulty_band": 1,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-04",
+        "lesson_id": "IR-MATH-G8-CH-04-LS-04",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-ALG-014",
+      "chapter_id": "IR-MATH-G8-CH-04",
+      "title_fa": "حل معادله یک‌مرحله‌ای جمع و تفریق",
+      "description_fa": "دانش‌آموز مهارت «حل معادله یک‌مرحله‌ای جمع و تفریق» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-ALG-013"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «حل معادله یک‌مرحله‌ای جمع و تفریق» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-051"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-04",
+        "lesson_id": "IR-MATH-G8-CH-04-LS-04",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-ALG-015",
+      "chapter_id": "IR-MATH-G8-CH-04",
+      "title_fa": "حل معادله یک‌مرحله‌ای ضرب و تقسیم",
+      "description_fa": "دانش‌آموز مهارت «حل معادله یک‌مرحله‌ای ضرب و تقسیم» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-ALG-013"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «حل معادله یک‌مرحله‌ای ضرب و تقسیم» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-052"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-04",
+        "lesson_id": "IR-MATH-G8-CH-04-LS-04",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-ALG-016",
+      "chapter_id": "IR-MATH-G8-CH-04",
+      "title_fa": "حل معادله دو مرحله‌ای و بررسی پاسخ",
+      "description_fa": "دانش‌آموز مهارت «حل معادله دو مرحله‌ای و بررسی پاسخ» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-ALG-014",
+        "IR-MATH-G8-ALG-015"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «حل معادله دو مرحله‌ای و بررسی پاسخ» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-051",
+        "IR-MATH-G8-MIS-052"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-04",
+        "lesson_id": "IR-MATH-G8-CH-04-LS-04",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-VEC-001",
+      "chapter_id": "IR-MATH-G8-CH-05",
+      "title_fa": "تشخیص اندازه و جهت بردار",
+      "description_fa": "دانش‌آموز مهارت «تشخیص اندازه و جهت بردار» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تشخیص اندازه و جهت بردار» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-053"
+      ],
+      "difficulty_band": 1,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-05",
+        "lesson_id": "IR-MATH-G8-CH-05-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-VEC-002",
+      "chapter_id": "IR-MATH-G8-CH-05",
+      "title_fa": "جمع هندسی بردارها به روش سر به ته",
+      "description_fa": "دانش‌آموز مهارت «جمع هندسی بردارها به روش سر به ته» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-VEC-001"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «جمع هندسی بردارها به روش سر به ته» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-055"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-05",
+        "lesson_id": "IR-MATH-G8-CH-05-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-VEC-003",
+      "chapter_id": "IR-MATH-G8-CH-05",
+      "title_fa": "جمع مؤلفه‌ای دو بردار",
+      "description_fa": "دانش‌آموز مهارت «جمع مؤلفه‌ای دو بردار» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-VEC-001"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «جمع مؤلفه‌ای دو بردار» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-054",
+        "IR-MATH-G8-MIS-056"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-05",
+        "lesson_id": "IR-MATH-G8-CH-05-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-VEC-004",
+      "chapter_id": "IR-MATH-G8-CH-05",
+      "title_fa": "شناخت بردار صفر و قرینه جمعی",
+      "description_fa": "دانش‌آموز مهارت «شناخت بردار صفر و قرینه جمعی» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-VEC-003"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «شناخت بردار صفر و قرینه جمعی» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-057"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-05",
+        "lesson_id": "IR-MATH-G8-CH-05-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-VEC-005",
+      "chapter_id": "IR-MATH-G8-CH-05",
+      "title_fa": "تعیین اثر ضریب مثبت بر بردار",
+      "description_fa": "دانش‌آموز مهارت «تعیین اثر ضریب مثبت بر بردار» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-VEC-001"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تعیین اثر ضریب مثبت بر بردار» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-053"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-05",
+        "lesson_id": "IR-MATH-G8-CH-05-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-VEC-006",
+      "chapter_id": "IR-MATH-G8-CH-05",
+      "title_fa": "تعیین اثر ضریب منفی بر جهت بردار",
+      "description_fa": "دانش‌آموز مهارت «تعیین اثر ضریب منفی بر جهت بردار» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-VEC-005"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تعیین اثر ضریب منفی بر جهت بردار» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-058"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-05",
+        "lesson_id": "IR-MATH-G8-CH-05-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-VEC-007",
+      "chapter_id": "IR-MATH-G8-CH-05",
+      "title_fa": "ضرب عدد در مؤلفه‌های بردار",
+      "description_fa": "دانش‌آموز مهارت «ضرب عدد در مؤلفه‌های بردار» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-VEC-003",
+        "IR-MATH-G8-VEC-005"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «ضرب عدد در مؤلفه‌های بردار» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-059"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-05",
+        "lesson_id": "IR-MATH-G8-CH-05-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-VEC-008",
+      "chapter_id": "IR-MATH-G8-CH-05",
+      "title_fa": "ترکیب ضرب عدد و جمع بردارها",
+      "description_fa": "دانش‌آموز مهارت «ترکیب ضرب عدد و جمع بردارها» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-VEC-003",
+        "IR-MATH-G8-VEC-007"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «ترکیب ضرب عدد و جمع بردارها» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-056",
+        "IR-MATH-G8-MIS-059"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-05",
+        "lesson_id": "IR-MATH-G8-CH-05-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-VEC-009",
+      "chapter_id": "IR-MATH-G8-CH-05",
+      "title_fa": "شناخت بردارهای واحد مختصات",
+      "description_fa": "دانش‌آموز مهارت «شناخت بردارهای واحد مختصات» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «شناخت بردارهای واحد مختصات» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-060"
+      ],
+      "difficulty_band": 1,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-05",
+        "lesson_id": "IR-MATH-G8-CH-05-LS-03",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-VEC-010",
+      "chapter_id": "IR-MATH-G8-CH-05",
+      "title_fa": "نمایش بردار با مؤلفه‌های مختصاتی",
+      "description_fa": "دانش‌آموز مهارت «نمایش بردار با مؤلفه‌های مختصاتی» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-VEC-009"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «نمایش بردار با مؤلفه‌های مختصاتی» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-054",
+        "IR-MATH-G8-MIS-060"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-05",
+        "lesson_id": "IR-MATH-G8-CH-05-LS-03",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-VEC-011",
+      "chapter_id": "IR-MATH-G8-CH-05",
+      "title_fa": "یافتن بردار بین دو نقطه مختصاتی",
+      "description_fa": "دانش‌آموز مهارت «یافتن بردار بین دو نقطه مختصاتی» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-VEC-010"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «یافتن بردار بین دو نقطه مختصاتی» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-061"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-05",
+        "lesson_id": "IR-MATH-G8-CH-05-LS-03",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-VEC-012",
+      "chapter_id": "IR-MATH-G8-CH-05",
+      "title_fa": "جابه‌جایی نقطه با بردار و یافتن مختصات مقصد",
+      "description_fa": "دانش‌آموز مهارت «جابه‌جایی نقطه با بردار و یافتن مختصات مقصد» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-VEC-010",
+        "IR-MATH-G8-VEC-011"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «جابه‌جایی نقطه با بردار و یافتن مختصات مقصد» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-062"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-05",
+        "lesson_id": "IR-MATH-G8-CH-05-LS-03",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-TRI-001",
+      "chapter_id": "IR-MATH-G8-CH-06",
+      "title_fa": "تشخیص وتر در مثلث قائم‌الزاویه",
+      "description_fa": "دانش‌آموز مهارت «تشخیص وتر در مثلث قائم‌الزاویه» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تشخیص وتر در مثلث قائم‌الزاویه» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-063"
+      ],
+      "difficulty_band": 1,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-06",
+        "lesson_id": "IR-MATH-G8-CH-06-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-TRI-002",
+      "chapter_id": "IR-MATH-G8-CH-06",
+      "title_fa": "محاسبه وتر با رابطه فیثاغورس",
+      "description_fa": "دانش‌آموز مهارت «محاسبه وتر با رابطه فیثاغورس» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-TRI-001"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «محاسبه وتر با رابطه فیثاغورس» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-064",
+        "IR-MATH-G8-MIS-065"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-06",
+        "lesson_id": "IR-MATH-G8-CH-06-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-TRI-003",
+      "chapter_id": "IR-MATH-G8-CH-06",
+      "title_fa": "محاسبه ضلع قائم مجهول با فیثاغورس",
+      "description_fa": "دانش‌آموز مهارت «محاسبه ضلع قائم مجهول با فیثاغورس» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-TRI-002"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «محاسبه ضلع قائم مجهول با فیثاغورس» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-064",
+        "IR-MATH-G8-MIS-065"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-06",
+        "lesson_id": "IR-MATH-G8-CH-06-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-TRI-004",
+      "chapter_id": "IR-MATH-G8-CH-06",
+      "title_fa": "بررسی قائم بودن مثلث با عکس فیثاغورس",
+      "description_fa": "دانش‌آموز مهارت «بررسی قائم بودن مثلث با عکس فیثاغورس» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-TRI-002"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «بررسی قائم بودن مثلث با عکس فیثاغورس» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-066"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-06",
+        "lesson_id": "IR-MATH-G8-CH-06-LS-01",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-TRI-005",
+      "chapter_id": "IR-MATH-G8-CH-06",
+      "title_fa": "تشخیص مفهوم همنهشتی شکل‌ها",
+      "description_fa": "دانش‌آموز مهارت «تشخیص مفهوم همنهشتی شکل‌ها» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تشخیص مفهوم همنهشتی شکل‌ها» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-067"
+      ],
+      "difficulty_band": 1,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-06",
+        "lesson_id": "IR-MATH-G8-CH-06-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-TRI-006",
+      "chapter_id": "IR-MATH-G8-CH-06",
+      "title_fa": "تعیین رأس‌ها و ضلع‌های متناظر در شکل‌های همنهشت",
+      "description_fa": "دانش‌آموز مهارت «تعیین رأس‌ها و ضلع‌های متناظر در شکل‌های همنهشت» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-TRI-005"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تعیین رأس‌ها و ضلع‌های متناظر در شکل‌های همنهشت» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-068"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-06",
+        "lesson_id": "IR-MATH-G8-CH-06-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-TRI-007",
+      "chapter_id": "IR-MATH-G8-CH-06",
+      "title_fa": "تشخیص تبدیل‌های حفظ‌کننده همنهشتی",
+      "description_fa": "دانش‌آموز مهارت «تشخیص تبدیل‌های حفظ‌کننده همنهشتی» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-TRI-005"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تشخیص تبدیل‌های حفظ‌کننده همنهشتی» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-067"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-06",
+        "lesson_id": "IR-MATH-G8-CH-06-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-TRI-008",
+      "chapter_id": "IR-MATH-G8-CH-06",
+      "title_fa": "استنتاج برابری اجزای متناظر از همنهشتی",
+      "description_fa": "دانش‌آموز مهارت «استنتاج برابری اجزای متناظر از همنهشتی» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-TRI-006"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «استنتاج برابری اجزای متناظر از همنهشتی» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-068"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-06",
+        "lesson_id": "IR-MATH-G8-CH-06-LS-02",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-TRI-009",
+      "chapter_id": "IR-MATH-G8-CH-06",
+      "title_fa": "تشخیص معیار ضلع-ضلع-ضلع",
+      "description_fa": "دانش‌آموز مهارت «تشخیص معیار ضلع-ضلع-ضلع» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-TRI-005"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تشخیص معیار ضلع-ضلع-ضلع» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-069"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-06",
+        "lesson_id": "IR-MATH-G8-CH-06-LS-03",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-TRI-010",
+      "chapter_id": "IR-MATH-G8-CH-06",
+      "title_fa": "تشخیص معیار ضلع-زاویه-ضلع",
+      "description_fa": "دانش‌آموز مهارت «تشخیص معیار ضلع-زاویه-ضلع» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-TRI-005"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تشخیص معیار ضلع-زاویه-ضلع» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-070"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-06",
+        "lesson_id": "IR-MATH-G8-CH-06-LS-03",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-TRI-011",
+      "chapter_id": "IR-MATH-G8-CH-06",
+      "title_fa": "تشخیص معیار زاویه-ضلع-زاویه",
+      "description_fa": "دانش‌آموز مهارت «تشخیص معیار زاویه-ضلع-زاویه» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-TRI-005"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تشخیص معیار زاویه-ضلع-زاویه» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-071"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-06",
+        "lesson_id": "IR-MATH-G8-CH-06-LS-03",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-TRI-012",
+      "chapter_id": "IR-MATH-G8-CH-06",
+      "title_fa": "یافتن مقدار مجهول با استفاده از همنهشتی مثلث‌ها",
+      "description_fa": "دانش‌آموز مهارت «یافتن مقدار مجهول با استفاده از همنهشتی مثلث‌ها» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-TRI-006",
+        "IR-MATH-G8-TRI-009",
+        "IR-MATH-G8-TRI-010",
+        "IR-MATH-G8-TRI-011"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «یافتن مقدار مجهول با استفاده از همنهشتی مثلث‌ها» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-068"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-06",
+        "lesson_id": "IR-MATH-G8-CH-06-LS-03",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-TRI-013",
+      "chapter_id": "IR-MATH-G8-CH-06",
+      "title_fa": "تشخیص وتر و ضلع‌های قائم در دو مثلث قائم‌الزاویه",
+      "description_fa": "دانش‌آموز مهارت «تشخیص وتر و ضلع‌های قائم در دو مثلث قائم‌الزاویه» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-TRI-001",
+        "IR-MATH-G8-TRI-006"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «تشخیص وتر و ضلع‌های قائم در دو مثلث قائم‌الزاویه» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-063",
+        "IR-MATH-G8-MIS-068"
+      ],
+      "difficulty_band": 2,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-06",
+        "lesson_id": "IR-MATH-G8-CH-06-LS-04",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-TRI-014",
+      "chapter_id": "IR-MATH-G8-CH-06",
+      "title_fa": "به‌کارگیری معیار وتر و یک ضلع برای همنهشتی",
+      "description_fa": "دانش‌آموز مهارت «به‌کارگیری معیار وتر و یک ضلع برای همنهشتی» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-TRI-013"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «به‌کارگیری معیار وتر و یک ضلع برای همنهشتی» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-072"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-06",
+        "lesson_id": "IR-MATH-G8-CH-06-LS-04",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-TRI-015",
+      "chapter_id": "IR-MATH-G8-CH-06",
+      "title_fa": "به‌کارگیری معیارهای عمومی همنهشتی در مثلث قائم",
+      "description_fa": "دانش‌آموز مهارت «به‌کارگیری معیارهای عمومی همنهشتی در مثلث قائم» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-TRI-010",
+        "IR-MATH-G8-TRI-011",
+        "IR-MATH-G8-TRI-013"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «به‌کارگیری معیارهای عمومی همنهشتی در مثلث قائم» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-072"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-06",
+        "lesson_id": "IR-MATH-G8-CH-06-LS-04",
+        "reference_scope": "concept"
+      },
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-TRI-016",
+      "chapter_id": "IR-MATH-G8-CH-06",
+      "title_fa": "حل مسئله با همنهشتی مثلث‌های قائم‌الزاویه",
+      "description_fa": "دانش‌آموز مهارت «حل مسئله با همنهشتی مثلث‌های قائم‌الزاویه» را در مسئله‌های متناسب با این درس به‌درستی اجرا می‌کند و روش خود را توضیح می‌دهد.",
+      "prerequisite_ids": [
+        "IR-MATH-G8-TRI-014",
+        "IR-MATH-G8-TRI-015"
+      ],
+      "mastery_evidence": [
+        "در دست‌کم ۴ مسئله مرتبط با «حل مسئله با همنهشتی مثلث‌های قائم‌الزاویه» حداقل ۳ پاسخ درست همراه با مراحل قابل بررسی ارائه کند."
+      ],
+      "misconception_ids": [
+        "IR-MATH-G8-MIS-068",
+        "IR-MATH-G8-MIS-072"
+      ],
+      "difficulty_band": 3,
+      "source_alignment": {
+        "authority": "chap.sch.ir",
+        "book_code": "805",
+        "publication_year": "1404",
+        "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+        "chapter_id": "IR-MATH-G8-CH-06",
+        "lesson_id": "IR-MATH-G8-CH-06-LS-04",
         "reference_scope": "concept"
       },
       "review_status": "source-aligned"

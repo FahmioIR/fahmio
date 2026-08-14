@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.2.0",
+  "schema_version": "1.3.0",
   "status": "m1_in_progress",
-  "misconception_count": 42,
+  "misconception_count": 72,
   "clusters": [
     {
       "id": "IR-MATH-G8-CH01-CLUSTER-01",
@@ -10,6 +10,18 @@
     {
       "id": "IR-MATH-G8-CH02-CH03-CLUSTER-01",
       "misconception_count": 24
+    },
+    {
+      "id": "IR-MATH-G8-CH04-CLUSTER-01",
+      "misconception_count": 10
+    },
+    {
+      "id": "IR-MATH-G8-CH05-CLUSTER-01",
+      "misconception_count": 10
+    },
+    {
+      "id": "IR-MATH-G8-CH06-CLUSTER-01",
+      "misconception_count": 10
     }
   ],
   "misconceptions": [
@@ -406,6 +418,276 @@
       "observable_pattern_fa": "زاویه داخلی و خارجی مجاور را مستقل می‌داند.",
       "diagnostic_evidence": [
         "برای داخلی120 درجه خارجی را120 می‌نویسد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-043",
+      "title_fa": "جمع جمله‌های ناهم‌نوع",
+      "observable_pattern_fa": "جمله‌های ناهم‌نوع مانند 3x و 2 را مستقیماً با هم جمع می‌کند.",
+      "diagnostic_evidence": [
+        "در ساده‌سازی 3x+2x+4، عدد ثابت را نیز ضریب x در نظر می‌گیرد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-044",
+      "title_fa": "خطای علامت در حذف پرانتز",
+      "observable_pattern_fa": "هنگام وجود علامت منفی پیش از پرانتز، علامت همه جمله‌های داخل پرانتز را تغییر نمی‌دهد.",
+      "diagnostic_evidence": [
+        "در -(x-3) فقط علامت x را عوض می‌کند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-045",
+      "title_fa": "جایگذاری ناقص متغیر",
+      "observable_pattern_fa": "در محاسبه مقدار عبارت، بعضی رخدادهای متغیر را جایگذاری نمی‌کند.",
+      "diagnostic_evidence": [
+        "برای 2x+x و x=3 فقط یکی از xها را جایگذاری می‌کند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-046",
+      "title_fa": "بی‌توجهی به ترتیب عملیات",
+      "observable_pattern_fa": "در محاسبه عبارت جبری، جمع را پیش از ضرب انجام می‌دهد.",
+      "diagnostic_evidence": [
+        "برای 2x+3 با x=4 ابتدا 4+3 را محاسبه می‌کند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-047",
+      "title_fa": "خطای جایگذاری عدد منفی",
+      "observable_pattern_fa": "عدد منفی را بدون پرانتز جایگذاری می‌کند و علامت‌ها را اشتباه به‌کار می‌برد.",
+      "diagnostic_evidence": [
+        "برای x^2 و x=-3 مقدار را -9 می‌نویسد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-048",
+      "title_fa": "عامل مشترک ناقص",
+      "observable_pattern_fa": "تنها بخشی از عامل مشترک را خارج می‌کند.",
+      "diagnostic_evidence": [
+        "در 6x+9 به‌جای 3، عامل مشترک نامناسبی انتخاب می‌کند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-049",
+      "title_fa": "خارج کردن عامل غیرمشترک",
+      "observable_pattern_fa": "عاملی را از پرانتز خارج می‌کند که در همه جمله‌ها وجود ندارد.",
+      "diagnostic_evidence": [
+        "در 2x+3، x را عامل مشترک فرض می‌کند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-050",
+      "title_fa": "یکسان دانستن عبارت و معادله",
+      "observable_pattern_fa": "هر عبارت دارای متغیر را معادله می‌داند.",
+      "diagnostic_evidence": [
+        "3x+2 را بدون علامت مساوی معادله می‌نامد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-051",
+      "title_fa": "عمل نامتوازن روی دو طرف معادله",
+      "observable_pattern_fa": "عمل جبری را فقط روی یک طرف معادله انجام می‌دهد.",
+      "diagnostic_evidence": [
+        "در x+4=9 فقط از سمت چپ 4 کم می‌کند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-052",
+      "title_fa": "عمل معکوس نادرست در معادله",
+      "observable_pattern_fa": "برای حذف ضریب یا ثابت از عمل معکوس درست استفاده نمی‌کند.",
+      "diagnostic_evidence": [
+        "برای 3x=12 به‌جای تقسیم بر 3، عدد 3 را کم می‌کند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-053",
+      "title_fa": "نادیده گرفتن جهت بردار",
+      "observable_pattern_fa": "بردار را فقط با طول آن می‌شناسد و جهت را نادیده می‌گیرد.",
+      "diagnostic_evidence": [
+        "دو بردار هم‌اندازه با جهت مخالف را برابر می‌داند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-054",
+      "title_fa": "جابجایی مؤلفه‌های بردار",
+      "observable_pattern_fa": "مؤلفه افقی و عمودی را با هم جابه‌جا می‌کند.",
+      "diagnostic_evidence": [
+        "بردار (2,3) را به‌صورت 3 واحد افقی و 2 واحد عمودی تفسیر می‌کند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-055",
+      "title_fa": "جمع بردارها از مبدأ مشترک بدون برآیند",
+      "observable_pattern_fa": "در روش هندسی، سر بردار اول را به ابتدای بردار دوم وصل نمی‌کند.",
+      "diagnostic_evidence": [
+        "برای جمع دو بردار فقط آن‌ها را کنار هم رسم می‌کند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-056",
+      "title_fa": "خطای علامت در جمع مؤلفه‌ای",
+      "observable_pattern_fa": "در جمع مؤلفه‌های منفی، علامت را از دست می‌دهد.",
+      "diagnostic_evidence": [
+        "در (2,-1)+(1,-3) مؤلفه دوم را مثبت می‌نویسد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-057",
+      "title_fa": "برداشت نادرست از بردار صفر",
+      "observable_pattern_fa": "بردار صفر را برداری با طول غیرصفر یا جهت مشخص می‌داند.",
+      "diagnostic_evidence": [
+        "(0,0) را دارای جهت مستقل در نظر می‌گیرد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-058",
+      "title_fa": "اثر نادرست ضریب منفی بر بردار",
+      "observable_pattern_fa": "ضریب منفی را فقط تغییر طول می‌داند و جهت را عوض نمی‌کند.",
+      "diagnostic_evidence": [
+        "-2v را هم‌جهت با v رسم می‌کند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-059",
+      "title_fa": "ضرب اسکالر در یک مؤلفه",
+      "observable_pattern_fa": "ضریب را فقط در یکی از مؤلفه‌های بردار ضرب می‌کند.",
+      "diagnostic_evidence": [
+        "3(2,-1) را (6,-1) می‌نویسد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-060",
+      "title_fa": "جابجایی بردارهای واحد مختصات",
+      "observable_pattern_fa": "بردار واحد محور x و محور y را جابه‌جا می‌کند.",
+      "diagnostic_evidence": [
+        "i را بردار عمودی در نظر می‌گیرد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-061",
+      "title_fa": "برعکس گرفتن بردار بین دو نقطه",
+      "observable_pattern_fa": "برای بردار AB مختصات A-B را به‌جای B-A حساب می‌کند.",
+      "diagnostic_evidence": [
+        "بردار از A به B را با جهت مخالف می‌نویسد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-062",
+      "title_fa": "خطای علامت در انتقال نقطه",
+      "observable_pattern_fa": "برای جابه‌جایی نقطه با بردار، مؤلفه‌ها را کم می‌کند یا علامت را نادرست اعمال می‌کند.",
+      "diagnostic_evidence": [
+        "برای انتقال با (2,-1)، هر دو مؤلفه را اضافه می‌کند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-063",
+      "title_fa": "تشخیص نادرست وتر",
+      "observable_pattern_fa": "در مثلث قائم‌الزاویه، ضلع مجاور زاویه قائم را وتر می‌داند.",
+      "diagnostic_evidence": [
+        "ضلع مقابل زاویه 90 درجه را تشخیص نمی‌دهد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-064",
+      "title_fa": "فرمول نادرست فیثاغورس",
+      "observable_pattern_fa": "مربع وتر را برابر تفاضل مربع دو ضلع قائم می‌داند.",
+      "diagnostic_evidence": [
+        "برای اضلاع قائم 3 و 4، c^2 را 16-9 می‌نویسد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-065",
+      "title_fa": "فراموش کردن جذر در فیثاغورس",
+      "observable_pattern_fa": "پس از یافتن مربع طول، همان مقدار را به‌عنوان طول گزارش می‌کند.",
+      "diagnostic_evidence": [
+        "اگر c^2=25 باشد، c را 25 می‌نویسد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-066",
+      "title_fa": "کاربرد نادرست عکس فیثاغورس",
+      "observable_pattern_fa": "بدون بررسی بزرگ‌ترین ضلع یا برابری مربع‌ها، مثلث را قائم می‌داند.",
+      "diagnostic_evidence": [
+        "هر سه‌تایی عددی را اضلاع مثلث قائم فرض می‌کند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-067",
+      "title_fa": "یکسان دانستن همنهشتی و تشابه",
+      "observable_pattern_fa": "شکل‌های هم‌شکل با اندازه متفاوت را همنهشت می‌داند.",
+      "diagnostic_evidence": [
+        "دو مثلث مشابه با ضریب مقیاس 2 را همنهشت می‌نامد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-068",
+      "title_fa": "تطبیق نادرست اجزای متناظر",
+      "observable_pattern_fa": "رأس‌ها یا ضلع‌های متناظر دو شکل همنهشت را بر اساس جایگاه ظاهری تطبیق می‌دهد.",
+      "diagnostic_evidence": [
+        "پس از دوران شکل، ضلع متناظر را اشتباه انتخاب می‌کند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-069",
+      "title_fa": "داده ناکافی برای ضلع-ضلع-ضلع",
+      "observable_pattern_fa": "برابری دو ضلع را برای همنهشتی به روش SSS کافی می‌داند.",
+      "diagnostic_evidence": [
+        "با دو جفت ضلع برابر نتیجه همنهشتی می‌گیرد."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-070",
+      "title_fa": "زاویه غیرمحصور در ضلع-زاویه-ضلع",
+      "observable_pattern_fa": "در معیار SAS زاویه‌ای غیر از زاویه بین دو ضلع معلوم را به کار می‌برد.",
+      "diagnostic_evidence": [
+        "دو ضلع و یک زاویه نامرتبط را برای همنهشتی کافی می‌داند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-071",
+      "title_fa": "تطبیق نادرست در زاویه-ضلع-زاویه",
+      "observable_pattern_fa": "در معیار ASA ضلع بین دو زاویه متناظر را اشتباه انتخاب می‌کند.",
+      "diagnostic_evidence": [
+        "دو زاویه و یک ضلع نامتناظر را کافی می‌داند."
+      ],
+      "review_status": "source-aligned"
+    },
+    {
+      "id": "IR-MATH-G8-MIS-072",
+      "title_fa": "داده ناکافی در مثلث قائم‌الزاویه",
+      "observable_pattern_fa": "قائم بودن دو مثلث را به‌تنهایی برای همنهشتی کافی می‌داند.",
+      "diagnostic_evidence": [
+        "بدون برابری ضلع یا داده تکمیلی، دو مثلث قائم را همنهشت می‌داند."
       ],
       "review_status": "source-aligned"
     }
