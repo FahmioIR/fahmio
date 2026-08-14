@@ -1,21 +1,45 @@
 {
-  "schema_version": "1.0.0",
-  "authority": "Iran Ministry of Education — Organization for Educational Research and Planning",
+  "schema_version": "1.1.0",
+  "authority": "Iran Ministry of Education - Organization for Educational Research and Planning",
   "authority_portal": "chap.sch.ir",
   "subject": "mathematics",
   "grade": 8,
   "locale": "fa-IR",
-  "source_status": "tls_certificate_expired",
+  "source_status": "offline_official_artifact_verified",
+  "source_acceptance_mode": "hash_locked_offline_official_artifact",
   "live_verified": false,
+  "offline_artifact_verified": true,
+  "live_portal_transport_status": "tls_certificate_expired",
+  "live_transport_verification_pending": true,
   "candidate_page_url": "https://www.chap.sch.ir/books/13171",
-  "effective_url_observed": "https://www.chap.sch.ir/books/13171",
-  "blocked_at": "2026-08-14T12:13:40.0001844+03:30",
-  "secure_fetch_exit_code": 35,
-  "page_sha256": null,
-  "observed_title": null,
-  "observed_book_code": null,
+  "verified_at": "2026-08-14T12:45:12.4214942+03:30",
+  "artifact_file_name": "C805.pdf",
+  "artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+  "artifact_byte_length": 7747219,
+  "artifact_pdf_page_count": 160,
+  "artifact_retention": "external-only-not-committed",
+  "observed_title": "ریاضی - پایه هشتم دوره اول متوسطه",
+  "observed_book_code": "805",
+  "observed_publication_year": "1404",
+  "observed_print_edition": "12",
+  "observed_print_edition_label_fa": "چاپ دوازدهم",
+  "observed_official_websites": [
+    "www.chap.sch.ir",
+    "www.irtextbook.ir"
+  ],
   "observed_school_year": null,
-  "retention_policy": "metadata-and-hashes-only",
-  "security_policy": "Never bypass TLS certificate validation for official curriculum verification.",
-  "copyright_policy": "Do not commit or redistribute textbook PDFs or full textbook text."
+  "page_sha256": null,
+  "toc_verification": {
+    "source_pdf_pages": [
+      4,
+      5,
+      6
+    ],
+    "chapter_count": 9,
+    "lesson_count": 34,
+    "status": "verified_from_hash_locked_offline_artifact"
+  },
+  "security_policy": "Never bypass TLS certificate validation for live official-source verification.",
+  "provenance_policy": "Offline artifact identity is accepted only by exact SHA256 plus internal official imprint and TOC evidence.",
+  "copyright_policy": "Do not commit or redistribute the textbook PDF or full textbook text."
 }

@@ -1,0 +1,302 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-MATH-G8",
+  "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758",
+  "book_code": "805",
+  "publication_year": "1404",
+  "verification_status": "verified_from_hash_locked_offline_artifact",
+  "source_pdf_pages": [
+    4,
+    5,
+    6
+  ],
+  "chapter_count": 9,
+  "lesson_count": 34,
+  "chapters": [
+    {
+      "id": "IR-MATH-G8-CH-01",
+      "ordinal": 1,
+      "title_fa": "عددهای صحیح و گویا",
+      "printed_start_page": 1,
+      "printed_review_page": 18,
+      "lessons": [
+        {
+          "id": "IR-MATH-G8-CH-01-LS-01",
+          "ordinal": 1,
+          "title_fa": "یادآوری عددهای صحیح",
+          "printed_start_page": 2
+        },
+        {
+          "id": "IR-MATH-G8-CH-01-LS-02",
+          "ordinal": 2,
+          "title_fa": "معرفی عددهای گویا",
+          "printed_start_page": 6
+        },
+        {
+          "id": "IR-MATH-G8-CH-01-LS-03",
+          "ordinal": 3,
+          "title_fa": "جمع و تفریق عددهای گویا",
+          "printed_start_page": 10
+        },
+        {
+          "id": "IR-MATH-G8-CH-01-LS-04",
+          "ordinal": 4,
+          "title_fa": "ضرب و تقسیم عددهای گویا",
+          "printed_start_page": 14
+        }
+      ]
+    },
+    {
+      "id": "IR-MATH-G8-CH-02",
+      "ordinal": 2,
+      "title_fa": "عددهای اول",
+      "printed_start_page": 19,
+      "printed_review_page": 28,
+      "lessons": [
+        {
+          "id": "IR-MATH-G8-CH-02-LS-01",
+          "ordinal": 1,
+          "title_fa": "یادآوری عددهای اول",
+          "printed_start_page": 20
+        },
+        {
+          "id": "IR-MATH-G8-CH-02-LS-02",
+          "ordinal": 2,
+          "title_fa": "تعیین عددهای اول",
+          "printed_start_page": 24
+        }
+      ]
+    },
+    {
+      "id": "IR-MATH-G8-CH-03",
+      "ordinal": 3,
+      "title_fa": "چندضلعی‌ها",
+      "printed_start_page": 29,
+      "printed_review_page": 50,
+      "lessons": [
+        {
+          "id": "IR-MATH-G8-CH-03-LS-01",
+          "ordinal": 1,
+          "title_fa": "چندضلعی‌ها و تقارن",
+          "printed_start_page": 30
+        },
+        {
+          "id": "IR-MATH-G8-CH-03-LS-02",
+          "ordinal": 2,
+          "title_fa": "توازی و تعامد",
+          "printed_start_page": 34
+        },
+        {
+          "id": "IR-MATH-G8-CH-03-LS-03",
+          "ordinal": 3,
+          "title_fa": "چهارضلعی‌ها",
+          "printed_start_page": 38
+        },
+        {
+          "id": "IR-MATH-G8-CH-03-LS-04",
+          "ordinal": 4,
+          "title_fa": "زاویه‌های داخلی",
+          "printed_start_page": 42
+        },
+        {
+          "id": "IR-MATH-G8-CH-03-LS-05",
+          "ordinal": 5,
+          "title_fa": "زاویه‌های خارجی",
+          "printed_start_page": 46
+        }
+      ]
+    },
+    {
+      "id": "IR-MATH-G8-CH-04",
+      "ordinal": 4,
+      "title_fa": "جبر و معادله",
+      "printed_start_page": 51,
+      "printed_review_page": 68,
+      "lessons": [
+        {
+          "id": "IR-MATH-G8-CH-04-LS-01",
+          "ordinal": 1,
+          "title_fa": "ساده‌کردن عبارت‌های جبری",
+          "printed_start_page": 52
+        },
+        {
+          "id": "IR-MATH-G8-CH-04-LS-02",
+          "ordinal": 2,
+          "title_fa": "پیداکردن مقدار یک عبارت جبری",
+          "printed_start_page": 56
+        },
+        {
+          "id": "IR-MATH-G8-CH-04-LS-03",
+          "ordinal": 3,
+          "title_fa": "تجزیه عبارت‌های جبری",
+          "printed_start_page": 60
+        },
+        {
+          "id": "IR-MATH-G8-CH-04-LS-04",
+          "ordinal": 4,
+          "title_fa": "معادله",
+          "printed_start_page": 64
+        }
+      ]
+    },
+    {
+      "id": "IR-MATH-G8-CH-05",
+      "ordinal": 5,
+      "title_fa": "بردار و مختصات",
+      "printed_start_page": 69,
+      "printed_review_page": 82,
+      "lessons": [
+        {
+          "id": "IR-MATH-G8-CH-05-LS-01",
+          "ordinal": 1,
+          "title_fa": "جمع بردارها",
+          "printed_start_page": 70
+        },
+        {
+          "id": "IR-MATH-G8-CH-05-LS-02",
+          "ordinal": 2,
+          "title_fa": "ضرب عدد در بردار",
+          "printed_start_page": 74
+        },
+        {
+          "id": "IR-MATH-G8-CH-05-LS-03",
+          "ordinal": 3,
+          "title_fa": "بردارهای واحد مختصات",
+          "printed_start_page": 78
+        }
+      ]
+    },
+    {
+      "id": "IR-MATH-G8-CH-06",
+      "ordinal": 6,
+      "title_fa": "مثلث",
+      "printed_start_page": 83,
+      "printed_review_page": 100,
+      "lessons": [
+        {
+          "id": "IR-MATH-G8-CH-06-LS-01",
+          "ordinal": 1,
+          "title_fa": "رابطه فیثاغورس",
+          "printed_start_page": 84
+        },
+        {
+          "id": "IR-MATH-G8-CH-06-LS-02",
+          "ordinal": 2,
+          "title_fa": "شکل‌های همنهشت",
+          "printed_start_page": 88
+        },
+        {
+          "id": "IR-MATH-G8-CH-06-LS-03",
+          "ordinal": 3,
+          "title_fa": "مثلث‌های همنهشت",
+          "printed_start_page": 92
+        },
+        {
+          "id": "IR-MATH-G8-CH-06-LS-04",
+          "ordinal": 4,
+          "title_fa": "همنهشتی مثلث‌های قائم‌الزاویه",
+          "printed_start_page": 96
+        }
+      ]
+    },
+    {
+      "id": "IR-MATH-G8-CH-07",
+      "ordinal": 7,
+      "title_fa": "توان و جذر",
+      "printed_start_page": 101,
+      "printed_review_page": 118,
+      "lessons": [
+        {
+          "id": "IR-MATH-G8-CH-07-LS-01",
+          "ordinal": 1,
+          "title_fa": "توان",
+          "printed_start_page": 102
+        },
+        {
+          "id": "IR-MATH-G8-CH-07-LS-02",
+          "ordinal": 2,
+          "title_fa": "تقسیم اعداد توان‌دار",
+          "printed_start_page": 106
+        },
+        {
+          "id": "IR-MATH-G8-CH-07-LS-03",
+          "ordinal": 3,
+          "title_fa": "جذر تقریبی",
+          "printed_start_page": 110
+        },
+        {
+          "id": "IR-MATH-G8-CH-07-LS-04",
+          "ordinal": 4,
+          "title_fa": "نمایش اعداد رادیکالی روی محور اعداد",
+          "printed_start_page": 114
+        },
+        {
+          "id": "IR-MATH-G8-CH-07-LS-05",
+          "ordinal": 5,
+          "title_fa": "خواص ضرب و تقسیم رادیکال‌ها",
+          "printed_start_page": 115
+        }
+      ]
+    },
+    {
+      "id": "IR-MATH-G8-CH-08",
+      "ordinal": 8,
+      "title_fa": "آمار و احتمال",
+      "printed_start_page": 119,
+      "printed_review_page": 136,
+      "lessons": [
+        {
+          "id": "IR-MATH-G8-CH-08-LS-01",
+          "ordinal": 1,
+          "title_fa": "دسته‌بندی داده‌ها",
+          "printed_start_page": 120
+        },
+        {
+          "id": "IR-MATH-G8-CH-08-LS-02",
+          "ordinal": 2,
+          "title_fa": "میانگین داده‌ها",
+          "printed_start_page": 124
+        },
+        {
+          "id": "IR-MATH-G8-CH-08-LS-03",
+          "ordinal": 3,
+          "title_fa": "احتمال یا اندازه‌گیری شانس",
+          "printed_start_page": 128
+        },
+        {
+          "id": "IR-MATH-G8-CH-08-LS-04",
+          "ordinal": 4,
+          "title_fa": "بررسی حالت‌های ممکن",
+          "printed_start_page": 132
+        }
+      ]
+    },
+    {
+      "id": "IR-MATH-G8-CH-09",
+      "ordinal": 9,
+      "title_fa": "دایره",
+      "printed_start_page": 137,
+      "printed_review_page": 150,
+      "lessons": [
+        {
+          "id": "IR-MATH-G8-CH-09-LS-01",
+          "ordinal": 1,
+          "title_fa": "خط و دایره",
+          "printed_start_page": 138
+        },
+        {
+          "id": "IR-MATH-G8-CH-09-LS-02",
+          "ordinal": 2,
+          "title_fa": "زاویه‌های مرکزی",
+          "printed_start_page": 142
+        },
+        {
+          "id": "IR-MATH-G8-CH-09-LS-03",
+          "ordinal": 3,
+          "title_fa": "زاویه‌های محاطی",
+          "printed_start_page": 146
+        }
+      ]
+    }
+  ]
+}
