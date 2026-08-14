@@ -1,0 +1,509 @@
+.page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 82% 8%, rgba(56, 189, 248, 0.12), transparent 24rem),
+    radial-gradient(circle at 8% 18%, rgba(16, 185, 129, 0.09), transparent 26rem),
+    #f7f9fc;
+  color: #0f172a;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 84px 24px 72px;
+  background:
+    linear-gradient(135deg, rgba(2, 6, 23, 0.985), rgba(15, 23, 42, 0.97));
+  color: #fff;
+}
+
+.heroGlow {
+  position: absolute;
+  inset: auto -120px -260px auto;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  background: rgba(14, 165, 233, 0.16);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.badgePrimary,
+.badgeSecondary,
+.livePill,
+.safePill,
+.trustBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.badgePrimary {
+  padding: 8px 14px;
+  background: rgba(14, 165, 233, 0.16);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  color: #bae6fd;
+}
+
+.badgeSecondary {
+  padding: 8px 14px;
+  background: rgba(16, 185, 129, 0.13);
+  border: 1px solid rgba(110, 231, 183, 0.28);
+  color: #a7f3d0;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #7dd3fc;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 900px;
+  margin: 0;
+  font-size: clamp(42px, 6vw, 78px);
+  line-height: 1.18;
+  letter-spacing: -0.055em;
+}
+
+.hero h1 strong {
+  color: #f8fafc;
+}
+
+.lead {
+  max-width: 790px;
+  margin: 28px 0 0;
+  color: #cbd5e1;
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 2;
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.ctaPrimary,
+.ctaSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 900;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.ctaPrimary {
+  background: #fff;
+  color: #020617;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.24);
+}
+
+.ctaSecondary {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.ctaPrimary:hover,
+.ctaSecondary:hover {
+  transform: translateY(-2px);
+}
+
+.heroNote {
+  margin: 18px 0 0;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.metrics {
+  width: min(1120px, calc(100% - 32px));
+  margin: -30px auto 0;
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.metricCard {
+  min-height: 122px;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.metricCard strong {
+  font-size: 35px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.metricCard span {
+  margin-top: 12px;
+  color: #64748b;
+  font-weight: 800;
+}
+
+.problemSection,
+.demoSection,
+.architectureSection {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 92px 0 0;
+}
+
+.sectionHeading {
+  max-width: 760px;
+}
+
+.sectionHeading > span {
+  color: #0284c7;
+  font-size: 13px;
+  font-weight: 950;
+}
+
+.sectionHeading h2 {
+  margin: 10px 0 0;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.35;
+  letter-spacing: -0.045em;
+}
+
+.sectionHeading p {
+  margin: 18px 0 0;
+  color: #64748b;
+  font-size: 17px;
+  line-height: 2;
+}
+
+.problemGrid,
+.demoGrid {
+  display: grid;
+  gap: 16px;
+  margin-top: 34px;
+}
+
+.problemGrid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.problemCard,
+.demoCard,
+.architectureCard {
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  box-shadow: 0 15px 40px rgba(15, 23, 42, 0.045);
+}
+
+.problemCard {
+  min-height: 250px;
+  padding: 28px;
+  border-radius: 22px;
+}
+
+.cardIndex {
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 950;
+}
+
+.problemCard h3,
+.demoCard h3,
+.architectureCard h3 {
+  margin: 22px 0 0;
+  font-size: 21px;
+  letter-spacing: -0.025em;
+}
+
+.problemCard p,
+.demoCard p,
+.architectureCard p {
+  margin: 13px 0 0;
+  color: #64748b;
+  line-height: 1.95;
+}
+
+.demoGrid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.demoCard {
+  padding: 30px;
+  border-radius: 26px;
+}
+
+.demoCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.demoIcon {
+  display: inline-flex;
+  width: 52px;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: #020617;
+  color: #fff;
+  font-weight: 950;
+}
+
+.livePill,
+.safePill {
+  padding: 7px 11px;
+  font-size: 11px;
+}
+
+.livePill {
+  background: #dcfce7;
+  color: #047857;
+}
+
+.safePill {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.demoCard ul {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding: 0 22px 0 0;
+  color: #334155;
+  line-height: 1.8;
+}
+
+.demoCard a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  color: #0369a1;
+  text-decoration: none;
+  font-weight: 950;
+}
+
+.architectureGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.architectureCard {
+  min-height: 230px;
+  padding: 24px;
+  border-radius: 20px;
+}
+
+.architectureCard > span {
+  color: #0ea5e9;
+  font-size: 12px;
+  font-weight: 950;
+  letter-spacing: 0.1em;
+}
+
+.architectureCard h3 {
+  direction: ltr;
+  text-align: right;
+}
+
+.trustSection {
+  width: min(1120px, calc(100% - 32px));
+  margin: 92px auto 0;
+  padding: 34px;
+  border: 1px solid #dbeafe;
+  border-radius: 28px;
+  background:
+    linear-gradient(135deg, rgba(239, 246, 255, 0.96), rgba(240, 253, 250, 0.96));
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.6fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.trustBadge {
+  padding: 7px 11px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 11px;
+}
+
+.trustSection h2 {
+  margin: 14px 0 0;
+  font-size: clamp(26px, 3.5vw, 40px);
+  letter-spacing: -0.035em;
+}
+
+.trustSection p {
+  margin: 14px 0 0;
+  color: #475569;
+  line-height: 2;
+}
+
+.trustStats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.trustStats div {
+  padding: 22px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.trustStats strong,
+.trustStats span {
+  display: block;
+}
+
+.trustStats strong {
+  font-size: 30px;
+}
+
+.trustStats span {
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.footer {
+  width: min(1120px, calc(100% - 32px));
+  margin: 82px auto 0;
+  padding: 28px 0 44px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.footer strong {
+  font-size: 16px;
+}
+
+.footer span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #0f172a;
+  text-decoration: none;
+  font-weight: 950;
+}
+
+@media (max-width: 900px) {
+  .metrics,
+  .problemGrid,
+  .architectureGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .trustSection {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero {
+    padding: 60px 18px 54px;
+  }
+
+  .metrics,
+  .problemGrid,
+  .demoGrid,
+  .architectureGrid,
+  .trustStats {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics {
+    margin-top: -18px;
+  }
+
+  .problemSection,
+  .demoSection,
+  .architectureSection {
+    padding-top: 70px;
+  }
+
+  .metricCard {
+    min-height: 96px;
+  }
+
+  .ctaPrimary,
+  .ctaSecondary {
+    width: 100%;
+  }
+
+  .trustSection {
+    padding: 24px;
+  }
+
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctaPrimary,
+  .ctaSecondary {
+    transition: none;
+  }
+}
