@@ -553,7 +553,7 @@ def create_app(
             "http://localhost:3000",
         ],
         allow_credentials=False,
-        allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+        allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
         allow_headers=["*"],
     )
 
@@ -831,3 +831,8 @@ def create_app(
 
 
 app = create_app()
+from ai_learning_twin_learning_engine.teacher_review_portal import (
+    create_teacher_review_router,
+)
+
+app.include_router(create_teacher_review_router())
