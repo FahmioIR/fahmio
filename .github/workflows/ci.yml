@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: 24
       - name: Install pnpm
-        run: npm install --global pnpm@10.34.5.34.5.34.5
+        run: npm install --global pnpm@10.34.5
       - name: Install JS dependencies
         run: pnpm install --frozen-lockfile
       - name: Typecheck
