@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Learning Twin Grade 8 Mathematics Skill Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "chapter_id",
+    "title_fa",
+    "description_fa",
+    "prerequisite_ids",
+    "mastery_evidence",
+    "misconception_ids",
+    "difficulty_band",
+    "source_alignment",
+    "review_status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^IR-MATH-G8-[A-Z]{2,8}-[0-9]{3}$"
+    },
+    "chapter_id": {
+      "type": "string",
+      "pattern": "^IR-MATH-G8-CH-[0-9]{2}$"
+    },
+    "title_fa": {
+      "type": "string",
+      "minLength": 3
+    },
+    "description_fa": {
+      "type": "string",
+      "minLength": 12
+    },
+    "prerequisite_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^IR-MATH-G8-[A-Z]{2,8}-[0-9]{3}$"
+      }
+    },
+    "mastery_evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 8
+      }
+    },
+    "misconception_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^IR-MATH-G8-MIS-[0-9]{3}$"
+      }
+    },
+    "difficulty_band": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "source_alignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authority",
+        "book_code",
+        "publication_year",
+        "source_artifact_sha256",
+        "chapter_id",
+        "lesson_id",
+        "reference_scope"
+      ],
+      "properties": {
+        "authority": {
+          "type": "string",
+          "const": "chap.sch.ir"
+        },
+        "book_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "school_year": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "chapter_id": {
+          "type": "string",
+          "pattern": "^IR-MATH-G8-CH-[0-9]{2}$"
+        },
+        "reference_scope": {
+          "type": "string",
+          "enum": [
+            "chapter",
+            "lesson",
+            "concept"
+          ]
+        },
+        "publication_year": {
+          "type": "string",
+          "pattern": "^[0-9]{4}$"
+        },
+        "source_artifact_sha256": {
+          "type": "string",
+          "pattern": "^[A-F0-9]{64}$"
+        },
+        "lesson_id": {
+          "type": "string",
+          "pattern": "^IR-MATH-G8-CH-[0-9]{2}-LS-[0-9]{2}$"
+        }
+      }
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "source-aligned",
+        "teacher-reviewed",
+        "accepted",
+        "rejected"
+      ]
+    }
+  }
+}

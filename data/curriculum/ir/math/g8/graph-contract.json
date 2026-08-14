@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.1.0",
+  "milestone_state": "source_contract_ready",
+  "curriculum": {
+    "country": "IR",
+    "subject": "MATH",
+    "grade": "G8",
+    "locale": "fa-IR",
+    "authority": "chap.sch.ir",
+    "book_code": "805",
+    "publication_year": "1404",
+    "source_artifact_sha256": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758"
+  },
+  "source_gate": {
+    "accepted_mode": "hash_locked_offline_official_artifact",
+    "offline_official_artifact_verified": true,
+    "live_transport_verification_pending": true,
+    "live_portal_transport_status": "tls_certificate_expired",
+    "live_verification_required_for_m1_0_merge": false,
+    "live_verification_required_for_future_source_refresh": true
+  },
+  "ids": {
+    "skill_pattern": "^IR-MATH-G8-[A-Z]{2,8}-[0-9]{3}$",
+    "misconception_pattern": "^IR-MATH-G8-MIS-[0-9]{3}$",
+    "chapter_pattern": "^IR-MATH-G8-CH-[0-9]{2}$",
+    "lesson_pattern": "^IR-MATH-G8-CH-[0-9]{2}-LS-[0-9]{2}$"
+  },
+  "review_states": [
+    "draft",
+    "source-aligned",
+    "teacher-reviewed",
+    "accepted",
+    "rejected"
+  ],
+  "completion_thresholds": {
+    "accepted_skill_min": 80,
+    "accepted_skill_max": 150,
+    "requires_acyclic_prerequisites": true,
+    "requires_mastery_evidence": true,
+    "requires_teacher_review": true,
+    "requires_verified_chapter_alignment": true,
+    "requires_verified_lesson_alignment": true,
+    "requires_hash_locked_source_artifact": true
+  },
+  "chapter_slots": [
+    {
+      "id": "IR-MATH-G8-CH-01",
+      "ordinal": 1,
+      "title_fa": "عددهای صحیح و گویا",
+      "lesson_count": 4,
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    },
+    {
+      "id": "IR-MATH-G8-CH-02",
+      "ordinal": 2,
+      "title_fa": "عددهای اول",
+      "lesson_count": 2,
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    },
+    {
+      "id": "IR-MATH-G8-CH-03",
+      "ordinal": 3,
+      "title_fa": "چندضلعی‌ها",
+      "lesson_count": 5,
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    },
+    {
+      "id": "IR-MATH-G8-CH-04",
+      "ordinal": 4,
+      "title_fa": "جبر و معادله",
+      "lesson_count": 4,
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    },
+    {
+      "id": "IR-MATH-G8-CH-05",
+      "ordinal": 5,
+      "title_fa": "بردار و مختصات",
+      "lesson_count": 3,
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    },
+    {
+      "id": "IR-MATH-G8-CH-06",
+      "ordinal": 6,
+      "title_fa": "مثلث",
+      "lesson_count": 4,
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    },
+    {
+      "id": "IR-MATH-G8-CH-07",
+      "ordinal": 7,
+      "title_fa": "توان و جذر",
+      "lesson_count": 5,
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    },
+    {
+      "id": "IR-MATH-G8-CH-08",
+      "ordinal": 8,
+      "title_fa": "آمار و احتمال",
+      "lesson_count": 4,
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    },
+    {
+      "id": "IR-MATH-G8-CH-09",
+      "ordinal": 9,
+      "title_fa": "دایره",
+      "lesson_count": 3,
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    }
+  ]
+}
