@@ -27,12 +27,18 @@ Online submission creates a review record in SQLite. It does **not** mutate
 A submitted record must still pass the M1.4 acceptance workflow and the normal
 GitHub lifecycle before curriculum acceptance changes.
 
-## Preview mode
+## Temporary online preview
 
-GitHub Pages publishes a safe static preview of the portal. It uses synthetic
-demo content and disables submission. It exists only for visual/UX acceptance;
-it contains no real teacher credentials, real qualification evidence, or real
-curriculum answer-key dataset.
+The current GitHub plan does not provide Pages for this private repository.
+Visual/UX acceptance therefore uses a temporary Cloudflare Quick Tunnel to a
+local preview server.
+
+Preview mode uses synthetic demo content and disables submission. It contains
+no real teacher credentials, real qualification evidence, or real curriculum
+answer-key dataset. The temporary public tunnel must be stopped after testing.
+
+Cloudflare Quick Tunnel is a development/test transport only; it is not the
+production hosting architecture for the teacher portal.
 
 ## Local full-stack test
 

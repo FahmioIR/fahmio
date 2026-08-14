@@ -17,9 +17,9 @@ Phase A scope:
 - explicit human attestation;
 - submitted M1.4-compatible review record;
 - no direct curriculum acceptance mutation;
-- safe synthetic GitHub Pages preview;
+- safe synthetic temporary Cloudflare Quick Tunnel preview;
 - backend regression tests and existing CI.
 
-Phase A intentionally stops with the Pull Request open after CI and Pages
-preview publication. Merge, exact-SHA tag and GitHub Release are deferred until
-visual acceptance of the online preview.
+Phase A intentionally stops with the Pull Request open after CI and temporary
+online visual preview. Merge, exact-SHA tag and GitHub Release are deferred
+until visual acceptance of the teacher portal.
