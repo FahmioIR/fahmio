@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amirmotefaker.ir/schemas/ai-learning-twin/teacher-review-record.schema.json",
+  "title": "AI Learning Twin Qualified Teacher Review Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "review_id",
+    "review_origin",
+    "human_attestation",
+    "reviewer",
+    "reviewed_at",
+    "source_artifact_sha256",
+    "skill_decisions",
+    "diagnostic_decisions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "review_id": {
+      "type": "string",
+      "pattern": "^IR-MATH-G8-REVIEW-[A-Z0-9][A-Z0-9-]{2,63}$"
+    },
+    "review_origin": {
+      "const": "human_teacher_review"
+    },
+    "human_attestation": {
+      "const": true
+    },
+    "reviewer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewer_id",
+        "reviewer_name",
+        "reviewer_role",
+        "qualification_evidence"
+      ],
+      "properties": {
+        "reviewer_id": {
+          "type": "string",
+          "minLength": 3
+        },
+        "reviewer_name": {
+          "type": "string",
+          "minLength": 2
+        },
+        "reviewer_role": {
+          "const": "grade_8_mathematics_teacher"
+        },
+        "qualification_evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "reference"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "school_employment",
+                "teaching_credential",
+                "institutional_attestation",
+                "other_verifiable"
+              ]
+            },
+            "reference": {
+              "type": "string",
+              "minLength": 3
+            }
+          }
+        }
+      }
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_artifact_sha256": {
+      "const": "9614B7B431F5591333F2AF87E7D2878C7BB839588BFFBF8FFE0E65D39B04A758"
+    },
+    "skill_decisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/decision"
+      }
+    },
+    "diagnostic_decisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/decision"
+      }
+    }
+  },
+  "$defs": {
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "decision",
+        "rationale",
+        "checklist"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 3
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "accept",
+            "revise",
+            "reject"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 8
+        },
+        "checklist": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_alignment",
+            "atomic_granularity",
+            "prerequisite_logic",
+            "mastery_evidence",
+            "misconception_mapping",
+            "diagnostic_clarity",
+            "age_appropriate_language"
+          ],
+          "properties": {
+            "source_alignment": {
+              "type": "boolean"
+            },
+            "atomic_granularity": {
+              "type": "boolean"
+            },
+            "prerequisite_logic": {
+              "type": "boolean"
+            },
+            "mastery_evidence": {
+              "type": "boolean"
+            },
+            "misconception_mapping": {
+              "type": "boolean"
+            },
+            "diagnostic_clarity": {
+              "type": "boolean"
+            },
+            "age_appropriate_language": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}
