@@ -1,0 +1,51 @@
+{
+  "schema_version": "m2-diagnostic-telemetry-0.1",
+  "persistence_contract_version": "m2-persistence-contract-0.1",
+  "purpose": "diagnostic_engine_evidence_and_calibration",
+  "development_only_until_teacher_acceptance": true,
+  "high_stakes_eligible": false,
+  "direct_pii_allowed": false,
+  "opaque_pseudonyms_required": true,
+  "idempotency_required": true,
+  "optimistic_concurrency_required": true,
+  "append_only_evidence_required": true,
+  "atomic_event_and_snapshot_write_required": true,
+  "encrypted_at_rest_required": true,
+  "encrypted_in_transit_required": true,
+  "production_migration_required": true,
+  "external_telemetry_export_enabled": false,
+  "retention_policy": {
+    "status": "must_be_defined_before_pilot",
+    "default_export": "disabled"
+  },
+  "required_event_fields": [
+    "schema_version",
+    "event_id",
+    "idempotency_key",
+    "learner_pseudonym",
+    "session_pseudonym",
+    "sequence_no",
+    "diagnostic_id",
+    "skill_ids",
+    "selected_option_index",
+    "correct",
+    "predicted_correct_probability",
+    "algorithm_version",
+    "occurred_at",
+    "source",
+    "synthetic",
+    "high_stakes_eligible"
+  ],
+  "prohibited_direct_pii_fields": [
+    "name",
+    "full_name",
+    "email",
+    "phone",
+    "mobile",
+    "address",
+    "national_id",
+    "national_code",
+    "birthdate",
+    "date_of_birth"
+  ]
+}
