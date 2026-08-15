@@ -851,3 +851,8 @@ from ai_learning_twin_learning_engine.adaptive_practice import (
 )
 
 app.include_router(create_adaptive_practice_router())
+from ai_learning_twin_learning_engine.adaptive_practice_runtime import (
+    create_adaptive_practice_runtime_router,
+)
+
+app.include_router(create_adaptive_practice_runtime_router())
