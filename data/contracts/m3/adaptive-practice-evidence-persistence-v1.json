@@ -1,0 +1,33 @@
+{
+  "base_policy_version": "m3-adaptive-practice-rule-v0.1",
+  "contract_version": "m3-practice-persistence-0.1",
+  "evidence_schema_version": "m3-practice-evidence-0.1",
+  "persistence_adapter": {
+    "next_milestone": "M3.2 PostgreSQL adapter + versioned migration",
+    "production_adapter_in_m3_1": false,
+    "reason": "Do not reuse M2 diagnostic tables for adaptive-practice events.",
+    "reference_adapter": "InMemoryPracticeEvidenceRepository"
+  },
+  "privacy": {
+    "direct_pii_storage_prohibited": true,
+    "external_telemetry_export_enabled": false,
+    "opaque_learner_pseudonym_required": true,
+    "opaque_session_pseudonym_required": true
+  },
+  "repository_semantics": {
+    "append_only_evidence_required": true,
+    "atomic_event_and_snapshot_write_required": true,
+    "create_idempotency_key_required": true,
+    "event_sequence_matches_snapshot_version": true,
+    "evidence_idempotency_key_required": true,
+    "optimistic_concurrency_expected_version_required": true
+  },
+  "safety": {
+    "high_stakes_eligible": false,
+    "llm_action_authority": false,
+    "production_eligible": false,
+    "reinforcement_learning": false,
+    "synthetic_acceptance_substitution_permitted": false,
+    "teacher_review_dependency": "M1.7 Issue #23 remains OPEN"
+  }
+}
