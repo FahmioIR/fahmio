@@ -300,3 +300,75 @@ def test_duplicate_idempotency_key_must_match_same_event_hash() -> None:
         )
 
     assert connection.rollbacks == 1
+
+def test_statement_timeout_uses_set_config_for_psycopg_server_binding() -> None:
+    cursor = FakeCursor([])
+
+    from ai_learning_twin_learning_engine.postgres_persistence import (
+        _set_local_statement_timeout,
+    )
+
+    _set_local_statement_timeout(cursor, 10_000)
+
+    assert len(cursor.executed) == 1
+
+    query, params = cursor.executed[0]
+
+    assert "SELECT set_config('statement_timeout', %s, true)" in query
+    assert "SET LOCAL statement_timeout" not in query
+    assert params == ("10000ms",)
+
+
+def test_create_session_uses_safe_statement_timeout_query() -> None:
+    cursor = FakeCursor([row_for_snapshot()])
+    connection = FakeConnection(cursor)
+    repository = PostgresDiagnosticSessionRepository(
+        lambda: connection,
+        PostgresAdapterSettings(retention_days=180),
+    )
+
+    repository.create_session(
+        snapshot(),
+        idempotency_key="create_1234567890abcdef",
+    )
+
+    timeout_query, timeout_params = cursor.executed[0]
+
+    assert "set_config('statement_timeout', %s, true)" in timeout_query
+    assert timeout_params == ("10000ms",)
+
+
+def test_append_path_uses_safe_statement_timeout_query() -> None:
+    locked_row = {
+        "session_id": "session-123",
+        "version": 3,
+    }
+
+    cursor = FakeCursor(
+        [
+            locked_row,
+            None,
+        ]
+    )
+    connection = FakeConnection(cursor)
+    repository = PostgresDiagnosticSessionRepository(
+        lambda: connection,
+        PostgresAdapterSettings(retention_days=180),
+    )
+
+    with pytest.raises(PersistenceConflictError):
+        repository.append_evidence_and_update_snapshot(
+            AppendEvidenceCommand(
+                session_id="session-123",
+                expected_version=1,
+                idempotency_key="idem_1234567890abcdef",
+                event_json=json.dumps(event_payload()),
+                next_snapshot=snapshot(version=2),
+            )
+        )
+
+    timeout_query, timeout_params = cursor.executed[0]
+
+    assert "set_config('statement_timeout', %s, true)" in timeout_query
+    assert timeout_params == ("10000ms",)
+

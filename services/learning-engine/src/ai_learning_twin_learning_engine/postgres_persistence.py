@@ -75,6 +75,18 @@ def _to_json(value: Any) -> str:
     )
 
 
+def _set_local_statement_timeout(
+    cursor: CursorLike,
+    statement_timeout_ms: int,
+) -> None:
+    cursor.execute(
+        """
+        SELECT set_config('statement_timeout', %s, true)
+        """,
+        (f"{statement_timeout_ms}ms",),
+    )
+
+
 def _row_value(row: Any, key: str, index: int) -> Any:
     if isinstance(row, dict):
         return row[key]
@@ -154,11 +166,9 @@ class PostgresDiagnosticSessionRepository(
         cursor = connection.cursor()
 
         try:
-            cursor.execute(
-                """
-                SET LOCAL statement_timeout = %s
-                """,
-                (self._settings.statement_timeout_ms,),
+            _set_local_statement_timeout(
+                cursor,
+                self._settings.statement_timeout_ms,
             )
 
             cursor.execute(
@@ -301,11 +311,9 @@ class PostgresDiagnosticSessionRepository(
         cursor = connection.cursor()
 
         try:
-            cursor.execute(
-                """
-                SET LOCAL statement_timeout = %s
-                """,
-                (self._settings.statement_timeout_ms,),
+            _set_local_statement_timeout(
+                cursor,
+                self._settings.statement_timeout_ms,
             )
 
             cursor.execute(
