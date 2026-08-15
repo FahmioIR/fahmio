@@ -841,3 +841,8 @@ from ai_learning_twin_learning_engine.diagnostic_engine import (
 )
 
 app.include_router(create_diagnostic_engine_router())
+from ai_learning_twin_learning_engine.diagnostic_sessions import (
+    create_diagnostic_session_router,
+)
+
+app.include_router(create_diagnostic_session_router())
