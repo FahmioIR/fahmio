@@ -1,0 +1,26 @@
+{
+  "schema_version": "m2-postgres-persistence-0.1",
+  "adapter_version": "m2-postgres-adapter-0.1",
+  "provider_family": "postgresql",
+  "live_database_provisioned": false,
+  "production_activation_allowed": false,
+  "requires_explicit_retention_policy_before_live_use": true,
+  "retention_days": null,
+  "retention_controls": {
+    "purge_after_required_on_sessions": true,
+    "purge_after_required_on_events": true,
+    "indexed_for_purge_jobs": true,
+    "learner_pseudonym_deletion_workflow_required_before_pilot": true
+  },
+  "optimistic_concurrency_required": true,
+  "idempotency_required": true,
+  "append_only_evidence_required": true,
+  "atomic_event_and_snapshot_write_required": true,
+  "encrypted_at_rest_required": true,
+  "encrypted_in_transit_required": true,
+  "direct_pii_allowed": false,
+  "opaque_pseudonyms_required": true,
+  "external_telemetry_export_enabled": false,
+  "secrets_committed": false,
+  "live_integration_test_required_before_activation": true
+}
