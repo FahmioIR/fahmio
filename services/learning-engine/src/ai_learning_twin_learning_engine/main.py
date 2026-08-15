@@ -855,4 +855,15 @@ from ai_learning_twin_learning_engine.adaptive_practice_runtime import (
     create_adaptive_practice_runtime_router,
 )
 
-app.include_router(create_adaptive_practice_runtime_router())
+from ai_learning_twin_learning_engine.practice_runtime_binding import (
+    create_practice_runtime_binding,
+)
+
+_m35_practice_binding = create_practice_runtime_binding()
+
+app.include_router(
+    create_adaptive_practice_runtime_router(
+        repository=_m35_practice_binding.repository,
+        persistence_backend=_m35_practice_binding.backend,
+    )
+)

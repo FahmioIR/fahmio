@@ -69,6 +69,7 @@ type AttemptResponse = {
 type PracticeSession = {
   runtime_version: string;
   runtime_mode: string;
+  persistence_backend: string;
   session_id: string;
   learner_pseudonym: string;
   version: number;
@@ -89,6 +90,20 @@ type PracticeSession = {
   production_eligible: false;
   high_stakes_eligible: false;
   eligibility_reason: string;
+};
+
+type PracticeItemResolution = {
+  resolver_version: string;
+  action_type: string;
+  target_skill_id: string;
+  practice_item_id: string;
+  candidate_count: number;
+  distinct_variant_available: boolean;
+  authored_hint_available: boolean;
+  resolution_mode: string;
+  fallback_reason: string | null;
+  production_eligible: false;
+  high_stakes_eligible: false;
 };
 
 const actionLabels: Record<string, string> = {
@@ -138,6 +153,8 @@ export default function PracticePage() {
   const [diagnostic, setDiagnostic] = useState<Diagnostic | null>(null);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [attempt, setAttempt] = useState<AttemptResponse | null>(null);
+  const [resolution, setResolution] =
+    useState<PracticeItemResolution | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -165,13 +182,35 @@ export default function PracticePage() {
     }
   }
 
-  async function loadDiagnostic(skillId: string) {
+  async function loadDiagnostic(skillId: string): Promise<Diagnostic> {
     const payload = await api<Diagnostic>(
       `/v1/skills/${encodeURIComponent(skillId)}/diagnostic`
     );
     setDiagnostic(payload);
     setSelectedOption(null);
     setAttempt(null);
+    return payload;
+  }
+
+  async function resolveRecommendedItem(
+    currentSession: PracticeSession,
+    currentPracticeItemId?: string
+  ): Promise<PracticeItemResolution> {
+    const payload = await api<PracticeItemResolution>(
+      "/v1/adaptive-practice/resolve-item",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          action_type: currentSession.action_type,
+          target_skill_id: currentSession.action_target_skill_id,
+          current_practice_item_id: currentPracticeItemId ?? null,
+          synthetic: true
+        })
+      }
+    );
+
+    setResolution(payload);
+    return payload;
   }
 
   async function startPractice(skillId = selectedSkillId) {
@@ -183,6 +222,7 @@ export default function PracticePage() {
     setError(null);
     setSelectedOption(null);
     setAttempt(null);
+    setResolution(null);
 
     try {
       const studentState = await api<StudentState>(
@@ -227,7 +267,8 @@ export default function PracticePage() {
 
       setSelectedSkillId(skillId);
       setSession(created);
-      await loadDiagnostic(created.session_target_skill_id);
+      const loaded = await loadDiagnostic(created.session_target_skill_id);
+      await resolveRecommendedItem(created, loaded.id);
     } catch (caught) {
       setError(
         caught instanceof Error
@@ -284,6 +325,7 @@ export default function PracticePage() {
 
       setAttempt(diagnosticAttempt);
       setSession(updated);
+      await resolveRecommendedItem(updated, diagnostic.id);
     } catch (caught) {
       setError(
         caught instanceof Error
@@ -304,7 +346,8 @@ export default function PracticePage() {
     setError(null);
 
     try {
-      await loadDiagnostic(session.session_target_skill_id);
+      const loaded = await loadDiagnostic(session.session_target_skill_id);
+      await resolveRecommendedItem(session, loaded.id);
     } catch (caught) {
       setError(
         caught instanceof Error
@@ -321,7 +364,28 @@ export default function PracticePage() {
       return;
     }
 
-    await startPractice(session.action_target_skill_id);
+    if (
+      session.action_target_skill_id !== session.session_target_skill_id
+    ) {
+      await startPractice(session.action_target_skill_id);
+      return;
+    }
+
+    setBusy(true);
+    setError(null);
+
+    try {
+      const loaded = await loadDiagnostic(session.action_target_skill_id);
+      await resolveRecommendedItem(session, loaded.id);
+    } catch (caught) {
+      setError(
+        caught instanceof Error
+          ? caught.message
+          : "بارگذاری آیتم پیشنهادی با خطا روبه‌رو شد."
+      );
+    } finally {
+      setBusy(false);
+    }
   }
 
   useEffect(() => {
@@ -338,15 +402,16 @@ export default function PracticePage() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="mb-3 inline-flex rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
-                M3.4 • پیش‌نمایش توسعه • فقط داده آزمایشی
+                M3.5 • اتصال runtime امن • فقط داده آزمایشی
               </div>
               <h1 className="text-2xl font-black sm:text-3xl">
                 تمرین تطبیقی Learning Twin
               </h1>
               <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">
-                این صفحه چرخه تشخیص ← شواهد ← وضعیت یادگیری ← اقدام بعدی را
-                به‌صورت یکپارچه اجرا می‌کند. هیچ داده واقعی دانش‌آموز در این
-                مرحله مجاز نیست.
+                این صفحه چرخه تشخیص ← شواهد ← وضعیت یادگیری ← اقدام بعدی ←
+                آیتم تمرین را یکپارچه اجرا می‌کند. اتصال PostgreSQL فقط با
+                secret محیطی و فعال‌سازی صریح backend انجام می‌شود و هیچ داده
+                واقعی دانش‌آموز در این مرحله مجاز نیست.
               </p>
             </div>
             <a
@@ -385,6 +450,7 @@ export default function PracticePage() {
             <button
               type="button"
               onClick={() => void startPractice()}
+              data-testid="start-practice"
               disabled={busy || !selectedSkill}
               className="mt-4 rounded-2xl bg-slate-900 px-5 py-3 text-sm font-black text-white disabled:opacity-50"
             >
@@ -396,6 +462,12 @@ export default function PracticePage() {
                 <div>
                   <span className="text-slate-500">نسخه جلسه:</span>{" "}
                   <strong>{session.version}</strong>
+                </div>
+                <div>
+                  <span className="text-slate-500">ذخیره‌سازی runtime:</span>{" "}
+                  <strong data-testid="persistence-backend">
+                    {session.persistence_backend}
+                  </strong>
                 </div>
                 <div>
                   <span className="text-slate-500">تسلط:</span>{" "}
@@ -426,6 +498,24 @@ export default function PracticePage() {
                 <div className="mt-3 rounded-2xl bg-white/10 p-3 text-sm">
                   reason: {session.reason_code}
                 </div>
+                {resolution ? (
+                  <div
+                    data-testid="item-resolution"
+                    className="mt-3 rounded-2xl bg-white/10 p-3 text-xs leading-6"
+                  >
+                    <div dir="ltr">{resolution.practice_item_id}</div>
+                    <div>mode: {resolution.resolution_mode}</div>
+                    <div>
+                      candidate items: {resolution.candidate_count} • distinct:{" "}
+                      {resolution.distinct_variant_available ? "YES" : "NO"}
+                    </div>
+                    {resolution.fallback_reason ? (
+                      <div className="mt-1 text-amber-200">
+                        fallback: {resolution.fallback_reason}
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
                 <div className="mt-4 text-xs leading-6 text-indigo-200">
                   production eligible: NO • high-stakes eligible: NO
                 </div>
@@ -443,7 +533,10 @@ export default function PracticePage() {
 
           {diagnostic ? (
             <>
-              <p className="mt-4 text-base font-bold leading-8">
+              <p
+                data-testid="diagnostic-prompt"
+                className="mt-4 text-base font-bold leading-8"
+              >
                 {diagnostic.prompt_fa}
               </p>
 
@@ -454,6 +547,7 @@ export default function PracticePage() {
                     <button
                       key={`${diagnostic.id}-${index}`}
                       type="button"
+                      data-testid={`practice-option-${index}`}
                       disabled={busy || Boolean(attempt)}
                       onClick={() => setSelectedOption(index)}
                       className={`rounded-2xl border px-4 py-3 text-right text-sm transition ${
@@ -471,6 +565,7 @@ export default function PracticePage() {
               {!attempt ? (
                 <button
                   type="button"
+                  data-testid="submit-practice"
                   disabled={busy || selectedOption === null}
                   onClick={() => void submitPracticeEvidence()}
                   className="mt-4 rounded-2xl bg-indigo-600 px-5 py-3 text-sm font-black text-white disabled:opacity-50"
@@ -479,6 +574,7 @@ export default function PracticePage() {
                 </button>
               ) : (
                 <div
+                  data-testid="practice-result"
                   className={`mt-5 rounded-2xl p-4 ${
                     attempt.correct
                       ? "bg-emerald-50 text-emerald-900"
@@ -502,16 +598,15 @@ export default function PracticePage() {
                       ادامه همین مهارت
                     </button>
 
-                    {session &&
-                    session.action_target_skill_id !==
-                      session.session_target_skill_id ? (
+                    {session ? (
                       <button
                         type="button"
+                        data-testid="follow-recommendation"
                         onClick={() => void followRecommendedSkill()}
                         disabled={busy}
                         className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-bold text-white"
                       >
-                        رفتن به مهارت پیشنهادی
+                        اجرای پیشنهاد resolver
                       </button>
                     ) : null}
                   </div>
@@ -526,10 +621,13 @@ export default function PracticePage() {
         </section>
 
         <section className="rounded-3xl border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-amber-950">
-          <strong>مرز این Release:</strong> M3.4 orchestration و UX را به هم
-          متصل می‌کند، اما هنوز action→item resolver چندسؤالی و اتصال runtime
-          به PostgreSQL با secret-managed deployment در این صفحه فعال نشده
-          است. این موارد در M3.5 انجام می‌شوند.
+          <strong>مرز این Release:</strong> M3.5 اتصال runtime به repository
+          PostgreSQL را فقط با تنظیم صریح environment و secret خارج از Git
+          فراهم می‌کند و action→item resolver را به UX متصل می‌کند. چون کاتالوگ
+          فعلی برای هر مهارت فقط یک diagnostic دارد و metadata سختی/راهنمای
+          authored ندارد، resolver برای harder/parallel/hint محدودیت را صریح
+          گزارش می‌کند و آیتم جعلی تولید نمی‌کند. production و high-stakes
+          همچنان غیرفعال‌اند تا gate انسانی M1.7 تکمیل شود.
         </section>
 
         {error ? (
