@@ -846,3 +846,8 @@ from ai_learning_twin_learning_engine.diagnostic_sessions import (
 )
 
 app.include_router(create_diagnostic_session_router())
+from ai_learning_twin_learning_engine.adaptive_practice import (
+    create_adaptive_practice_router,
+)
+
+app.include_router(create_adaptive_practice_router())
