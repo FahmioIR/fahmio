@@ -836,3 +836,8 @@ from ai_learning_twin_learning_engine.teacher_review_portal import (
 )
 
 app.include_router(create_teacher_review_router())
+from ai_learning_twin_learning_engine.diagnostic_engine import (
+    create_diagnostic_engine_router,
+)
+
+app.include_router(create_diagnostic_engine_router())
