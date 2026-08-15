@@ -1,0 +1,147 @@
+{
+  "schema_version": "m2-synthetic-cohort-fixture-1.0.0",
+  "synthetic_only": true,
+  "must_not_be_used_as_human_evidence": true,
+  "scenarios": [
+    {
+      "scenario_id": "synth-ch01-balanced",
+      "student_id": "SYNTHETIC-M2-2-001",
+      "target_chapter_ids": [
+        "IR-MATH-G8-CH-01"
+      ],
+      "answer_pattern": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "scenario_id": "synth-ch02-struggling",
+      "student_id": "SYNTHETIC-M2-2-002",
+      "target_chapter_ids": [
+        "IR-MATH-G8-CH-02"
+      ],
+      "answer_pattern": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "scenario_id": "synth-ch03-strong",
+      "student_id": "SYNTHETIC-M2-2-003",
+      "target_chapter_ids": [
+        "IR-MATH-G8-CH-03"
+      ],
+      "answer_pattern": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "scenario_id": "synth-ch04-mixed",
+      "student_id": "SYNTHETIC-M2-2-004",
+      "target_chapter_ids": [
+        "IR-MATH-G8-CH-04"
+      ],
+      "answer_pattern": [
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "scenario_id": "synth-ch05-improving",
+      "student_id": "SYNTHETIC-M2-2-005",
+      "target_chapter_ids": [
+        "IR-MATH-G8-CH-05"
+      ],
+      "answer_pattern": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "scenario_id": "synth-ch06-variable",
+      "student_id": "SYNTHETIC-M2-2-006",
+      "target_chapter_ids": [
+        "IR-MATH-G8-CH-06"
+      ],
+      "answer_pattern": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "scenario_id": "synth-all-chapters-balanced",
+      "student_id": "SYNTHETIC-M2-2-007",
+      "target_chapter_ids": [],
+      "answer_pattern": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "scenario_id": "synth-all-chapters-low",
+      "student_id": "SYNTHETIC-M2-2-008",
+      "target_chapter_ids": [],
+      "answer_pattern": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    }
+  ]
+}
