@@ -1,0 +1,40 @@
+{
+  "adapter_version": "m3-postgres-practice-adapter-0.1",
+  "append_only_evidence_required": true,
+  "atomic_event_and_snapshot_write_required": true,
+  "create_idempotency_required": true,
+  "direct_pii_allowed": false,
+  "encrypted_at_rest_required": true,
+  "encrypted_in_transit_required": true,
+  "event_sequence_matches_snapshot_version": true,
+  "evidence_idempotency_required": true,
+  "external_telemetry_export_enabled": false,
+  "high_stakes_eligible": false,
+  "live_database_provisioned": false,
+  "live_integration_test_required_before_activation": true,
+  "m2_diagnostic_tables_reused": false,
+  "migration": "0002_m3_adaptive_practice_persistence.sql",
+  "next_milestone": "M3.3 Neon live migration + isolated practice integration",
+  "opaque_pseudonyms_required": true,
+  "optimistic_concurrency_required": true,
+  "production_activation_allowed": false,
+  "production_eligible": false,
+  "provider_family": "postgresql",
+  "requires_explicit_retention_policy_before_live_use": true,
+  "retention_controls": {
+    "indexed_for_purge_jobs": true,
+    "learner_pseudonym_deletion_workflow_required_before_pilot": true,
+    "learner_pseudonym_indexed": true,
+    "purge_after_required_on_events": true,
+    "purge_after_required_on_sessions": true
+  },
+  "retention_days": null,
+  "schema_version": "m3-postgres-practice-persistence-0.1",
+  "secrets_committed": false,
+  "source_contract_version": "m3-practice-persistence-0.1",
+  "source_evidence_schema_version": "m3-practice-evidence-0.1",
+  "tables": [
+    "alt_m3_practice_sessions",
+    "alt_m3_practice_events"
+  ]
+}
