@@ -21,9 +21,15 @@ from ai_learning_twin_learning_engine.adaptive_practice_evidence import (
     build_practice_append_command,
     new_practice_session,
 )
+from ai_learning_twin_learning_engine.practice_item_resolver import (
+    PracticeActionType,
+    PracticeItemResolution,
+    PracticeItemResolver,
+    create_default_practice_item_resolver,
+)
 
 
-PRACTICE_RUNTIME_VERSION = "m3-practice-runtime-0.1"
+PRACTICE_RUNTIME_VERSION = "m3-practice-runtime-0.2"
 PRACTICE_RUNTIME_MODE = "development-only-synthetic"
 
 SESSION_RE = re.compile(r"^ses_[A-Za-z0-9_-]{8,96}$")
@@ -114,9 +120,20 @@ class PracticeEvidenceRequest(BaseModel):
         )
 
 
+class PracticeItemResolveRequest(BaseModel):
+    action_type: PracticeActionType
+    target_skill_id: str = Field(min_length=1, max_length=160)
+    current_practice_item_id: str | None = Field(
+        default=None,
+        max_length=200,
+    )
+    synthetic: Literal[True] = True
+
+
 class PracticeSessionResponse(BaseModel):
     runtime_version: str
     runtime_mode: str
+    persistence_backend: str
     session_id: str
     learner_pseudonym: str
     version: int
@@ -190,10 +207,12 @@ def _response(
     action_type: str,
     action_target_skill_id: str,
     reason_code: str,
+    persistence_backend: str,
 ) -> PracticeSessionResponse:
     return PracticeSessionResponse(
         runtime_version=PRACTICE_RUNTIME_VERSION,
         runtime_mode=PRACTICE_RUNTIME_MODE,
+        persistence_backend=persistence_backend,
         session_id=snapshot.session_id,
         learner_pseudonym=snapshot.learner_pseudonym,
         version=snapshot.version,
@@ -221,12 +240,40 @@ def _response(
 
 def create_adaptive_practice_runtime_router(
     repository: PracticeEvidenceRepository | None = None,
+    *,
+    item_resolver: PracticeItemResolver | None = None,
+    persistence_backend: str = "memory",
 ) -> APIRouter:
     repo = repository or _DEFAULT_REPOSITORY
+    resolver = item_resolver or create_default_practice_item_resolver()
     router = APIRouter(
         prefix="/v1/adaptive-practice",
         tags=["adaptive-practice-runtime"],
     )
+
+    @router.post(
+        "/resolve-item",
+        response_model=PracticeItemResolution,
+    )
+    def resolve_item(
+        request: PracticeItemResolveRequest,
+    ) -> PracticeItemResolution:
+        try:
+            return resolver.resolve(
+                action_type=request.action_type,
+                target_skill_id=request.target_skill_id,
+                current_practice_item_id=request.current_practice_item_id,
+            )
+        except LookupError as exc:
+            raise HTTPException(
+                status_code=404,
+                detail=str(exc),
+            ) from exc
+        except ValueError as exc:
+            raise HTTPException(
+                status_code=422,
+                detail=str(exc),
+            ) from exc
 
     @router.post(
         "/sessions",
@@ -270,6 +317,7 @@ def create_adaptive_practice_runtime_router(
             action_type=action.action_type,
             action_target_skill_id=action.target_skill_id,
             reason_code=action.reason_code,
+            persistence_backend=persistence_backend,
         )
 
     @router.get(
@@ -307,6 +355,7 @@ def create_adaptive_practice_runtime_router(
             action_type=action.action_type,
             action_target_skill_id=action.target_skill_id,
             reason_code=action.reason_code,
+            persistence_backend=persistence_backend,
         )
 
     @router.post(
@@ -398,6 +447,7 @@ def create_adaptive_practice_runtime_router(
                     action_type,
                 ),
                 reason_code=str(replay["reason_code"]),
+                persistence_backend=persistence_backend,
             )
 
         if current.version != request.expected_version:
@@ -452,6 +502,7 @@ def create_adaptive_practice_runtime_router(
                 action_type,
             ),
             reason_code=reason_code,
+            persistence_backend=persistence_backend,
         )
 
     @router.get(
