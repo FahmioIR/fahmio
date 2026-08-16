@@ -17,6 +17,11 @@ from ai_learning_twin_learning_engine.socratic_tutor_provider import (
 GROQ_PROVIDER_VERSION = "m4-groq-provider-0.1"
 DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
 DEFAULT_GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_HTTP_USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/119.0.0.0 Safari/537.36"
+)
 
 
 class GroqProviderError(RuntimeError):
@@ -121,6 +126,8 @@ class GroqGptOss120bProvider(TutorGenerationProvider):
             headers={
                 "Authorization": f"Bearer {self._api_key}",
                 "Content-Type": "application/json",
+                "Accept": "application/json",
+                "User-Agent": GROQ_HTTP_USER_AGENT,
             },
         )
 

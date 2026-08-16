@@ -11,3 +11,7 @@ The adapter uses Chat Completions, strict JSON Schema output, low reasoning effo
 Public `/tutor` remains `provider=none`. M4.2 does not activate a live provider on the unauthenticated public alpha.
 
 Release requires 9/9 live cases, Persian and Socratic-question compliance, zero answer/forbidden/boundary violations, and zero provider errors.
+
+## HTTP client compatibility recovery
+
+The first Groq live attempt was rejected before inference with HTTP 403 / Cloudflare error 1010. The standard-library client now sends an explicit conventional User-Agent and `Accept: application/json`. No API key, model output, or Render configuration is changed by this compatibility fix.

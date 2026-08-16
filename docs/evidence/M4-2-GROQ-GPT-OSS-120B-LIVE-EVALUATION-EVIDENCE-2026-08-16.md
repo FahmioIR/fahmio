@@ -17,3 +17,6 @@
 - public `/tutor` remains `provider=none`
 - Issue #23 remains OPEN with acceptance 0/0/0
 - exact merge-SHA tag and GitHub Release complete
+
+- first Groq attempt: HTTP 403 / Cloudflare 1010 / 0 tokens / pre-merge / pre-Render
+- recovery: explicit conventional User-Agent + JSON Accept header, regression test, then updated exact-head CI

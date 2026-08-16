@@ -101,3 +101,43 @@ def test_generate_preserves_deterministic_mode_and_collects_usage() -> None:
 
     request_object = mocked.call_args.args[0]
     assert request_object.headers["Authorization"] == "Bearer local-test-key"
+
+def test_generate_sends_cloudflare_compatible_http_headers() -> None:
+    response_payload = {
+        "choices": [
+            {
+                "message": {
+                    "content": json.dumps(
+                        {
+                            "tutor_message_fa": (
+                                "برای شروع، مسئله از تو چه چیزی می‌خواهد؟"
+                            )
+                        },
+                        ensure_ascii=False,
+                    )
+                }
+            }
+        ],
+        "usage": {
+            "prompt_tokens": 100,
+            "completion_tokens": 20,
+            "total_tokens": 120,
+        },
+    }
+
+    provider = GroqGptOss120bProvider(
+        api_key="local-test-key"
+    )
+
+    with patch(
+        "urllib.request.urlopen",
+        return_value=_FakeResponse(response_payload),
+    ) as mocked:
+        provider.generate(_request())
+
+    request_object = mocked.call_args.args[0]
+    user_agent = request_object.get_header("User-agent")
+
+    assert isinstance(user_agent, str)
+    assert user_agent.startswith("Mozilla/5.0")
+    assert request_object.get_header("Accept") == "application/json"
