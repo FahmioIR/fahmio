@@ -875,3 +875,7 @@ from ai_learning_twin_learning_engine.socratic_tutor_runtime_gate import (
 )
 app.include_router(create_socratic_tutor_router())
 app.include_router(create_socratic_tutor_runtime_router())
+# M5.1 authenticated Teacher Intelligence API boundary.
+from .teacher_intelligence_api import router as teacher_intelligence_api_router
+
+app.include_router(teacher_intelligence_api_router)
