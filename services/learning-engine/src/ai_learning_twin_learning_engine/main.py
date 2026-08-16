@@ -870,4 +870,8 @@ from ai_learning_twin_learning_engine.socratic_tutor import (
     create_socratic_tutor_router,
 )
 
+from ai_learning_twin_learning_engine.socratic_tutor_runtime_gate import (
+    create_socratic_tutor_runtime_router,
+)
 app.include_router(create_socratic_tutor_router())
+app.include_router(create_socratic_tutor_runtime_router())
