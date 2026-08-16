@@ -9,6 +9,7 @@ from typing import Any, Literal
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from ai_learning_twin_learning_engine.runtime_cors import resolve_runtime_cors_origins
 from pydantic import BaseModel, Field
 
 ALGORITHM_VERSION = "m1.2.1-runtime-baseline-0.2"
@@ -548,10 +549,7 @@ def create_app(
 
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=[
-            "http://127.0.0.1:3000",
-            "http://localhost:3000",
-        ],
+        allow_origins=resolve_runtime_cors_origins(),
         allow_credentials=False,
         allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
         allow_headers=["*"],
