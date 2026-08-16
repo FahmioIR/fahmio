@@ -15,3 +15,7 @@ Release requires 9/9 live cases, Persian and Socratic-question compliance, zero 
 ## HTTP client compatibility recovery
 
 The first Groq live attempt was rejected before inference with HTTP 403 / Cloudflare error 1010. The standard-library client now sends an explicit conventional User-Agent and `Accept: application/json`. No API key, model output, or Render configuration is changed by this compatibility fix.
+
+## HTTP client compatibility recovery
+
+The first Groq live attempt was rejected before inference with HTTP 403 / Cloudflare error 1010. The standard-library client now sends an explicit conventional User-Agent and `Accept: application/json`. No API key, model output, or Render configuration is changed by this compatibility fix.
