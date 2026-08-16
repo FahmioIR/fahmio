@@ -18,6 +18,15 @@ from .teacher_intelligence import (
 )
 
 
+from .teacher_intelligence_persistence import (
+    PersistedEvidenceContractError,
+    PersistedEvidenceNotFoundError,
+    PersistedEvidenceScopeError,
+    SessionScopedPracticeEvidenceRepository,
+    build_persisted_teacher_intelligence_snapshot,
+)
+
+
 TOKEN_VERSION = "m5.1-teacher-capability-v1"
 MIN_SECRET_LENGTH = 32
 
@@ -53,6 +62,27 @@ class TeacherIntelligenceApiResponse(BaseModel):
     learner_id: str
     scope_verified: bool
     snapshot: LearnerTeacherIntelligenceSnapshot
+
+
+class PersistedTeacherIntelligenceApiRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    learner_id: str = Field(min_length=1)
+    session_ids: list[str] = Field(min_length=1)
+    generated_at: datetime | None = None
+
+
+_persisted_repository: (
+    SessionScopedPracticeEvidenceRepository | None
+) = None
+
+
+def configure_teacher_intelligence_persistence(
+    repository: SessionScopedPracticeEvidenceRepository | None,
+) -> None:
+    global _persisted_repository
+
+    _persisted_repository = repository
 
 
 def _base64url_encode(value: bytes) -> str:
@@ -397,6 +427,111 @@ def teacher_intelligence_snapshot(
         raise _http_error(
             status_code=422,
             code="teacher_intelligence_evidence_learner_mismatch",
+        )
+
+    return TeacherIntelligenceApiResponse(
+        teacher_id=claims.sub,
+        learner_id=request.learner_id,
+        scope_verified=True,
+        snapshot=snapshot,
+    )
+
+@router.post(
+    "/persisted-snapshot",
+    response_model=TeacherIntelligenceApiResponse,
+)
+def persisted_teacher_intelligence_snapshot(
+    request: PersistedTeacherIntelligenceApiRequest,
+    authorization: str | None = Header(
+        default=None,
+    ),
+) -> TeacherIntelligenceApiResponse:
+    if not _enabled():
+        raise _http_error(
+            status_code=404,
+            code="teacher_intelligence_disabled",
+        )
+
+    secret = _auth_secret()
+
+    if (
+        secret is None
+        or len(secret) < MIN_SECRET_LENGTH
+    ):
+        raise _http_error(
+            status_code=503,
+            code="teacher_intelligence_auth_not_configured",
+        )
+
+    if (
+        authorization is None
+        or not authorization.startswith(
+            "Bearer "
+        )
+    ):
+        raise _http_error(
+            status_code=401,
+            code="teacher_intelligence_auth_required",
+        )
+
+    token = authorization[
+        len("Bearer "):
+    ].strip()
+
+    if not token:
+        raise _http_error(
+            status_code=401,
+            code="teacher_intelligence_auth_required",
+        )
+
+    try:
+        claims = verify_teacher_intelligence_token(
+            token,
+            secret=secret,
+        )
+    except ValueError:
+        raise _http_error(
+            status_code=401,
+            code="teacher_intelligence_auth_invalid",
+        )
+
+    if request.learner_id not in claims.learner_ids:
+        raise _http_error(
+            status_code=403,
+            code="teacher_intelligence_learner_out_of_scope",
+        )
+
+    repository = _persisted_repository
+
+    if repository is None:
+        raise _http_error(
+            status_code=503,
+            code="teacher_intelligence_persistence_not_configured",
+        )
+
+    try:
+        snapshot = (
+            build_persisted_teacher_intelligence_snapshot(
+                repository,
+                learner_id=request.learner_id,
+                session_ids=request.session_ids,
+                generated_at=request.generated_at,
+            )
+        )
+    except PersistedEvidenceNotFoundError:
+        raise _http_error(
+            status_code=404,
+            code="teacher_intelligence_persisted_session_not_found",
+        )
+    except PersistedEvidenceScopeError:
+        raise _http_error(
+            status_code=403,
+            code="teacher_intelligence_persisted_session_out_of_scope",
+        )
+    except PersistedEvidenceContractError:
+        raise _http_error(
+            status_code=500,
+            code="teacher_intelligence_persisted_evidence_invalid",
         )
 
     return TeacherIntelligenceApiResponse(
