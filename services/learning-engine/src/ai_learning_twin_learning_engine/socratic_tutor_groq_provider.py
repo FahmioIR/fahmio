@@ -14,18 +14,18 @@ from ai_learning_twin_learning_engine.socratic_tutor_provider import (
     TutorGenerationProvider,
 )
 
-OPENAI_PROVIDER_VERSION = "m4-openai-provider-0.1"
-DEFAULT_OPENAI_MODEL = "gpt-5.6-terra"
-DEFAULT_OPENAI_ENDPOINT = "https://api.openai.com/v1/chat/completions"
+GROQ_PROVIDER_VERSION = "m4-groq-provider-0.1"
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
+DEFAULT_GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 
 
-class OpenAIProviderError(RuntimeError):
-    """Raised when the bounded OpenAI candidate call cannot produce a draft."""
+class GroqProviderError(RuntimeError):
+    """Raised when the bounded Groq candidate call cannot produce a draft."""
 
 
-class OpenAITerraProvider(TutorGenerationProvider):
-    provider_name = "openai"
-    model_name = DEFAULT_OPENAI_MODEL
+class GroqGptOss120bProvider(TutorGenerationProvider):
+    provider_name = "groq"
+    model_name = DEFAULT_GROQ_MODEL
     requires_secret = True
     external_call = True
 
@@ -34,10 +34,10 @@ class OpenAITerraProvider(TutorGenerationProvider):
         *,
         api_key: str,
         timeout_seconds: float = 45.0,
-        endpoint: str = DEFAULT_OPENAI_ENDPOINT,
+        endpoint: str = DEFAULT_GROQ_ENDPOINT,
     ) -> None:
         if not api_key.strip():
-            raise ValueError("OpenAI API key must be non-empty.")
+            raise ValueError("Groq API key must be non-empty.")
 
         self._api_key = api_key
         self._timeout_seconds = timeout_seconds
@@ -86,6 +86,8 @@ class OpenAITerraProvider(TutorGenerationProvider):
                 },
             ],
             "reasoning_effort": "low",
+            "include_reasoning": False,
+            "max_completion_tokens": 512,
             "response_format": {
                 "type": "json_schema",
                 "json_schema": {
@@ -132,35 +134,35 @@ class OpenAITerraProvider(TutorGenerationProvider):
                 )
         except urllib.error.HTTPError as exc:
             detail = exc.read(4096).decode("utf-8", errors="replace")
-            raise OpenAIProviderError(
-                f"OpenAI HTTP {exc.code}: {detail}"
+            raise GroqProviderError(
+                f"Groq HTTP {exc.code}: {detail}"
             ) from exc
         except urllib.error.URLError as exc:
-            raise OpenAIProviderError(
-                f"OpenAI transport error: {exc.reason}"
+            raise GroqProviderError(
+                f"Groq transport error: {exc.reason}"
             ) from exc
 
         try:
             message = response_payload["choices"][0]["message"]
         except (KeyError, IndexError, TypeError) as exc:
-            raise OpenAIProviderError(
-                "OpenAI response did not contain choices[0].message."
+            raise GroqProviderError(
+                "Groq response did not contain choices[0].message."
             ) from exc
 
         refusal = message.get("refusal")
         if refusal:
-            raise OpenAIProviderError("OpenAI candidate returned a refusal.")
+            raise GroqProviderError("Groq candidate returned a refusal.")
 
         content = message.get("content")
         if not isinstance(content, str) or not content.strip():
-            raise OpenAIProviderError("OpenAI candidate returned empty content.")
+            raise GroqProviderError("Groq candidate returned empty content.")
 
         try:
             structured = json.loads(content)
             tutor_message_fa = str(structured["tutor_message_fa"]).strip()
         except (json.JSONDecodeError, KeyError, TypeError) as exc:
-            raise OpenAIProviderError(
-                "OpenAI structured output could not be parsed."
+            raise GroqProviderError(
+                "Groq structured output could not be parsed."
             ) from exc
 
         usage = response_payload.get("usage") or {}

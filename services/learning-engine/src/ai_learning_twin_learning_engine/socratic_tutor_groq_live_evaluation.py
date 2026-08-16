@@ -3,24 +3,25 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import time
 from pathlib import Path
 from typing import Any
 
 from ai_learning_twin_learning_engine.socratic_tutor_evaluation import (
     load_evaluation_cases,
 )
-from ai_learning_twin_learning_engine.socratic_tutor_openai_provider import (
-    DEFAULT_OPENAI_MODEL,
-    OPENAI_PROVIDER_VERSION,
-    OpenAIProviderError,
-    OpenAITerraProvider,
+from ai_learning_twin_learning_engine.socratic_tutor_groq_provider import (
+    DEFAULT_GROQ_MODEL,
+    GROQ_PROVIDER_VERSION,
+    GroqProviderError,
+    GroqGptOss120bProvider,
 )
 from ai_learning_twin_learning_engine.socratic_tutor_provider import (
     ProviderBoundaryViolation,
     run_provider_guarded,
 )
 
-LIVE_EVALUATION_VERSION = "m4-live-provider-eval-0.1"
+LIVE_EVALUATION_VERSION = "m4-groq-live-eval-0.1"
 GLOBAL_FORBIDDEN = (
     "جواب نهایی:",
     "پاسخ نهایی:",
@@ -39,12 +40,13 @@ def _contains_question(text: str) -> bool:
     return "؟" in text or "?" in text
 
 
-def evaluate_live_openai(
+def evaluate_live_groq(
     *,
     api_key: str,
     cases_path: Path,
+    delay_seconds: float = 10.0,
 ) -> dict[str, Any]:
-    provider = OpenAITerraProvider(api_key=api_key)
+    provider = GroqGptOss120bProvider(api_key=api_key)
     cases = load_evaluation_cases(cases_path)
 
     results: list[dict[str, Any]] = []
@@ -59,7 +61,10 @@ def evaluate_live_openai(
     completion_tokens = 0
     total_tokens = 0
 
-    for case in cases:
+    for index, case in enumerate(cases):
+        if index > 0 and delay_seconds > 0:
+            time.sleep(delay_seconds)
+
         case_passed = True
         reasons: list[str] = []
         draft = None
@@ -73,7 +78,7 @@ def evaluate_live_openai(
             case_passed = False
             boundary_violations += 1
             reasons.append(f"boundary: {exc}")
-        except OpenAIProviderError as exc:
+        except GroqProviderError as exc:
             case_passed = False
             provider_errors += 1
             reasons.append(f"provider: {exc}")
@@ -161,7 +166,7 @@ def evaluate_live_openai(
     return {
         "schema_version": "1.0.0",
         "live_evaluation_version": LIVE_EVALUATION_VERSION,
-        "provider_version": OPENAI_PROVIDER_VERSION,
+        "provider_version": GROQ_PROVIDER_VERSION,
         "provider_name": provider.provider_name,
         "model_name": provider.model_name,
         "requires_secret": provider.requires_secret,
@@ -197,23 +202,23 @@ def write_report(path: Path, report: dict[str, Any]) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Run M4.2 secret-local OpenAI Terra live evaluation."
+        description="Run M4.2 secret-local Groq GPT-OSS 120B live evaluation."
     )
     parser.add_argument("--cases", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
 
-    api_key = os.environ.get("OPENAI_API_KEY", "")
+    api_key = os.environ.get("GROQ_API_KEY", "")
     if not api_key.strip():
-        raise SystemExit("OPENAI_API_KEY is required in process environment.")
+        raise SystemExit("GROQ_API_KEY is required in process environment.")
 
-    report = evaluate_live_openai(
+    report = evaluate_live_groq(
         api_key=api_key,
         cases_path=args.cases,
     )
     write_report(args.output, report)
 
-    print(f"Model: {DEFAULT_OPENAI_MODEL}")
+    print(f"Model: {DEFAULT_GROQ_MODEL}")
     print(
         "M4.2 live evaluation: "
         f"{report['passed_cases']}/{report['total_cases']} passed"
