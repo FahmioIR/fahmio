@@ -865,3 +865,9 @@ app.include_router(
         persistence_backend=_m35_practice_binding.backend,
     )
 )
+
+from ai_learning_twin_learning_engine.socratic_tutor import (
+    create_socratic_tutor_router,
+)
+
+app.include_router(create_socratic_tutor_router())
