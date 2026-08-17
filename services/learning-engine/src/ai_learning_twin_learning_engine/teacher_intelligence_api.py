@@ -37,13 +37,20 @@ router = APIRouter(
 )
 
 
+MAX_TEACHER_CAPABILITY_LEARNERS = 100
+MAX_TEACHER_OVERVIEW_LEARNERS = 10
+MAX_TEACHER_OVERVIEW_SESSION_LIMIT = 25
+
 class TeacherCapabilityClaims(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     version: str = TOKEN_VERSION
     sub: str = Field(min_length=1)
     role: str = "teacher"
-    learner_ids: list[str]
+    learner_ids: list[str] = Field(
+        min_length=1,
+        max_length=MAX_TEACHER_CAPABILITY_LEARNERS,
+    )
     iat: int
     exp: int
 
@@ -85,6 +92,44 @@ class DiscoveredPersistedTeacherIntelligenceApiRequest(
         le=100,
     )
     generated_at: datetime | None = None
+
+
+class BoundedMultiLearnerTeacherOverviewRequest(
+    BaseModel
+):
+    model_config = ConfigDict(extra="forbid")
+
+    learner_ids: list[str] = Field(
+        min_length=1,
+        max_length=MAX_TEACHER_OVERVIEW_LEARNERS,
+    )
+    session_limit: int = Field(
+        default=25,
+        ge=1,
+        le=MAX_TEACHER_OVERVIEW_SESSION_LIMIT,
+    )
+    generated_at: datetime | None = None
+
+
+class BoundedMultiLearnerTeacherOverviewItem(
+    BaseModel
+):
+    learner_id: str
+    status: str
+    snapshot: LearnerTeacherIntelligenceSnapshot | None = None
+
+
+class BoundedMultiLearnerTeacherOverviewResponse(
+    BaseModel
+):
+    teacher_id: str
+    scope_verified: bool
+    requested_count: int
+    snapshot_count: int
+    no_evidence_count: int
+    items: list[
+        BoundedMultiLearnerTeacherOverviewItem
+    ]
 
 
 _persisted_repository: (
@@ -650,4 +695,160 @@ def discovered_persisted_teacher_intelligence_snapshot(
         learner_id=request.learner_id,
         scope_verified=True,
         snapshot=snapshot,
+    )
+
+@router.post(
+    "/discovered-overview",
+    response_model=BoundedMultiLearnerTeacherOverviewResponse,
+)
+def bounded_multi_learner_teacher_overview(
+    request: BoundedMultiLearnerTeacherOverviewRequest,
+    authorization: str | None = Header(
+        default=None,
+    ),
+) -> BoundedMultiLearnerTeacherOverviewResponse:
+    if not _enabled():
+        raise _http_error(
+            status_code=404,
+            code="teacher_intelligence_disabled",
+        )
+
+    secret = _auth_secret()
+
+    if (
+        secret is None
+        or len(secret) < MIN_SECRET_LENGTH
+    ):
+        raise _http_error(
+            status_code=503,
+            code="teacher_intelligence_auth_not_configured",
+        )
+
+    if (
+        authorization is None
+        or not authorization.startswith(
+            "Bearer "
+        )
+    ):
+        raise _http_error(
+            status_code=401,
+            code="teacher_intelligence_auth_required",
+        )
+
+    token = authorization[
+        len("Bearer "):
+    ].strip()
+
+    if not token:
+        raise _http_error(
+            status_code=401,
+            code="teacher_intelligence_auth_required",
+        )
+
+    try:
+        claims = verify_teacher_intelligence_token(
+            token,
+            secret=secret,
+        )
+    except ValueError:
+        raise _http_error(
+            status_code=401,
+            code="teacher_intelligence_auth_invalid",
+        )
+
+    learner_ids = [
+        learner_id.strip()
+        for learner_id in request.learner_ids
+    ]
+
+    if (
+        any(
+            not learner_id
+            for learner_id in learner_ids
+        )
+        or len(set(learner_ids))
+        != len(learner_ids)
+    ):
+        raise _http_error(
+            status_code=422,
+            code="teacher_intelligence_overview_learner_ids_invalid",
+        )
+
+    if any(
+        learner_id not in claims.learner_ids
+        for learner_id in learner_ids
+    ):
+        raise _http_error(
+            status_code=403,
+            code="teacher_intelligence_learner_out_of_scope",
+        )
+
+    repository = _persisted_repository
+
+    if repository is None:
+        raise _http_error(
+            status_code=503,
+            code="teacher_intelligence_persistence_not_configured",
+        )
+
+    items: list[
+        BoundedMultiLearnerTeacherOverviewItem
+    ] = []
+
+    snapshot_count = 0
+    no_evidence_count = 0
+
+    for learner_id in learner_ids:
+        try:
+            snapshot = (
+                build_discovered_persisted_teacher_intelligence_snapshot(
+                    repository,
+                    learner_id=learner_id,
+                    limit=request.session_limit,
+                    generated_at=request.generated_at,
+                )
+            )
+        except AttributeError:
+            raise _http_error(
+                status_code=503,
+                code="teacher_intelligence_session_discovery_not_supported",
+            )
+        except PersistedEvidenceNotFoundError:
+            no_evidence_count += 1
+            items.append(
+                BoundedMultiLearnerTeacherOverviewItem(
+                    learner_id=learner_id,
+                    status="no_persisted_sessions",
+                    snapshot=None,
+                )
+            )
+            continue
+        except PersistedEvidenceScopeError:
+            raise _http_error(
+                status_code=500,
+                code="teacher_intelligence_session_discovery_scope_invariant",
+            )
+        except PersistedEvidenceContractError:
+            raise _http_error(
+                status_code=500,
+                code="teacher_intelligence_persisted_evidence_invalid",
+            )
+
+        snapshot_count += 1
+
+        items.append(
+            BoundedMultiLearnerTeacherOverviewItem(
+                learner_id=learner_id,
+                status="ready",
+                snapshot=snapshot,
+            )
+        )
+
+    return BoundedMultiLearnerTeacherOverviewResponse(
+        teacher_id=claims.sub,
+        scope_verified=True,
+        requested_count=len(learner_ids),
+        snapshot_count=snapshot_count,
+        no_evidence_count=no_evidence_count,
+        items=items,
     )
