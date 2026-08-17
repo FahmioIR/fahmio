@@ -543,6 +543,62 @@ class PostgresPracticeEvidenceRepository(
         finally:
             connection.close()
 
+    def list_sessions_for_learner(
+        self,
+        learner_pseudonym: str,
+        *,
+        limit: int = 100,
+    ) -> list[PracticeSessionSnapshot]:
+        learner = str(learner_pseudonym).strip()
+
+        if not learner:
+            raise ValueError(
+                "learner_pseudonym must not be empty"
+            )
+
+        if not 1 <= limit <= 100:
+            raise ValueError(
+                "limit must be between 1 and 100"
+            )
+
+        connection = self._connection_factory()
+        cursor = connection.cursor()
+
+        try:
+            self._set_statement_timeout(cursor)
+            cursor.execute(
+                """
+                SELECT
+                    session_id,
+                    learner_pseudonym,
+                    version,
+                    status,
+                    target_skill_id,
+                    mastery_probability,
+                    confidence,
+                    prerequisite_gaps_json::text,
+                    active_misconception_ids_json::text,
+                    consecutive_incorrect,
+                    consecutive_correct,
+                    successful_retrievals,
+                    next_review_due_at,
+                    last_action_type,
+                    policy_version,
+                    updated_at
+                FROM alt_m3_practice_sessions
+                WHERE learner_pseudonym = %s
+                ORDER BY updated_at DESC, session_id ASC
+                LIMIT %s
+                """,
+                (learner, limit),
+            )
+            return [
+                _snapshot_from_row(row)
+                for row in cursor.fetchall()
+            ]
+        finally:
+            connection.close()
+
     def append_evidence_and_update_snapshot(
         self,
         command: PracticeAppendCommand,

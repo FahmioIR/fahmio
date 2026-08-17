@@ -23,6 +23,7 @@ from .teacher_intelligence_persistence import (
     PersistedEvidenceNotFoundError,
     PersistedEvidenceScopeError,
     SessionScopedPracticeEvidenceRepository,
+    build_discovered_persisted_teacher_intelligence_snapshot,
     build_persisted_teacher_intelligence_snapshot,
 )
 
@@ -69,6 +70,20 @@ class PersistedTeacherIntelligenceApiRequest(BaseModel):
 
     learner_id: str = Field(min_length=1)
     session_ids: list[str] = Field(min_length=1)
+    generated_at: datetime | None = None
+
+
+class DiscoveredPersistedTeacherIntelligenceApiRequest(
+    BaseModel
+):
+    model_config = ConfigDict(extra="forbid")
+
+    learner_id: str = Field(min_length=1)
+    session_limit: int = Field(
+        default=100,
+        ge=1,
+        le=100,
+    )
     generated_at: datetime | None = None
 
 
@@ -527,6 +542,102 @@ def persisted_teacher_intelligence_snapshot(
         raise _http_error(
             status_code=403,
             code="teacher_intelligence_persisted_session_out_of_scope",
+        )
+    except PersistedEvidenceContractError:
+        raise _http_error(
+            status_code=500,
+            code="teacher_intelligence_persisted_evidence_invalid",
+        )
+
+    return TeacherIntelligenceApiResponse(
+        teacher_id=claims.sub,
+        learner_id=request.learner_id,
+        scope_verified=True,
+        snapshot=snapshot,
+    )
+
+@router.post(
+    "/discovered-persisted-snapshot",
+    response_model=TeacherIntelligenceApiResponse,
+)
+def discovered_persisted_teacher_intelligence_snapshot(
+    request: DiscoveredPersistedTeacherIntelligenceApiRequest,
+    authorization: str | None = Header(default=None),
+) -> TeacherIntelligenceApiResponse:
+    if not _enabled():
+        raise _http_error(
+            status_code=404,
+            code="teacher_intelligence_disabled",
+        )
+
+    secret = _auth_secret()
+
+    if secret is None or len(secret) < MIN_SECRET_LENGTH:
+        raise _http_error(
+            status_code=503,
+            code="teacher_intelligence_auth_not_configured",
+        )
+
+    if authorization is None or not authorization.startswith("Bearer "):
+        raise _http_error(
+            status_code=401,
+            code="teacher_intelligence_auth_required",
+        )
+
+    token = authorization[len("Bearer "):].strip()
+
+    if not token:
+        raise _http_error(
+            status_code=401,
+            code="teacher_intelligence_auth_required",
+        )
+
+    try:
+        claims = verify_teacher_intelligence_token(
+            token,
+            secret=secret,
+        )
+    except ValueError:
+        raise _http_error(
+            status_code=401,
+            code="teacher_intelligence_auth_invalid",
+        )
+
+    if request.learner_id not in claims.learner_ids:
+        raise _http_error(
+            status_code=403,
+            code="teacher_intelligence_learner_out_of_scope",
+        )
+
+    repository = _persisted_repository
+
+    if repository is None:
+        raise _http_error(
+            status_code=503,
+            code="teacher_intelligence_persistence_not_configured",
+        )
+
+    try:
+        snapshot = build_discovered_persisted_teacher_intelligence_snapshot(
+            repository,
+            learner_id=request.learner_id,
+            limit=request.session_limit,
+            generated_at=request.generated_at,
+        )
+    except AttributeError:
+        raise _http_error(
+            status_code=503,
+            code="teacher_intelligence_session_discovery_not_supported",
+        )
+    except PersistedEvidenceNotFoundError:
+        raise _http_error(
+            status_code=404,
+            code="teacher_intelligence_persisted_sessions_not_found",
+        )
+    except PersistedEvidenceScopeError:
+        raise _http_error(
+            status_code=500,
+            code="teacher_intelligence_session_discovery_scope_invariant",
         )
     except PersistedEvidenceContractError:
         raise _http_error(

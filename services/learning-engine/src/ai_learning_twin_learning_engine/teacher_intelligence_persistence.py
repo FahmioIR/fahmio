@@ -27,6 +27,19 @@ class SessionScopedPracticeEvidenceRepository(Protocol):
         ...
 
 
+class LearnerSessionDiscoveryRepository(
+    SessionScopedPracticeEvidenceRepository,
+    Protocol,
+):
+    def list_sessions_for_learner(
+        self,
+        learner_pseudonym: str,
+        *,
+        limit: int = 100,
+    ) -> Sequence[Any]:
+        ...
+
+
 class PersistedEvidenceScopeError(ValueError):
     pass
 
@@ -352,6 +365,85 @@ def load_session_owned_teacher_intelligence_evidence(
             item.observed_at,
             item.evidence_id,
         ),
+    )
+
+
+def discover_practice_session_ids_for_learner(
+    repository: LearnerSessionDiscoveryRepository,
+    *,
+    learner_id: str,
+    limit: int = 100,
+) -> list[str]:
+    learner_id = _required_text(
+        learner_id,
+        name="learner_id",
+    )
+
+    if not 1 <= limit <= 100:
+        raise PersistedEvidenceContractError(
+            "session discovery limit must be between 1 and 100"
+        )
+
+    snapshots = list(
+        repository.list_sessions_for_learner(
+            learner_id,
+            limit=limit,
+        )
+    )
+
+    if not snapshots:
+        raise PersistedEvidenceNotFoundError(
+            "no persisted practice sessions found for learner"
+        )
+
+    session_ids: list[str] = []
+    seen: set[str] = set()
+
+    for snapshot in snapshots:
+        owner = _required_text(
+            getattr(snapshot, "learner_pseudonym", ""),
+            name="discovered learner_pseudonym",
+        )
+
+        if owner != learner_id:
+            raise PersistedEvidenceScopeError(
+                "learner-scoped discovery returned an out-of-scope session"
+            )
+
+        session_id = _required_text(
+            getattr(snapshot, "session_id", ""),
+            name="discovered session_id",
+        )
+
+        if session_id in seen:
+            raise PersistedEvidenceContractError(
+                "learner-scoped discovery returned duplicate session_id"
+            )
+
+        seen.add(session_id)
+        session_ids.append(session_id)
+
+    return session_ids
+
+
+def build_discovered_persisted_teacher_intelligence_snapshot(
+    repository: LearnerSessionDiscoveryRepository,
+    *,
+    learner_id: str,
+    limit: int = 100,
+    generated_at: datetime | None = None,
+) -> LearnerTeacherIntelligenceSnapshot:
+    session_ids = discover_practice_session_ids_for_learner(
+        repository,
+        learner_id=learner_id,
+        limit=limit,
+    )
+
+    return build_persisted_teacher_intelligence_snapshot(
+        repository,
+        learner_id=learner_id,
+        session_ids=session_ids,
+        generated_at=generated_at,
     )
 
 
