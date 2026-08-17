@@ -79,6 +79,7 @@ class PracticeEvidenceRepository(Protocol):
         session_id: str,
     ) -> PracticeSessionSnapshot | None: ...
 
+
     def append_evidence_and_update_snapshot(
         self,
         command: PracticeAppendCommand,
@@ -392,6 +393,41 @@ class InMemoryPracticeEvidenceRepository:
         session_id: str,
     ) -> PracticeSessionSnapshot | None:
         return self._sessions.get(session_id)
+
+    def list_sessions_for_learner(
+        self,
+        learner_pseudonym: str,
+        *,
+        limit: int = 100,
+    ) -> list[PracticeSessionSnapshot]:
+        learner = _require_nonempty(
+            learner_pseudonym,
+            name="learner_pseudonym",
+        )
+
+        if not 1 <= limit <= 100:
+            raise ValueError(
+                "limit must be between 1 and 100"
+            )
+
+        matches = [
+            snapshot
+            for snapshot in self._sessions.values()
+            if snapshot.learner_pseudonym == learner
+        ]
+
+        matches.sort(
+            key=lambda snapshot: snapshot.session_id
+        )
+        matches.sort(
+            key=lambda snapshot: (
+                snapshot.updated_at
+                or datetime.min.replace(tzinfo=UTC)
+            ),
+            reverse=True,
+        )
+
+        return matches[:limit]
 
     def append_evidence_and_update_snapshot(
         self,
