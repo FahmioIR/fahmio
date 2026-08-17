@@ -1,8 +1,8 @@
-# AI Learning Twin — Agent Contract
+# Fahmio · فهمیو — Agent Contract
 
 ## Product invariant
 
-Do not turn AI Learning Twin into a generic chatbot.
+Do not turn Fahmio into a generic chatbot.
 
 Every learning feature must connect to one or more of:
 - skill

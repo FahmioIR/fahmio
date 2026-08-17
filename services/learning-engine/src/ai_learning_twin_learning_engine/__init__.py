@@ -1,3 +1,3 @@
-"""AI Learning Twin learning engine package."""
+"""Fahmio learning engine package."""
 
 __all__ = []

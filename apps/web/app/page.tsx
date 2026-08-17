@@ -373,7 +373,7 @@ export default function Home() {
                   همزاد یادگیری هوشمند
                 </h1>
                 <span className="text-sm font-bold tracking-wide text-slate-400">
-                  AI Learning Twin
+                  Fahmio · فهمیو
                 </span>
               </div>
 

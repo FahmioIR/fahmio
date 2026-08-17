@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "AI Learning Twin Grade 8 Mathematics Misconception Record",
+  "title": "Fahmio Grade 8 Mathematics Misconception Record",
   "type": "object",
   "additionalProperties": false,
   "required": [

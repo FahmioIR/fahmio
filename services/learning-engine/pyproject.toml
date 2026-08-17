@@ -1,7 +1,7 @@
 [project]
 name = "ai-learning-twin-learning-engine"
 version = "0.1.0"
-description = "Diagnostic, mastery and adaptive learning engine for AI Learning Twin"
+description = "Diagnostic, mastery and adaptive learning engine for Fahmio"
 requires-python = ">=3.14,<3.15"
 classifiers = [
   "Private :: Do Not Upload"

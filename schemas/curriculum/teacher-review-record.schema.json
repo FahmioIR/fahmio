@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://amirmotefaker.ir/schemas/ai-learning-twin/teacher-review-record.schema.json",
-  "title": "AI Learning Twin Qualified Teacher Review Record",
+  "title": "Fahmio Qualified Teacher Review Record",
   "type": "object",
   "additionalProperties": false,
   "required": [

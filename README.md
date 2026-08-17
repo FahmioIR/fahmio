@@ -1,10 +1,10 @@
-# AI Learning Twin
+# Fahmio · فهمیو
 
-**Codename:** AI Learning Twin  
+**Brand:** Fahmio · فهمیو — https://fahmio.ir
 **Focus:** Persian-first adaptive learning for Iranian education  
 **Initial domain:** Grade 8 Mathematics
 
-AI Learning Twin models what each learner knows, which misconceptions they hold, and what their next best learning action should be.
+Fahmio models what each learner knows, which misconceptions they hold, and what their next best learning action should be.
 
 ## Product thesis
 

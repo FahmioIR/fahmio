@@ -3,7 +3,7 @@ import "@fontsource-variable/vazirmatn/wght.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "همزاد یادگیری هوشمند | AI Learning Twin",
+  title: "فهمیو | Fahmio — سیستم یادگیری تطبیقی",
   description: "محیط یادگیری تطبیقی فارسی برای ریاضی پایهٔ هشتم"
 };
 

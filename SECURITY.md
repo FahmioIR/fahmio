@@ -2,7 +2,7 @@
 
 ## Baseline
 
-AI Learning Twin is intended for educational use and may eventually process data about minors. Security and privacy are product requirements.
+Fahmio is intended for educational use and may eventually process data about minors. Security and privacy are product requirements.
 
 ### Never commit
 - API keys
