@@ -27,6 +27,12 @@ from .teacher_intelligence_persistence import (
     build_persisted_teacher_intelligence_snapshot,
 )
 
+from .teacher_attention_queue import (
+    TeacherAttentionCandidate,
+    TeacherAttentionQueueResult,
+    build_teacher_attention_queue,
+)
+
 
 TOKEN_VERSION = "m5.1-teacher-capability-v1"
 MIN_SECRET_LENGTH = 32
@@ -851,4 +857,52 @@ def bounded_multi_learner_teacher_overview(
         snapshot_count=snapshot_count,
         no_evidence_count=no_evidence_count,
         items=items,
+    )
+
+class TeacherAttentionQueueApiResponse(
+    BaseModel
+):
+    model_config = ConfigDict(
+        extra="forbid"
+    )
+
+    teacher_id: str
+    scope_verified: bool
+    requested_count: int
+    queue: TeacherAttentionQueueResult
+
+
+@router.post(
+    "/attention-queue",
+    response_model=TeacherAttentionQueueApiResponse,
+)
+def teacher_attention_queue(
+    request: BoundedMultiLearnerTeacherOverviewRequest,
+    authorization: str | None = Header(
+        default=None,
+    ),
+) -> TeacherAttentionQueueApiResponse:
+    overview = bounded_multi_learner_teacher_overview(
+        request=request,
+        authorization=authorization,
+    )
+
+    candidates = [
+        TeacherAttentionCandidate(
+            learner_id=item.learner_id,
+            status=item.status,
+            snapshot=item.snapshot,
+        )
+        for item in overview.items
+    ]
+
+    queue = build_teacher_attention_queue(
+        candidates
+    )
+
+    return TeacherAttentionQueueApiResponse(
+        teacher_id=overview.teacher_id,
+        scope_verified=overview.scope_verified,
+        requested_count=overview.requested_count,
+        queue=queue,
     )
