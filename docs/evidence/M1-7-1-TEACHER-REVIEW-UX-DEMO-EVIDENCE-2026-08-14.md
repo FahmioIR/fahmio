@@ -4,7 +4,7 @@ Date: 2026-08-14
 
 ## Base lock
 
-- repository: `AmirMotefaker/AI-Learning-Twin`
+- repository: `FahmioIR/fahmio`
 - required base release: `v0.6.0-m1.6`
 - required base SHA: `c60b06ac28a868834757bd3544b8afa46746f847`
 - accepted skills at base: 0

@@ -2,7 +2,7 @@
 
 ## Base
 
-- Repository: `AmirMotefaker/AI-Learning-Twin`
+- Repository: `FahmioIR/fahmio`
 - Required base release: `v0.2.2-m1.2`
 - Required base SHA: `ca07a5c28393df22e4a726ea523c2b7d2781fe43`
 - Released curriculum at base: 54 source-aligned skills, 0 accepted skills
