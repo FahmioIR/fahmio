@@ -1,5 +1,5 @@
 [project]
-name = "ai-learning-twin-learning-engine"
+name = "fahmio-learning-engine"
 version = "0.1.0"
 description = "Diagnostic, mastery and adaptive learning engine for Fahmio"
 requires-python = ">=3.14,<3.15"
@@ -26,3 +26,6 @@ build-backend = "uv_build"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.uv.build-backend]
+module-name = "ai_learning_twin_learning_engine"
