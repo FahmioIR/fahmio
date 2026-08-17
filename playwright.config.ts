@@ -41,7 +41,7 @@ export default defineConfig({
     },
     {
       command:
-        "pnpm --filter @alt/web exec next dev --turbopack --hostname 127.0.0.1 --port 3000",
+        "pnpm --filter @fahmio/web exec next dev --turbopack --hostname 127.0.0.1 --port 3000",
       cwd: ".",
       url: "http://127.0.0.1:3000/practice",
       timeout: 120_000,

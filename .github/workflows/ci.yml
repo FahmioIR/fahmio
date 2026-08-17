@@ -27,7 +27,7 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
       - name: Build web
-        run: pnpm --filter @alt/web build
+        run: pnpm --filter @fahmio/web build
 
   learning-engine:
     runs-on: ubuntu-latest

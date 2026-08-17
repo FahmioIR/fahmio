@@ -1,5 +1,5 @@
 {
-  "name": "@alt/web",
+  "name": "@fahmio/web",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
