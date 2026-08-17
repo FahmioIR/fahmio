@@ -731,7 +731,7 @@ export default function TeacherReviewPage() {
         <div className="mx-auto max-w-3xl">
           <div className="mb-8 rounded-3xl bg-slate-950 p-7 text-white shadow-xl">
             <p className="mb-2 text-sm font-semibold text-sky-300">
-              AI Learning Twin · M1.7.1
+              Fahmio · M1.7.1
             </p>
             <h1 className="text-3xl font-black sm:text-4xl">
               پنل بازبینی معلم ریاضی پایه هشتم

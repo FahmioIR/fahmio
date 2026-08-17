@@ -539,7 +539,7 @@ def create_app(
     store = SQLiteStateStore(_resolve_state_db(state_db_path))
 
     app = FastAPI(
-        title="AI Learning Twin — Learning Engine",
+        title="Fahmio — Learning Engine",
         version="0.2.0-m1.2.1",
         description=(
             "Runtime vertical slice over the source-aligned Grade 8 Math "

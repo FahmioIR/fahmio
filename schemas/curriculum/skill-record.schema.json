@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "AI Learning Twin Grade 8 Mathematics Skill Record",
+  "title": "Fahmio Grade 8 Mathematics Skill Record",
   "type": "object",
   "additionalProperties": false,
   "required": [

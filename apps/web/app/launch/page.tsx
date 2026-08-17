@@ -53,7 +53,7 @@ export default function LaunchShowcasePage() {
         <div className={styles.heroContent}>
           <div className={styles.badgeRow}>
             <span className={styles.badgePrimary}>
-              AI Learning Twin · M1.7.2
+              Fahmio · M1.7.2
             </span>
             <span className={styles.badgeSecondary}>
               نسخه نمایشی قابل اشتراک
@@ -71,7 +71,7 @@ export default function LaunchShowcasePage() {
           </h1>
 
           <p className={styles.lead}>
-            AI Learning Twin یک زیرساخت یادگیری تطبیقی فارسی‌محور است که
+            فهمیو (Fahmio) یک زیرساخت یادگیری تطبیقی فارسی‌محور است که
             برنامه درسی، مهارت‌ها، تشخیص، مدل دانش‌آموز و تصمیم «قدم بعدی»
             را در یک جریان قابل ردیابی به هم متصل می‌کند.
           </p>
@@ -249,7 +249,7 @@ export default function LaunchShowcasePage() {
 
       <footer className={styles.footer}>
         <div>
-          <strong>AI Learning Twin</strong>
+          <strong>Fahmio · فهمیو</strong>
           <span>Product Showcase · M1.7.2</span>
         </div>
 

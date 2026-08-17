@@ -1,4 +1,4 @@
-# AI Learning Twin — Learning Engine
+# Fahmio — Learning Engine
 
 Python package for diagnostic, mastery and adaptive-learning logic.
 
