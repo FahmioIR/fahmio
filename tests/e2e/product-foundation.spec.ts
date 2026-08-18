@@ -11,7 +11,7 @@ test("product foundation exposes the role entry and curriculum structure", async
   await page.goto("/curriculum");
   await expect(page.getByRole("heading", { name: "ابتدایی دورهٔ اول" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "متوسطهٔ دوم" })).toBeVisible();
-  await expect(page.getByText(/محتوای فعال فعلی: ریاضی پایهٔ هشتم/)).toBeVisible();
+  await expect(page.getByText(/گراف مهارت فعال فعلی: ریاضی پایهٔ هشتم/)).toBeVisible();
 });
 
 test("product foundation exposes student, teacher and how-it-works routes", async ({
