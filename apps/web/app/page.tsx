@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+
 import { useEffect, useMemo, useState } from "react";
 import styles from "./homepage.module.css";
 
@@ -25,7 +25,7 @@ const copy = {
     themeLight: "حالت روشن",
     themeDark: "حالت تاریک",
     nav: [
-      ["چطور کار می‌کند", "#how"],
+      ["فهمیو چطور کار می‌کند", "/how-it-works"],
       ["قابلیت‌ها", "#features"],
       ["برای معلم", "#teacher"],
       ["اعتماد آموزشی", "#trust"]
@@ -36,7 +36,7 @@ const copy = {
     heroLead:
       "فهمیو وضعیت واقعی یادگیری را از روی مهارت‌ها، پیش‌نیازها، پاسخ‌های تشخیصی و سابقهٔ تلاش‌ها مدل می‌کند تا قدم بعدی یادگیری روشن، شخصی‌سازی‌شده و قابل توضیح باشد.",
     primaryCta: "شروع تجربه یادگیری",
-    secondaryCta: "دیدن معماری محصول",
+    secondaryCta: "فهمیو چطور کار می‌کند",
     heroNote: "نسخهٔ فعلی با ریاضی پایهٔ هشتم شروع شده و برای توسعهٔ تدریجی دامنه‌های آموزشی طراحی شده است.",
     visualLabel: "سیستم یادگیری تطبیقی",
     visualTitle: "تشخیص → مدل دانش‌آموز → قدم بعدی",
@@ -110,7 +110,7 @@ const copy = {
     themeLight: "Light mode",
     themeDark: "Dark mode",
     nav: [
-      ["How it works", "#how"],
+      ["How Fahmio works", "/how-it-works"],
       ["Capabilities", "#features"],
       ["For teachers", "#teacher"],
       ["Learning trust", "#trust"]
@@ -121,7 +121,7 @@ const copy = {
     heroLead:
       "Fahmio models real learning state from skills, prerequisites, diagnostic responses and attempt history so the next learning step can be personalized, clear and explainable.",
     primaryCta: "Start learning experience",
-    secondaryCta: "Explore product architecture",
+    secondaryCta: "How Fahmio works",
     heroNote: "The current release starts with Grade 8 mathematics and is designed to expand across learning domains over time.",
     visualLabel: "Adaptive Learning System",
     visualTitle: "Diagnose → model → decide the next step",
@@ -210,6 +210,7 @@ export default function Home() {
 
   useEffect(() => {
     window.localStorage.setItem("fahmio-theme", theme);
+    document.documentElement.dataset.theme = theme;
   }, [theme]);
 
   const t = copy[language];
@@ -253,10 +254,20 @@ export default function Home() {
 
       <header className={styles.header}>
         <a className={styles.brand} href="/" aria-label={language === "fa" ? "صفحه اصلی فهمیو" : "Fahmio home"}>
-          <span className={styles.brandMark}>F</span>
+          <img
+            className={styles.brandLogo}
+            src="/brand/fahmio-icon-192.png"
+            alt={language === "fa" ? "نشان فهمیو" : "Fahmio mark"}
+            width="42"
+            height="42"
+          />
           <span className={styles.brandText}>
             <strong>{language === "fa" ? "فهمیو" : "Fahmio"}</strong>
-            <small>{language === "fa" ? "سیستم یادگیری تطبیقی" : "Adaptive Learning"}</small>
+            <small>
+              {language === "fa"
+                ? "سیستم یادگیری تطبیقی"
+                : "Adaptive Learning System"}
+            </small>
           </span>
         </a>
 
@@ -270,21 +281,38 @@ export default function Home() {
 
         <div className={styles.controls}>
           <button
-            className={styles.controlButton}
+            className={styles.preferenceButton}
             type="button"
             onClick={() => setLanguage(language === "fa" ? "en" : "fa")}
-            aria-label={language === "fa" ? "تغییر زبان به انگلیسی" : "Switch to Persian"}
+            aria-label={
+              language === "fa"
+                ? "تغییر زبان به انگلیسی"
+                : "Switch language to Persian"
+            }
           >
-            {t.languageLabel}
+            <span className={styles.preferenceIcon} aria-hidden="true">◎</span>
+            <span>{language === "fa" ? "انگلیسی" : "Persian"}</span>
           </button>
+
           <button
-            className={styles.controlButton}
+            className={styles.preferenceButton}
             type="button"
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             aria-label={themeLabel}
             title={themeLabel}
           >
-            <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
+            <span className={styles.preferenceIcon} aria-hidden="true">
+              {theme === "dark" ? "☀" : "◐"}
+            </span>
+            <span>
+              {theme === "dark"
+                ? language === "fa"
+                  ? "روشن"
+                  : "Light"
+                : language === "fa"
+                  ? "تاریک"
+                  : "Dark"}
+            </span>
           </button>
         </div>
       </header>
@@ -308,7 +336,7 @@ export default function Home() {
               {t.primaryCta}
               <span aria-hidden="true">↗</span>
             </a>
-            <a className={styles.secondaryButton} href="/launch">
+            <a className={styles.secondaryButton} href="/how-it-works">
               {t.secondaryCta}
             </a>
           </div>
@@ -323,16 +351,6 @@ export default function Home() {
             <span className={styles.orbitDotThree} />
           </div>
 
-          <div className={styles.logoCard}>
-            <Image
-              src="/fahmio-logo.png"
-              alt={language === "fa" ? "نشان فهمیو" : "Fahmio logo"}
-              width={420}
-              height={420}
-              priority
-              className={styles.logoImage}
-            />
-          </div>
 
           <div className={styles.signalCard}>
             <span>{t.visualLabel}</span>
@@ -460,25 +478,84 @@ export default function Home() {
             {t.finalPrimary}
             <span aria-hidden="true">↗</span>
           </a>
-          <a className={styles.secondaryButton} href="/launch">
+          <a className={styles.secondaryButton} href="/how-it-works">
             {t.finalSecondary}
           </a>
         </div>
       </section>
 
       <footer className={styles.footer}>
-        <div>
-          <strong>{language === "fa" ? "فهمیو" : "Fahmio"}</strong>
-          <span>{t.footerTagline}</span>
+        <div className={styles.footerBrandBlock}>
+          <div className={styles.footerBrandTitle}>
+            <img
+              src="/brand/fahmio-icon-192.png"
+              alt=""
+              width="44"
+              height="44"
+            />
+            <div>
+              <strong>{language === "fa" ? "فهمیو" : "Fahmio"}</strong>
+              <span>{t.footerTagline}</span>
+            </div>
+          </div>
+          <p>
+            {language === "fa"
+              ? "یادگیری تطبیقی مبتنی بر برنامهٔ درسی، شواهد مهارتی و نظارت انسانی."
+              : "Adaptive learning grounded in curriculum, skill evidence and human oversight."}
+          </p>
         </div>
-        <nav aria-label={language === "fa" ? "پیوندهای پایانی" : "Footer links"}>
-          {t.footerLinks.map(([label, href]) => (
-            <a href={href} key={href}>
-              {label}
+
+        <div className={styles.footerColumns}>
+          <div className={styles.footerColumn}>
+            <strong>{language === "fa" ? "محصول" : "Product"}</strong>
+            <a href="/student">
+              {language === "fa" ? "مسیر دانش‌آموز" : "Student path"}
             </a>
-          ))}
-        </nav>
-        <small>© 2026 Fahmio</small>
+            <a href="/teacher">
+              {language === "fa" ? "مسیر معلم" : "Teacher path"}
+            </a>
+            <a href="/curriculum">
+              {language === "fa" ? "پایه‌ها و دروس" : "Grades & curriculum"}
+            </a>
+          </div>
+
+          <div className={styles.footerColumn}>
+            <strong>
+              {language === "fa" ? "شناخت فهمیو" : "Discover Fahmio"}
+            </strong>
+            <a href="/how-it-works">
+              {language === "fa"
+                ? "فهمیو چطور کار می‌کند"
+                : "How Fahmio works"}
+            </a>
+            <a href="/how-it-works/student">
+              {language === "fa" ? "برای دانش‌آموز" : "For students"}
+            </a>
+            <a href="/how-it-works/teacher">
+              {language === "fa" ? "برای معلم" : "For teachers"}
+            </a>
+          </div>
+
+          <div className={styles.footerColumn}>
+            <strong>{language === "fa" ? "تجربهٔ فعلی" : "Current experience"}</strong>
+            <a href="/learn">{language === "fa" ? "یادگیری" : "Learning"}</a>
+            <a href="/practice">
+              {language === "fa" ? "تمرین تطبیقی" : "Adaptive practice"}
+            </a>
+            <a href="/tutor">
+              {language === "fa" ? "راهنمای سقراطی" : "Socratic tutor"}
+            </a>
+          </div>
+        </div>
+
+        <div className={styles.footerLegal}>
+          <span>{language === "fa" ? "© ۲۰۲۶ فهمیو" : "© 2026 Fahmio"}</span>
+          <span>
+            {language === "fa"
+              ? "تصمیم‌های آموزشی پرریسک باید تحت نظارت انسان باقی بمانند."
+              : "High-stakes educational decisions remain human-led."}
+          </span>
+        </div>
       </footer>
     </main>
   );

@@ -31,4 +31,28 @@ test("product foundation exposes student, teacher and how-it-works routes", asyn
   ).toBeVisible();
   await expect(page.getByRole("heading", { name: "ارزیابی تشخیصی" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "نظارت و تصمیم معلم" })).toBeVisible();
+
+  await page.goto("/how-it-works/student");
+  await expect(
+    page.getByRole("heading", { name: /یک مسیر شخصی/ }),
+  ).toBeVisible();
+
+  await page.goto("/how-it-works/teacher");
+  await expect(
+    page.getByRole("heading", { name: /کدام مهارت نیاز به مداخله دارد/ }),
+  ).toBeVisible();
+});
+
+test("global founder signature links Amir Motefaker and Fahmio", async ({ page }) => {
+  await page.goto("/student");
+
+  await expect(page.getByRole("link", { name: "امیر متفکر" })).toHaveAttribute(
+    "href",
+    "https://amirmotefaker.ir/",
+  );
+
+  await expect(page.getByRole("link", { name: "فهمیو", exact: true }).last()).toHaveAttribute(
+    "href",
+    "https://fahmio.ir/",
+  );
 });

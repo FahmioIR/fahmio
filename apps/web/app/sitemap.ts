@@ -11,7 +11,9 @@ const routes = [
   "/student",
   "/teacher",
   "/curriculum",
-  "/how-it-works"
+  "/how-it-works",
+  "/how-it-works/student",
+  "/how-it-works/teacher"
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -96,11 +96,11 @@ export default function HowItWorksPage() {
           </div>
 
           <div className={styles.actionRow}>
-            <a className={styles.primaryAction} href="/student">
-              {fa ? "دیدن مسیر دانش‌آموز" : "See student path"}
+            <a className={styles.primaryAction} href="/how-it-works/student">
+              {fa ? "معرفی کامل برای دانش‌آموز" : "Full student walkthrough"}
             </a>
-            <a className={styles.secondaryAction} href="/teacher">
-              {fa ? "دیدن مسیر معلم" : "See teacher path"}
+            <a className={styles.secondaryAction} href="/how-it-works/teacher">
+              {fa ? "معرفی کامل برای معلم" : "Full teacher walkthrough"}
             </a>
           </div>
         </section>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/vazirmatn/wght.css";
 import "./globals.css";
+import SiteSignature from "./site-signature";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://fahmio.ir"),
@@ -94,6 +95,7 @@ export default function RootLayout({
           }}
         />
         {children}
+        <SiteSignature />
       </body>
     </html>
   );

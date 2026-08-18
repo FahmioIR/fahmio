@@ -41,8 +41,8 @@ export function ProductHeader({
         <Image
           src="/brand/fahmio-icon-192.png"
           alt={fa ? "نشان فهمیو" : "Fahmio mark"}
-          width={46}
-          height={46}
+          width={44}
+          height={44}
           priority
         />
         <span>
@@ -51,19 +51,35 @@ export function ProductHeader({
         </span>
       </a>
 
-      <nav className={styles.nav} aria-label={fa ? "ناوبری محصول" : "Product navigation"}>
-        <a href="/how-it-works">{fa ? "فهمیو چطور کار می‌کند" : "How Fahmio works"}</a>
-        <a href="/curriculum">{fa ? "پایه‌ها و برنامهٔ درسی" : "Grades & curriculum"}</a>
-        <a href="/login">{fa ? "ورود" : "Sign in"}</a>
+      <nav
+        className={styles.nav}
+        aria-label={fa ? "ناوبری محصول" : "Product navigation"}
+      >
+        <a href="/how-it-works">
+          {fa ? "فهمیو چطور کار می‌کند" : "How Fahmio works"}
+        </a>
+        <a href="/curriculum">
+          {fa ? "پایه‌ها و برنامهٔ درسی" : "Grades & curriculum"}
+        </a>
+        <a href="/student">{fa ? "دانش‌آموز" : "Student"}</a>
+        <a href="/teacher">{fa ? "معلم" : "Teacher"}</a>
       </nav>
 
-      <button
-        className={styles.languageButton}
-        type="button"
-        onClick={() => setLanguage(fa ? "en" : "fa")}
-      >
-        {fa ? "English" : "فارسی"}
-      </button>
+      <div className={styles.headerActions}>
+        <button
+          className={styles.languageButton}
+          type="button"
+          onClick={() => setLanguage(fa ? "en" : "fa")}
+          aria-label={fa ? "تغییر زبان به انگلیسی" : "Switch language to Persian"}
+        >
+          <span aria-hidden="true">◎</span>
+          <strong>{fa ? "انگلیسی" : "Persian"}</strong>
+        </button>
+
+        <a className={styles.loginButton} href="/login">
+          {fa ? "ورود" : "Sign in"}
+        </a>
+      </div>
     </header>
   );
 }
@@ -73,12 +89,65 @@ export function ProductFooter({ language }: { language: ProductLanguage }) {
 
   return (
     <footer className={styles.footer}>
-      <strong>{fa ? "فهمیو" : "Fahmio"}</strong>
-      <span>
-        {fa
-          ? "یادگیری تطبیقی، مبتنی بر شواهد و با نظارت انسانی"
-          : "Adaptive learning, evidence-led and human-review aware"}
-      </span>
+      <div className={styles.footerBrand}>
+        <div className={styles.footerBrandTitle}>
+          <Image
+            src="/brand/fahmio-icon-192.png"
+            alt=""
+            width={42}
+            height={42}
+          />
+          <div>
+            <strong>{fa ? "فهمیو" : "Fahmio"}</strong>
+            <span>
+              {fa ? "سیستم یادگیری تطبیقی" : "Adaptive Learning System"}
+            </span>
+          </div>
+        </div>
+        <p>
+          {fa
+            ? "یادگیری تطبیقی مبتنی بر برنامهٔ درسی، شواهد مهارتی و نظارت انسانی."
+            : "Adaptive learning grounded in curriculum, skill evidence and human oversight."}
+        </p>
+      </div>
+
+      <div className={styles.footerLinks}>
+        <div>
+          <strong>{fa ? "محصول" : "Product"}</strong>
+          <a href="/student">{fa ? "مسیر دانش‌آموز" : "Student path"}</a>
+          <a href="/teacher">{fa ? "مسیر معلم" : "Teacher path"}</a>
+          <a href="/curriculum">{fa ? "پایه‌ها و دروس" : "Grades & curriculum"}</a>
+        </div>
+
+        <div>
+          <strong>{fa ? "شناخت فهمیو" : "Discover Fahmio"}</strong>
+          <a href="/how-it-works">
+            {fa ? "فهمیو چطور کار می‌کند" : "How Fahmio works"}
+          </a>
+          <a href="/how-it-works/student">
+            {fa ? "برای دانش‌آموز" : "For students"}
+          </a>
+          <a href="/how-it-works/teacher">
+            {fa ? "برای معلم" : "For teachers"}
+          </a>
+        </div>
+
+        <div>
+          <strong>{fa ? "تجربهٔ فعلی" : "Current experience"}</strong>
+          <a href="/learn">{fa ? "یادگیری" : "Learning"}</a>
+          <a href="/practice">{fa ? "تمرین تطبیقی" : "Adaptive practice"}</a>
+          <a href="/tutor">{fa ? "راهنمای سقراطی" : "Socratic tutor"}</a>
+        </div>
+      </div>
+
+      <div className={styles.footerBottom}>
+        <span>{fa ? "© ۲۰۲۶ فهمیو" : "© 2026 Fahmio"}</span>
+        <span>
+          {fa
+            ? "تصمیم‌های آموزشی پرریسک باید تحت نظارت انسان باقی بمانند."
+            : "High-stakes educational decisions remain human-led."}
+        </span>
+      </div>
     </footer>
   );
 }
