@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/FahmioIR/fahmio/schemas/curriculum/book-source-record.schema.json",
+  "title": "Fahmio Official Textbook Source Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_type",
+    "authority",
+    "authority_portal",
+    "source_page_url",
+    "title_fa",
+    "grade",
+    "subject_id",
+    "book_code",
+    "publication_year",
+    "artifact",
+    "verification",
+    "rights"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "record_type": {
+      "const": "official_textbook_source_candidate"
+    },
+    "authority": {
+      "type": "string",
+      "minLength": 3
+    },
+    "authority_portal": {
+      "const": "https://www.chap.sch.ir/"
+    },
+    "source_page_url": {
+      "type": "string",
+      "pattern": "^https://(www\\.)?chap\\.sch\\.ir/"
+    },
+    "title_fa": {
+      "type": "string",
+      "minLength": 2
+    },
+    "grade": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "subject_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+    },
+    "track_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+    },
+    "book_code": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publication_year": {
+      "type": "string",
+      "minLength": 3
+    },
+    "school_year": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file_name",
+        "sha256",
+        "byte_length",
+        "retention"
+      ],
+      "properties": {
+        "file_name": {
+          "type": "string",
+          "minLength": 5
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[A-F0-9]{64}$"
+        },
+        "byte_length": {
+          "type": "integer",
+          "minimum": 8
+        },
+        "retention": {
+          "const": "external-only-not-committed"
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "registered_at_utc"
+      ],
+      "properties": {
+        "status": {
+          "const": "candidate_hash_locked_artifact"
+        },
+        "registered_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pdf_committed",
+        "full_text_committed",
+        "policy"
+      ],
+      "properties": {
+        "pdf_committed": {
+          "const": false
+        },
+        "full_text_committed": {
+          "const": false
+        },
+        "policy": {
+          "const": "metadata-hash-toc-and-product-authored-graph-only"
+        }
+      }
+    }
+  }
+}

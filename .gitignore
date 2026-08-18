@@ -26,3 +26,8 @@ Thumbs.db
 # Build
 dist/
 build/
+# Fahmio curriculum source-artifact boundary
+.curriculum-inbox/
+data/curriculum/**/*.pdf
+data/curriculum/**/*.PDF
+data/curriculum/**/source-artifacts/
