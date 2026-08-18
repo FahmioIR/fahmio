@@ -1,0 +1,387 @@
+.page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(0, 184, 148, 0.12), transparent 30rem),
+    radial-gradient(circle at 88% 8%, rgba(13, 27, 61, 0.12), transparent 28rem),
+    #f7f9fc;
+  color: #0d1b3d;
+}
+
+.shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.header {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 1px solid rgba(13, 27, 61, 0.09);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: inherit;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand span {
+  display: grid;
+  gap: 2px;
+}
+
+.brand strong {
+  font-size: 1.15rem;
+}
+
+.brand small {
+  color: #63708a;
+  font-size: 0.73rem;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  flex: 1;
+}
+
+.nav a {
+  color: #34425f;
+  text-decoration: none;
+  font-size: 0.91rem;
+  font-weight: 650;
+}
+
+.nav a:hover {
+  color: #00a983;
+}
+
+.languageButton {
+  border: 1px solid rgba(13, 27, 61, 0.16);
+  background: white;
+  color: #0d1b3d;
+  border-radius: 999px;
+  padding: 9px 15px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 750;
+}
+
+.hero {
+  padding: 72px 0 46px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: 42px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #008d70;
+  font-weight: 800;
+  font-size: 0.85rem;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  margin: 0;
+  max-width: 760px;
+  font-size: clamp(2.25rem, 5vw, 4.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.hero p {
+  margin: 20px 0 0;
+  color: #586680;
+  font-size: 1.05rem;
+  line-height: 1.95;
+  max-width: 760px;
+}
+
+.heroPanel {
+  border: 1px solid rgba(13, 27, 61, 0.1);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 24px 70px rgba(13, 27, 61, 0.1);
+  padding: 24px;
+}
+
+.heroPanel strong {
+  display: block;
+  font-size: 1.08rem;
+  margin-bottom: 12px;
+}
+
+.heroPanel p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  border-radius: 13px;
+  padding: 0 18px;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.primaryAction {
+  background: #0d1b3d;
+  color: white;
+}
+
+.secondaryAction {
+  background: white;
+  border: 1px solid rgba(13, 27, 61, 0.13);
+  color: #0d1b3d;
+}
+
+.section {
+  padding: 36px 0 70px;
+}
+
+.sectionHeader {
+  margin-bottom: 24px;
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  font-size: clamp(1.55rem, 3vw, 2.3rem);
+}
+
+.sectionHeader p {
+  margin: 10px 0 0;
+  color: #68758d;
+  line-height: 1.85;
+}
+
+.stageGrid,
+.cardGrid,
+.roleGrid,
+.stepsGrid {
+  display: grid;
+  gap: 16px;
+}
+
+.stageGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.cardGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.roleGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.stepsGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card,
+.roleCard,
+.stepCard {
+  border: 1px solid rgba(13, 27, 61, 0.1);
+  border-radius: 20px;
+  background: white;
+  padding: 20px;
+  box-shadow: 0 10px 32px rgba(13, 27, 61, 0.055);
+}
+
+.card h3,
+.roleCard h2,
+.stepCard h3 {
+  margin: 0;
+}
+
+.card p,
+.roleCard p,
+.stepCard p {
+  color: #65728a;
+  line-height: 1.8;
+}
+
+.gradeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.gradeChip {
+  display: inline-flex;
+  min-width: 42px;
+  justify-content: center;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f2f5f8;
+  color: #34425f;
+  font-weight: 800;
+}
+
+.gradeActive {
+  background: rgba(0, 184, 148, 0.12);
+  color: #00785f;
+  outline: 1px solid rgba(0, 184, 148, 0.22);
+}
+
+.statusActive,
+.statusPlanned {
+  display: inline-flex;
+  margin-top: 14px;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.statusActive {
+  background: rgba(0, 184, 148, 0.12);
+  color: #00785f;
+}
+
+.statusPlanned {
+  background: #f2f4f7;
+  color: #647086;
+}
+
+.notice {
+  margin: 12px 0 0;
+  border: 1px solid rgba(245, 194, 75, 0.38);
+  background: rgba(245, 194, 75, 0.12);
+  border-radius: 16px;
+  padding: 14px 16px;
+  color: #70540c;
+  line-height: 1.8;
+}
+
+.roleCard {
+  padding: 28px;
+}
+
+.roleIcon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #0d1b3d;
+  color: white;
+  font-weight: 900;
+  margin-bottom: 18px;
+}
+
+.roleCard a {
+  margin-top: 10px;
+}
+
+.stepNumber {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: rgba(0, 184, 148, 0.12);
+  color: #00785f;
+  font-weight: 900;
+  margin-bottom: 16px;
+}
+
+.activeBook {
+  margin-top: 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 184, 148, 0.22);
+  background: rgba(0, 184, 148, 0.07);
+  padding: 16px;
+}
+
+.activeBook strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.footer {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 30px 0 38px;
+  border-top: 1px solid rgba(13, 27, 61, 0.09);
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: #65728a;
+  font-size: 0.88rem;
+}
+
+.footer strong {
+  color: #0d1b3d;
+}
+
+@media (max-width: 900px) {
+  .header {
+    flex-wrap: wrap;
+    padding: 18px 0;
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 3px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 46px;
+  }
+
+  .stageGrid,
+  .stepsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cardGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .stageGrid,
+  .cardGrid,
+  .roleGrid,
+  .stepsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 2.35rem;
+  }
+
+  .footer {
+    flex-direction: column;
+  }
+}
