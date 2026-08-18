@@ -5,7 +5,9 @@ test("M4.0 tutor asks a Socratic question without revealing an answer", async ({
 }) => {
   await page.goto("/tutor");
 
-  await expect(page.getByRole("heading", { name: /راهنمای سقراطی Fahmio/ })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "راهنمای سقراطی فهمیو", exact: true })
+  ).toBeVisible();
   await expect(page.getByText(/مدل زبانی متصل نیست/)).toBeVisible();
 
   await page.getByTestId("evidence").selectOption("incorrect");
@@ -13,10 +15,9 @@ test("M4.0 tutor asks a Socratic question without revealing an answer", async ({
 
   const response = page.getByTestId("tutor-response");
   await expect(response).toBeVisible();
-  await expect(response).toContainText("m4-socratic-tutor-0.1");
-  await expect(response).toContainText("answer_revealed=false");
-  await expect(response).toContainText("llm_provider=none");
-  await expect(response).toContainText("production_eligible=false");
+  await expect(response).toContainText("پاسخ نهایی آشکار نمی‌شود");
+  await expect(response).toContainText("مدل زبانی غیرفعال");
+  await expect(response).toContainText("مناسب استفادهٔ تولیدی: خیر");
 });
 
 test("M4.0 tutor escalates hint scaffolding deterministically", async ({ page }) => {

@@ -140,8 +140,70 @@ function token(prefix: string): string {
   return `${prefix}_${crypto.randomUUID().replaceAll("-", "")}`;
 }
 
+const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+
+function faNumber(value: number | string): string {
+  return String(value)
+    .replace(/[0-9]/g, (digit) => PERSIAN_DIGITS[Number(digit)])
+    .replace(".", "٫");
+}
+
+function faText(value: string): string {
+  return value.replace(/[0-9]/g, (digit) => PERSIAN_DIGITS[Number(digit)]);
+}
+
 function percent(value: number): string {
-  return `${Math.round(value * 100)}٪`;
+  return `${faNumber(Math.round(value * 100))}٪`;
+}
+
+function persistenceLabel(value: string): string {
+  const normalized = value.toLowerCase();
+
+  if (normalized.includes("postgres")) {
+    return "پستگرس‌کیوال";
+  }
+
+  if (normalized === "memory") {
+    return "حافظه";
+  }
+
+  return "ذخیره‌سازی پیکربندی‌شده";
+}
+
+function reasonLabel(value: string): string {
+  const labels: Record<string, string> = {
+    prerequisite_gap: "شکاف پیش‌نیاز",
+    low_mastery: "تسلط پایین",
+    spaced_review_due: "زمان مرور فاصله‌دار",
+    harder_item: "نیاز به تمرین دشوارتر",
+    parallel_item: "نیاز به تمرین هم‌سطح",
+    hint: "نیاز به راهنمایی"
+  };
+
+  return labels[value] ?? "بر اساس سیاست تطبیقی";
+}
+
+function resolutionModeLabel(value: string): string {
+  const labels: Record<string, string> = {
+    direct: "مستقیم",
+    catalog: "کاتالوگ",
+    fallback: "جایگزین",
+    same_item: "همان آیتم",
+    distinct_variant: "گونهٔ متفاوت",
+    authored: "تألیفی"
+  };
+
+  return labels[value] ?? "حل‌شده";
+}
+
+function fallbackLabel(value: string): string {
+  const labels: Record<string, string> = {
+    no_distinct_variant: "گونهٔ متفاوتی موجود نیست",
+    no_authored_hint: "راهنمای تألیفی موجود نیست",
+    no_candidate: "آیتم نامزد موجود نیست"
+  };
+
+  return labels[value] ?? "محدودیت کاتالوگ";
 }
 
 export default function PracticePage() {
@@ -402,15 +464,15 @@ export default function PracticePage() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="mb-3 inline-flex rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
-                M3.5 • اتصال runtime امن • فقط داده آزمایشی
+                نسخهٔ ۳٫۵ • اتصال زمان‌اجرای امن • فقط دادهٔ آزمایشی
               </div>
               <h1 className="text-2xl font-black sm:text-3xl">
-                تمرین تطبیقی Learning Twin
+                تمرین تطبیقی فهمیو
               </h1>
               <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">
                 این صفحه چرخه تشخیص ← شواهد ← وضعیت یادگیری ← اقدام بعدی ←
-                آیتم تمرین را یکپارچه اجرا می‌کند. اتصال PostgreSQL فقط با
-                secret محیطی و فعال‌سازی صریح backend انجام می‌شود و هیچ داده
+                آیتم تمرین را یکپارچه اجرا می‌کند. اتصال پستگرس‌کیوال فقط با
+                متغیر محرمانهٔ محیطی و فعال‌سازی صریح لایهٔ ذخیره‌سازی انجام می‌شود و هیچ داده
                 واقعی دانش‌آموز در این مرحله مجاز نیست.
               </p>
             </div>
@@ -427,7 +489,7 @@ export default function PracticePage() {
           <div className="rounded-3xl border border-white/80 bg-white/90 p-6 shadow-lg shadow-slate-200/50">
             <h2 className="text-lg font-black">۱. شروع جلسه تمرین</h2>
             <p className="mt-2 text-sm leading-7 text-slate-600">
-              شناسه دانش‌آموز و learner pseudonym به‌صورت خودکار و synthetic
+              شناسهٔ دانش‌آموز و نام مستعار یادگیرنده به‌صورت خودکار و آزمایشی
               ساخته می‌شوند.
             </p>
 
@@ -441,7 +503,7 @@ export default function PracticePage() {
               >
                 {skills.map((skill) => (
                   <option key={skill.id} value={skill.id}>
-                    {skill.title_fa} — {skill.id}
+                    {faText(skill.title_fa)} — {faText(skill.id)}
                   </option>
                 ))}
               </select>
@@ -461,12 +523,12 @@ export default function PracticePage() {
               <div className="mt-5 grid gap-3 rounded-2xl bg-slate-50 p-4 text-sm sm:grid-cols-2">
                 <div>
                   <span className="text-slate-500">نسخه جلسه:</span>{" "}
-                  <strong>{session.version}</strong>
+                  <strong>{faNumber(session.version)}</strong>
                 </div>
                 <div>
-                  <span className="text-slate-500">ذخیره‌سازی runtime:</span>{" "}
+                  <span className="text-slate-500">ذخیره‌سازی زمان اجرا:</span>{" "}
                   <strong data-testid="persistence-backend">
-                    {session.persistence_backend}
+                    {persistenceLabel(session.persistence_backend)}
                   </strong>
                 </div>
                 <div>
@@ -479,7 +541,7 @@ export default function PracticePage() {
                 </div>
                 <div>
                   <span className="text-slate-500">بازیابی موفق:</span>{" "}
-                  <strong>{session.successful_retrievals}</strong>
+                  <strong>{faNumber(session.successful_retrievals)}</strong>
                 </div>
               </div>
             ) : null}
@@ -493,36 +555,36 @@ export default function PracticePage() {
                   {actionLabels[session.action_type] ?? session.action_type}
                 </div>
                 <div className="mt-2 text-sm text-indigo-200" dir="ltr">
-                  {session.action_target_skill_id}
+                  {faText(session.action_target_skill_id)}
                 </div>
                 <div className="mt-3 rounded-2xl bg-white/10 p-3 text-sm">
-                  reason: {session.reason_code}
+                  دلیل: {reasonLabel(session.reason_code)}
                 </div>
                 {resolution ? (
                   <div
                     data-testid="item-resolution"
                     className="mt-3 rounded-2xl bg-white/10 p-3 text-xs leading-6"
                   >
-                    <div dir="ltr">{resolution.practice_item_id}</div>
-                    <div>mode: {resolution.resolution_mode}</div>
+                    <div dir="ltr">{faText(resolution.practice_item_id)}</div>
+                    <div>حالت: {resolutionModeLabel(resolution.resolution_mode)}</div>
                     <div>
-                      candidate items: {resolution.candidate_count} • distinct:{" "}
-                      {resolution.distinct_variant_available ? "YES" : "NO"}
+                      آیتم‌های نامزد: {faNumber(resolution.candidate_count)} • گونهٔ متفاوت:{" "}
+                      {resolution.distinct_variant_available ? "بله" : "خیر"}
                     </div>
                     {resolution.fallback_reason ? (
                       <div className="mt-1 text-amber-200">
-                        fallback: {resolution.fallback_reason}
+                        جایگزین: {fallbackLabel(resolution.fallback_reason)}
                       </div>
                     ) : null}
                   </div>
                 ) : null}
                 <div className="mt-4 text-xs leading-6 text-indigo-200">
-                  production eligible: NO • high-stakes eligible: NO
+                  مناسب استفادهٔ تولیدی: خیر • مناسب کاربرد پرریسک: خیر
                 </div>
               </>
             ) : (
               <p className="mt-3 text-sm leading-7 text-indigo-200">
-                پس از شروع جلسه، policy نسخه M3 اقدام بعدی را پیشنهاد می‌کند.
+                پس از شروع جلسه، سیاست نسخهٔ ۳ اقدام بعدی را پیشنهاد می‌کند.
               </p>
             )}
           </aside>
@@ -537,7 +599,7 @@ export default function PracticePage() {
                 data-testid="diagnostic-prompt"
                 className="mt-4 text-base font-bold leading-8"
               >
-                {diagnostic.prompt_fa}
+                {faText(diagnostic.prompt_fa)}
               </p>
 
               <div className="mt-4 grid gap-3">
@@ -556,7 +618,7 @@ export default function PracticePage() {
                           : "border-slate-200 bg-white hover:bg-slate-50"
                       } disabled:opacity-70`}
                     >
-                      {index + 1}. {option}
+                      {faNumber(index + 1)}. {faText(option)}
                     </button>
                   );
                 })}
@@ -570,7 +632,7 @@ export default function PracticePage() {
                   onClick={() => void submitPracticeEvidence()}
                   className="mt-4 rounded-2xl bg-indigo-600 px-5 py-3 text-sm font-black text-white disabled:opacity-50"
                 >
-                  ثبت پاسخ و به‌روزرسانی Learning Twin
+                  ثبت پاسخ و به‌روزرسانی مدل یادگیری
                 </button>
               ) : (
                 <div
@@ -606,7 +668,7 @@ export default function PracticePage() {
                         disabled={busy}
                         className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-bold text-white"
                       >
-                        اجرای پیشنهاد resolver
+                        اجرای پیشنهاد حل‌گر
                       </button>
                     ) : null}
                   </div>
@@ -621,13 +683,13 @@ export default function PracticePage() {
         </section>
 
         <section className="rounded-3xl border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-amber-950">
-          <strong>مرز این Release:</strong> M3.5 اتصال runtime به repository
-          PostgreSQL را فقط با تنظیم صریح environment و secret خارج از Git
-          فراهم می‌کند و action→item resolver را به UX متصل می‌کند. چون کاتالوگ
-          فعلی برای هر مهارت فقط یک diagnostic دارد و metadata سختی/راهنمای
-          authored ندارد، resolver برای harder/parallel/hint محدودیت را صریح
-          گزارش می‌کند و آیتم جعلی تولید نمی‌کند. production و high-stakes
-          همچنان غیرفعال‌اند تا gate انسانی M1.7 تکمیل شود.
+          <strong>مرز این نسخه:</strong> نسخهٔ ۳٫۵ اتصال زمان اجرا به مخزن
+          پستگرس‌کیوال را فقط با تنظیم صریح محیط و متغیر محرمانه خارج از گیت
+          فراهم می‌کند و حل‌گر «اقدام ← آیتم» را به تجربهٔ کاربری متصل می‌کند. چون کاتالوگ
+          فعلی برای هر مهارت فقط یک سؤال تشخیصی دارد و فرادادهٔ سختی/راهنمای
+          تألیفی ندارد، حل‌گر برای حالت‌های دشوارتر/هم‌سطح/راهنما محدودیت را صریح
+          گزارش می‌کند و آیتم جعلی تولید نمی‌کند. استفادهٔ تولیدی و پرریسک
+          همچنان غیرفعال‌اند تا دروازهٔ انسانی نسخهٔ ۱٫۷ تکمیل شود.
         </section>
 
         {error ? (
