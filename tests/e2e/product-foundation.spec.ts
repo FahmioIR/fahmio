@@ -27,10 +27,14 @@ test("product foundation exposes student, teacher and how-it-works routes", asyn
 
   await page.goto("/how-it-works");
   await expect(
-    page.getByRole("heading", { name: /از «کجای مسیر هستی؟»/ }),
+    page.getByRole("heading", { name: /از برنامهٔ درسی و تشخیص تا مدل دانش‌آموز/ }),
   ).toBeVisible();
-  await expect(page.getByRole("heading", { name: "ارزیابی تشخیصی" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "نظارت و تصمیم معلم" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "چرخهٔ تطبیق؛ قدم‌به‌قدم" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "لایه‌های معماری یادگیری" }),
+  ).toBeVisible();
 
   await page.goto("/how-it-works/student");
   await expect(
@@ -96,7 +100,11 @@ test("dedicated public education pages and knowledge article are available", asy
   await expect(page.getByText("فهمیو برای معلم", { exact: true })).toBeVisible();
 
   await page.goto("/learning-trust");
-  await expect(page.getByText("اعتماد آموزشی", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: /یک سیستم آموزشی هوشمند فقط وقتی ارزش دارد/,
+    }),
+  ).toBeVisible();
 
   await page.goto("/knowledge");
   await expect(page.getByRole("heading", { name: "مقاله‌های ویژه" })).toBeVisible();
