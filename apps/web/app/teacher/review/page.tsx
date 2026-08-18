@@ -715,7 +715,7 @@ export default function TeacherReviewPage() {
       }
 
       setSubmissionId(payload.submission_id);
-      setStatus("بازبینی ثبت شد و منتظر چرخه پذیرش GitHub است");
+      setStatus("بازبینی ثبت شد و منتظر چرخهٔ پذیرش گیت‌هاب است");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "خطای ناشناخته");
       setStatus("ثبت ناموفق");
@@ -731,7 +731,7 @@ export default function TeacherReviewPage() {
         <div className="mx-auto max-w-3xl">
           <div className="mb-8 rounded-3xl bg-slate-950 p-7 text-white shadow-xl">
             <p className="mb-2 text-sm font-semibold text-sky-300">
-              Fahmio · M1.7.1
+              فهمیو · نسخهٔ ۱٫۷٫۱
             </p>
             <h1 className="text-3xl font-black sm:text-4xl">
               پنل بازبینی معلم ریاضی پایه هشتم
@@ -996,8 +996,8 @@ export default function TeacherReviewPage() {
           <section className="rounded-3xl border border-slate-200 bg-white p-5 text-sm leading-7 text-slate-600 shadow-sm">
             <strong className="block text-slate-900">قانون پذیرش</strong>
             {demoMode
-              ? "در حالت دمو، تصمیم‌ها و معیارها از قبل با داده نمونه پر شده‌اند تا مسیر کامل محصول دیده شود؛ هیچ‌کدام review انسانی محسوب نمی‌شوند."
-              : "تصمیم «تأیید» فقط وقتی معتبر است که هر هفت معیار بازبینی مثبت باشند. Submit آنلاین فقط review record می‌سازد. اعمال acceptance روی curriculum در چرخه جداگانه M1.4 انجام می‌شود و پیش‌نیازهای کل گراف را کنترل می‌کند."}
+              ? "در حالت دمو، تصمیم‌ها و معیارها از قبل با دادهٔ نمونه پر شده‌اند تا مسیر کامل محصول دیده شود؛ هیچ‌کدام بازبینی انسانی محسوب نمی‌شوند."
+              : "تصمیم «تأیید» فقط وقتی معتبر است که هر هفت معیار بازبینی مثبت باشند. ثبت آنلاین فقط یک رکورد بازبینی می‌سازد. اعمال پذیرش روی برنامهٔ درسی در چرخهٔ جداگانهٔ مرحلهٔ ۱٫۴ انجام می‌شود و پیش‌نیازهای کل گراف را کنترل می‌کند."}
           </section>
         </aside>
 

@@ -17,6 +17,23 @@ type TutorResponse = {
 const apiUrl =
   process.env.NEXT_PUBLIC_LEARNING_ENGINE_URL ?? "http://127.0.0.1:8000";
 
+const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+
+function toPersianDigits(value: string | number): string {
+  return String(value)
+    .replace(/[0-9]/g, (digit) => PERSIAN_DIGITS[Number(digit)])
+    .replace(".", "٫");
+}
+
+function parsePersianNumber(value: string): number | null {
+  const ascii = value
+    .replace(/[۰-۹]/g, (digit) => String(PERSIAN_DIGITS.indexOf(digit)))
+    .replace("٫", ".");
+
+  const parsed = Number(ascii);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
 export default function TutorPage() {
   const [skillId, setSkillId] = useState("IR-MATH-G8-NUM-004");
   const [learnerMessage, setLearnerMessage] = useState(
@@ -61,7 +78,7 @@ export default function TutorPage() {
       });
 
       if (!result.ok) {
-        throw new Error(`HTTP ${result.status}`);
+        throw new Error(`خطای ارتباط با سرویس: ${toPersianDigits(result.status)}`);
       }
 
       setResponse((await result.json()) as TutorResponse);
@@ -75,15 +92,15 @@ export default function TutorPage() {
   return (
     <main dir="rtl" className="mx-auto min-h-screen max-w-4xl px-5 py-10 text-slate-900">
       <div className="mb-3 inline-flex rounded-full bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-800">
-        M4.0 • راهنمای سقراطی • فقط داده آزمایشی
+        نسخهٔ ۴٫۰ • راهنمای سقراطی • فقط دادهٔ آزمایشی
       </div>
-      <h1 className="text-3xl font-black tracking-tight">راهنمای سقراطی Fahmio</h1>
+      <h1 className="text-3xl font-black tracking-tight">راهنمای سقراطی فهمیو</h1>
       <p className="mt-3 max-w-2xl leading-8 text-slate-600">
         این نسخه به‌جای دادن جواب نهایی، با سؤال‌های مرحله‌ای کمک می‌کند مسیر فکری خودت را توضیح بدهی.
       </p>
 
       <section className="mt-6 rounded-3xl border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-amber-950">
-        این M4.0 هنوز به مدل زبانی متصل نیست. سیاست راهنما deterministic است، جواب کلیدی را آشکار نمی‌کند و برای استفاده تولیدی یا پرریسک مجاز نیست.
+        نسخهٔ ۴٫۰ هنوز به مدل زبانی متصل نیست. سیاست راهنما قانون‌محور است، جواب کلیدی را آشکار نمی‌کند و برای استفادهٔ تولیدی یا پرریسک مجاز نیست.
       </section>
 
       <form onSubmit={submit} className="mt-8 space-y-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -143,12 +160,16 @@ export default function TutorPage() {
             <span className="mb-2 block text-sm font-bold">برآورد تسلط</span>
             <input
               data-testid="mastery"
-              type="number"
-              min="0"
-              max="1"
-              step="0.05"
-              value={mastery}
-              onChange={(event) => setMastery(Number(event.target.value))}
+              type="text"
+              inputMode="decimal"
+              value={toPersianDigits(mastery)}
+              onChange={(event) => {
+                const next = parsePersianNumber(event.target.value);
+
+                if (next !== null && next >= 0 && next <= 1) {
+                  setMastery(next);
+                }
+              }}
               className="w-full rounded-xl border border-slate-300 px-4 py-3"
             />
           </label>
@@ -178,7 +199,7 @@ export default function TutorPage() {
             {response.tutor_message_fa}
           </p>
           <div className="mt-4 text-xs leading-6 text-indigo-800">
-            answer_revealed=false • llm_provider=none • production_eligible=false
+            پاسخ نهایی آشکار نمی‌شود • مدل زبانی غیرفعال • مناسب استفادهٔ تولیدی: خیر
           </div>
         </section>
       ) : null}

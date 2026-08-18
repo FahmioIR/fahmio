@@ -7,9 +7,21 @@ import styles from "./homepage.module.css";
 type Language = "fa" | "en";
 type Theme = "light" | "dark";
 
+const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+
+function localizedCardIndex(index: number, language: Language): string {
+  const value = String(index + 1).padStart(2, "0");
+
+  if (language === "en") {
+    return value;
+  }
+
+  return value.replace(/[0-9]/g, (digit) => PERSIAN_DIGITS[Number(digit)]);
+}
+
 const copy = {
   fa: {
-    languageLabel: "EN",
+    languageLabel: "انگلیسی",
     themeLight: "حالت روشن",
     themeDark: "حالت تاریک",
     nav: [
@@ -18,7 +30,7 @@ const copy = {
       ["برای معلم", "#teacher"],
       ["اعتماد آموزشی", "#trust"]
     ],
-    eyebrow: "Fahmio · سیستم یادگیری تطبیقی",
+    eyebrow: "فهمیو · سیستم یادگیری تطبیقی",
     heroTitleA: "هر دانش‌آموز،",
     heroTitleB: "مسیر یادگیری خودش را دارد.",
     heroLead:
@@ -26,7 +38,7 @@ const copy = {
     primaryCta: "شروع تجربه یادگیری",
     secondaryCta: "دیدن معماری محصول",
     heroNote: "نسخهٔ فعلی با ریاضی پایهٔ هشتم شروع شده و برای توسعهٔ تدریجی دامنه‌های آموزشی طراحی شده است.",
-    visualLabel: "Adaptive Learning System",
+    visualLabel: "سیستم یادگیری تطبیقی",
     visualTitle: "تشخیص → مدل دانش‌آموز → قدم بعدی",
     visualRows: [
       ["تشخیص", "پیدا کردن مهارت و بدفهمی واقعی"],
@@ -59,12 +71,12 @@ const copy = {
     featuresEyebrow: "هستهٔ محصول",
     featuresTitle: "زیرساختی برای یادگیری شخصی‌سازی‌شده، نه یک چت‌بات عمومی.",
     features: [
-      ["Curriculum Graph", "ساختار برنامهٔ درسی و منبع آموزشی را قابل ردیابی می‌کند."],
-      ["Skill Graph", "مهارت‌ها و پیش‌نیازها را به یک گراف قابل محاسبه تبدیل می‌کند."],
-      ["Diagnostic Engine", "با سؤال تشخیصی محل ضعف و بدفهمی احتمالی را پیدا می‌کند."],
-      ["Student Model", "برای هر دانش‌آموز یک وضعیت یادگیری مستقل و به‌روزشونده نگه می‌دارد."],
-      ["Adaptive Practice", "تمرین و مرور بعدی را از روی شواهد و پیش‌نیازها انتخاب می‌کند."],
-      ["Teacher Intelligence", "به معلم دید روشن‌تری از مهارت‌ها، بدفهمی‌ها و مسیر بازبینی می‌دهد."]
+      ["گراف برنامهٔ درسی", "ساختار برنامهٔ درسی و منبع آموزشی را قابل ردیابی می‌کند."],
+      ["گراف مهارت", "مهارت‌ها و پیش‌نیازها را به یک گراف قابل محاسبه تبدیل می‌کند."],
+      ["موتور تشخیص", "با سؤال تشخیصی محل ضعف و بدفهمی احتمالی را پیدا می‌کند."],
+      ["مدل دانش‌آموز", "برای هر دانش‌آموز یک وضعیت یادگیری مستقل و به‌روزشونده نگه می‌دارد."],
+      ["تمرین تطبیقی", "تمرین و مرور بعدی را از روی شواهد و پیش‌نیازها انتخاب می‌کند."],
+      ["هوشمندی معلم", "به معلم دید روشن‌تری از مهارت‌ها، بدفهمی‌ها و مسیر بازبینی می‌دهد."]
     ],
     studentEyebrow: "برای دانش‌آموز",
     studentTitle: "بدان الان کجایی و بعد چه کاری باید انجام بدهی.",
@@ -74,18 +86,18 @@ const copy = {
     teacherEyebrow: "برای معلم",
     teacherTitle: "شواهد را ببین؛ تصمیم آموزشی را توضیح‌پذیر نگه دار.",
     teacherText:
-      "Teacher Review Intelligence برای مشاهدهٔ مهارت‌ها، سؤال‌ها، وضعیت بازبینی و تصمیم‌های آموزشی طراحی شده است.",
+      "هوشمندی بازبینی معلم برای مشاهدهٔ مهارت‌ها، سؤال‌ها، وضعیت بازبینی و تصمیم‌های آموزشی طراحی شده است.",
     teacherCta: "مشاهده دموی معلم",
     trustEyebrow: "اعتماد آموزشی",
     trustTitle: "هوش مصنوعی کمک می‌کند؛ تصمیم آموزشی باید قابل ممیزی بماند.",
     trustText:
       "در فهمیو، مدل زبانی جای برنامهٔ درسی، شواهد مهارتی یا بازبینی انسانی را نمی‌گیرد. محتوای نمایشی و پذیرش واقعی از هم جدا نگه داشته می‌شوند.",
-    trustPills: ["Source-aligned", "Human review aware", "Explainable next step", "Persian-first"],
+    trustPills: ["هم‌راستا با منبع", "آگاه از بازبینی انسانی", "قدم بعدی توضیح‌پذیر", "فارسی‌محور"],
     finalTitle: "یادگیری شخصی‌سازی‌شده باید از شناخت واقعی دانش‌آموز شروع شود.",
     finalText: "فهمیو را با تجربهٔ فعلی دانش‌آموز ببین یا معماری محصول را بررسی کن.",
     finalPrimary: "شروع تجربه",
     finalSecondary: "نمایش محصول",
-    footerTagline: "Adaptive Learning System · سیستم یادگیری تطبیقی",
+    footerTagline: "سیستم یادگیری تطبیقی",
     footerLinks: [
       ["تجربه دانش‌آموز", "/learn"],
       ["تمرین تطبیقی", "/practice"],
@@ -94,7 +106,7 @@ const copy = {
     ]
   },
   en: {
-    languageLabel: "FA",
+    languageLabel: "Persian",
     themeLight: "Light mode",
     themeDark: "Dark mode",
     nav: [
@@ -170,7 +182,7 @@ const copy = {
     finalText: "Explore Fahmio through the current learner experience or inspect the product architecture.",
     finalPrimary: "Start experience",
     finalSecondary: "Product showcase",
-    footerTagline: "Adaptive Learning System · سیستم یادگیری تطبیقی",
+    footerTagline: "Adaptive Learning System",
     footerLinks: [
       ["Learner experience", "/learn"],
       ["Adaptive practice", "/practice"],
@@ -204,6 +216,26 @@ export default function Home() {
   const direction = language === "fa" ? "rtl" : "ltr";
   const themeLabel = theme === "dark" ? t.themeLight : t.themeDark;
 
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = direction;
+    document.title =
+      language === "fa"
+        ? "فهمیو — سیستم یادگیری تطبیقی"
+        : "Fahmio — Adaptive Learning System";
+
+    const description = document.querySelector<HTMLMetaElement>(
+      'meta[name="description"]'
+    );
+
+    if (description) {
+      description.content =
+        language === "fa"
+          ? "فهمیو یک سیستم یادگیری تطبیقی فارسی‌محور برای تشخیص مهارت، مدل‌سازی وضعیت یادگیری و پیشنهاد قدم بعدی هر دانش‌آموز است."
+          : "Fahmio is an adaptive learning system for skill diagnosis, learner-state modeling, and explainable next-step recommendations.";
+    }
+  }, [direction, language]);
+
   const navItems = useMemo(() => t.nav, [t]);
 
   return (
@@ -220,11 +252,11 @@ export default function Home() {
       </div>
 
       <header className={styles.header}>
-        <a className={styles.brand} href="/" aria-label="Fahmio home">
+        <a className={styles.brand} href="/" aria-label={language === "fa" ? "صفحه اصلی فهمیو" : "Fahmio home"}>
           <span className={styles.brandMark}>F</span>
           <span className={styles.brandText}>
-            <strong>Fahmio</strong>
-            <small>فهمیو</small>
+            <strong>{language === "fa" ? "فهمیو" : "Fahmio"}</strong>
+            <small>{language === "fa" ? "سیستم یادگیری تطبیقی" : "Adaptive Learning"}</small>
           </span>
         </a>
 
@@ -241,7 +273,7 @@ export default function Home() {
             className={styles.controlButton}
             type="button"
             onClick={() => setLanguage(language === "fa" ? "en" : "fa")}
-            aria-label={language === "fa" ? "Switch to English" : "تغییر زبان به فارسی"}
+            aria-label={language === "fa" ? "تغییر زبان به انگلیسی" : "Switch to Persian"}
           >
             {t.languageLabel}
           </button>
@@ -294,7 +326,7 @@ export default function Home() {
           <div className={styles.logoCard}>
             <Image
               src="/fahmio-logo.png"
-              alt="Fahmio · فهمیو"
+              alt={language === "fa" ? "نشان فهمیو" : "Fahmio logo"}
               width={420}
               height={420}
               priority
@@ -340,7 +372,7 @@ export default function Home() {
         <div className={styles.problemGrid}>
           {t.problems.map(([title, description], index) => (
             <article className={styles.problemCard} key={title}>
-              <span className={styles.cardIndex}>0{index + 1}</span>
+              <span className={styles.cardIndex}>{localizedCardIndex(index, language)}</span>
               <h3>{title}</h3>
               <p>{description}</p>
             </article>
@@ -419,7 +451,7 @@ export default function Home() {
 
       <section className={styles.finalCta}>
         <div>
-          <span>Fahmio · فهمیو</span>
+          <span>{language === "fa" ? "فهمیو" : "Fahmio"}</span>
           <h2>{t.finalTitle}</h2>
           <p>{t.finalText}</p>
         </div>
@@ -436,7 +468,7 @@ export default function Home() {
 
       <footer className={styles.footer}>
         <div>
-          <strong>Fahmio · فهمیو</strong>
+          <strong>{language === "fa" ? "فهمیو" : "Fahmio"}</strong>
           <span>{t.footerTagline}</span>
         </div>
         <nav aria-label={language === "fa" ? "پیوندهای پایانی" : "Footer links"}>
