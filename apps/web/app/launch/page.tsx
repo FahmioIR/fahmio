@@ -77,7 +77,7 @@ export default function LaunchShowcasePage() {
           </p>
 
           <div className={styles.ctaRow}>
-            <a className={styles.ctaPrimary} href="/">
+            <a className={styles.ctaPrimary} href="/learn">
               مشاهده تجربه دانش‌آموز
               <span aria-hidden="true">←</span>
             </a>
@@ -170,7 +170,7 @@ export default function LaunchShowcasePage() {
               <li>رابط فارسی و RTL</li>
             </ul>
 
-            <a href="/">
+            <a href="/learn">
               ورود به دموی دانش‌آموز
               <span aria-hidden="true">←</span>
             </a>
