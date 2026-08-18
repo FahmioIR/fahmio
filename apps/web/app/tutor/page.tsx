@@ -25,6 +25,13 @@ function toPersianDigits(value: string | number): string {
     .replace(".", "٫");
 }
 
+function toAsciiDigits(value: string): string {
+  return value.replace(
+    /[۰-۹]/g,
+    (digit) => String(PERSIAN_DIGITS.indexOf(digit))
+  );
+}
+
 function parsePersianNumber(value: string): number | null {
   const ascii = value
     .replace(/[۰-۹]/g, (digit) => String(PERSIAN_DIGITS.indexOf(digit)))
@@ -108,8 +115,8 @@ export default function TutorPage() {
           <span className="mb-2 block text-sm font-bold">شناسه مهارت</span>
           <input
             data-testid="skill-id"
-            value={skillId}
-            onChange={(event) => setSkillId(event.target.value)}
+            value={toPersianDigits(skillId)}
+            onChange={(event) => setSkillId(toAsciiDigits(event.target.value))}
             className="w-full rounded-xl border border-slate-300 px-4 py-3"
           />
         </label>

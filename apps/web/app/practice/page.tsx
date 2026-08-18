@@ -503,7 +503,7 @@ export default function PracticePage() {
               >
                 {skills.map((skill) => (
                   <option key={skill.id} value={skill.id}>
-                    {faText(skill.title_fa)} — {skill.id}
+                    {faText(skill.title_fa)} — {faText(skill.id)}
                   </option>
                 ))}
               </select>
@@ -555,7 +555,7 @@ export default function PracticePage() {
                   {actionLabels[session.action_type] ?? session.action_type}
                 </div>
                 <div className="mt-2 text-sm text-indigo-200" dir="ltr">
-                  {session.action_target_skill_id}
+                  {faText(session.action_target_skill_id)}
                 </div>
                 <div className="mt-3 rounded-2xl bg-white/10 p-3 text-sm">
                   دلیل: {reasonLabel(session.reason_code)}
@@ -565,7 +565,7 @@ export default function PracticePage() {
                     data-testid="item-resolution"
                     className="mt-3 rounded-2xl bg-white/10 p-3 text-xs leading-6"
                   >
-                    <div dir="ltr">{resolution.practice_item_id}</div>
+                    <div dir="ltr">{faText(resolution.practice_item_id)}</div>
                     <div>حالت: {resolutionModeLabel(resolution.resolution_mode)}</div>
                     <div>
                       آیتم‌های نامزد: {faNumber(resolution.candidate_count)} • گونهٔ متفاوت:{" "}
