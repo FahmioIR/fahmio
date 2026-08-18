@@ -12,7 +12,6 @@ import curriculumStyles from "./curriculum.module.css";
 import {
   ProductFooter,
   ProductHeader,
-  StatusPill,
   useProductLanguage,
 } from "../product-foundation-ui";
 
@@ -110,9 +109,9 @@ export default function CurriculumPage() {
                   : "All five PDFs have been received and SHA256-locked. Exact official chap.sch.ir PDF links are bound in the next step; textbook binaries are not committed to Fahmio Git."}
               </p>
             </div>
-            <StatusPill tone="ready">
+            <span className={styles.statusPlanned}>
               {fa ? "۵ کتاب از ۵ کتاب" : "5 of 5 books"}
-            </StatusPill>
+            </span>
           </div>
 
           <div className={curriculumStyles.bookGrid}>
