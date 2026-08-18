@@ -13,7 +13,13 @@ const routes = [
   "/curriculum",
   "/how-it-works",
   "/how-it-works/student",
-  "/how-it-works/teacher"
+  "/how-it-works/teacher",
+  "/capabilities",
+  "/for-students",
+  "/for-teachers",
+  "/learning-trust",
+  "/knowledge",
+  "/knowledge/adaptive-learning-system"
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -7,44 +7,26 @@ import {
   useProductLanguage,
 } from "../product-foundation-ui";
 
-const steps = [
-  {
-    faTitle: "انتخاب زمینهٔ واقعی یادگیری",
-    enTitle: "Set the real learning context",
-    faText: "نقش، پایه و درس مشخص می‌شوند تا داده‌ها بدون زمینه تفسیر نشوند.",
-    enText: "Role, grade and subject establish context before evidence is interpreted.",
-  },
-  {
-    faTitle: "ارزیابی تشخیصی",
-    enTitle: "Diagnostic assessment",
-    faText: "سؤال‌های هدفمند کمک می‌کنند شکاف مهارتی و نقطهٔ شروع واقعی دیده شود.",
-    enText: "Targeted questions surface prerequisite gaps and a realistic starting point.",
-  },
-  {
-    faTitle: "مدل وضعیت دانش‌آموز",
-    enTitle: "Learner-state model",
-    faText: "تسلط، تلاش‌ها، اطمینان و شواهد هر مهارت در یک وضعیت مستقل نگه‌داری می‌شوند.",
-    enText: "Mastery, attempts, confidence and skill evidence form an independent learner state.",
-  },
-  {
-    faTitle: "انتخاب قدم بعدی",
-    enTitle: "Choose the next best step",
-    faText: "به‌جای مسیر یکسان برای همه، قدم بعدی از وضعیت واقعی و پیش‌نیازها انتخاب می‌شود.",
-    enText: "Instead of one fixed path, the next action follows current state and prerequisites.",
-  },
-  {
-    faTitle: "تمرین و راهنمایی",
-    enTitle: "Practice and guidance",
-    faText: "تمرین تطبیقی و راهنمای سقراطی برای ساختن فهم استفاده می‌شوند، نه نمایش سریع پاسخ.",
-    enText: "Adaptive practice and Socratic guidance build understanding rather than reveal answers immediately.",
-  },
-  {
-    faTitle: "نظارت و تصمیم معلم",
-    enTitle: "Teacher oversight",
-    faText: "شواهد برای معلم قابل مشاهده می‌مانند و تصمیم‌های آموزشی پرریسک به انسان واگذار می‌شوند.",
-    enText: "Evidence stays inspectable by teachers and high-stakes educational decisions remain human-led.",
-  },
-];
+const cycle = [
+  ["۱. زمینهٔ یادگیری", "1. Learning context", "نقش، پایه، درس و هدف آموزشی مشخص می‌شود تا داده بدون زمینه تفسیر نشود.", "Role, grade, subject and learning objective establish context before evidence is interpreted."],
+  ["۲. گراف برنامهٔ درسی", "2. Curriculum graph", "فصل‌ها، درس‌ها، مهارت‌ها و پیش‌نیازها به یک ساختار قابل محاسبه تبدیل می‌شوند.", "Chapters, lessons, skills and prerequisites become a computable structure."],
+  ["۳. تشخیص", "3. Diagnosis", "پرسش‌های هدفمند تلاش می‌کنند نقطهٔ ضعف، پیش‌نیاز فراموش‌شده یا بدفهمی را پیدا کنند.", "Targeted questions look for gaps, forgotten prerequisites and likely misconceptions."],
+  ["۴. ثبت شواهد", "4. Evidence capture", "پاسخ، تلاش، زمان و نتیجه به‌عنوان شواهد آموزشی ثبت می‌شوند؛ نه صرفاً یک نمرهٔ نهایی.", "Responses, attempts, timing and outcomes become learning evidence rather than only a final score."],
+  ["۵. مدل دانش‌آموز", "5. Learner model", "وضعیت هر مهارت برای هر دانش‌آموز مستقل به‌روزرسانی می‌شود.", "Each learner keeps an independent, evolving state for each skill."],
+  ["۶. انتخاب قدم بعدی", "6. Next-step selection", "سیستم از وضعیت فعلی، پیش‌نیازها و شواهد برای انتخاب تمرین، مرور یا پیشروی استفاده می‌کند.", "Current state, prerequisites and evidence inform whether to practice, review or progress."],
+  ["۷. تمرین و راهنمایی", "7. Practice and guidance", "تمرین تطبیقی و راهنمای سقراطی برای ساخت فهم استفاده می‌شوند، نه فقط تولید پاسخ.", "Adaptive practice and Socratic guidance aim to build understanding, not merely output answers."],
+  ["۸. بازخورد و حلقهٔ جدید", "8. Feedback and another loop", "شواهد جدید دوباره وارد مدل می‌شوند و مسیر می‌تواند تغییر کند؛ تطبیق یک تصمیم یک‌باره نیست.", "New evidence feeds back into the learner model; adaptation is an ongoing loop, not a one-time decision."],
+  ["۹. نظارت معلم", "9. Teacher oversight", "معلم می‌تواند شواهد، وضعیت‌ها و موارد نیازمند بازبینی را ببیند و کنترل تصمیم‌های مهم را حفظ کند.", "Teachers can inspect evidence, learner states and review-worthy cases while retaining control over important decisions."],
+] as const;
+
+const layers = [
+  ["برنامهٔ درسی", "Curriculum", "کتاب → فصل → درس → مهارت → پیش‌نیاز", "Book → chapter → lesson → skill → prerequisite"],
+  ["شواهد", "Evidence", "پاسخ، تلاش، نتیجه، بازبینی", "Responses, attempts, outcomes, review"],
+  ["مدل دانش‌آموز", "Learner model", "وضعیت مستقل هر مهارت", "Independent state per skill"],
+  ["تطبیق", "Adaptation", "تمرین، مرور یا پیشروی بعدی", "Next practice, review or progression"],
+  ["راهنمایی", "Guidance", "نشانه و سؤال سقراطی", "Hints and Socratic questions"],
+  ["نظارت", "Oversight", "دید و کنترل معلم", "Teacher visibility and control"],
+] as const;
 
 export default function HowItWorksPage() {
   const { language, setLanguage } = useProductLanguage();
@@ -62,46 +44,113 @@ export default function HowItWorksPage() {
             </span>
             <h1>
               {fa
-                ? "از «کجای مسیر هستی؟» تا «قدم بعدی چیست؟» با یک چرخهٔ قابل توضیح."
-                : "From “where are you now?” to “what should happen next?” through an explainable loop."}
+                ? "از برنامهٔ درسی و تشخیص تا مدل دانش‌آموز، قدم بعدی و نظارت معلم."
+                : "From curriculum and diagnosis to learner state, the next step and teacher oversight."}
             </h1>
             <p>
               {fa
-                ? "فهمیو یک چت‌بات آموزشی نیست. هستهٔ محصول ترکیبی از برنامهٔ درسی ساختاریافته، شواهد مهارتی، مدل وضعیت دانش‌آموز و نظارت معلم است."
-                : "Fahmio is not an educational chatbot. Its core combines structured curriculum, skill evidence, learner-state modeling and teacher oversight."}
+                ? "Adaptive Learning فقط تغییر سختی سؤال نیست. یک چرخهٔ کامل نیاز دارد که بداند چه چیزی آموزش داده می‌شود، چه شواهدی از دانش‌آموز داریم، آن شواهد چه معنایی دارند و چه تصمیمی بعد از آن منطقی است."
+                : "Adaptive learning is more than changing question difficulty. It requires a full loop connecting curriculum, learner evidence, interpretation and a sensible next action."}
             </p>
+            <div className={styles.actionRow}>
+              <a className={styles.primaryAction} href="/how-it-works/student">
+                {fa ? "نسخهٔ دانش‌آموز" : "Student walkthrough"}
+              </a>
+              <a className={styles.secondaryAction} href="/how-it-works/teacher">
+                {fa ? "نسخهٔ معلم" : "Teacher walkthrough"}
+              </a>
+            </div>
           </div>
 
           <aside className={styles.heroPanel}>
-            <strong>{fa ? "اصل محصول" : "Product principle"}</strong>
+            <strong>{fa ? "فهمیو چه چیزی نیست؟" : "What Fahmio is not"}</strong>
             <p>
               {fa
-                ? "مدل زبانی می‌تواند به توضیح و گفت‌وگو کمک کند، اما جای برنامهٔ درسی، شواهد مهارتی یا تصمیم انسانی را نمی‌گیرد."
-                : "A language model may support explanation and dialogue, but it does not replace curriculum, skill evidence or human judgment."}
+                ? "فهمیو یک چت‌بات عمومی، موتور تولید جواب یا جایگزین معلم نیست. مدل زبانی فقط یکی از ابزارهای ممکن در لایهٔ راهنمایی است."
+                : "Fahmio is not a generic chatbot, answer generator or teacher replacement. A language model is only one possible tool inside the guidance layer."}
             </p>
           </aside>
         </section>
 
         <section className={styles.section}>
-          <div className={styles.stepsGrid}>
-            {steps.map((step, index) => (
-              <article className={styles.stepCard} key={step.enTitle}>
-                <span className={styles.stepNumber}>
-                  {fa ? "۰۱۲۳۴۵۶۷۸۹"[index + 1] : index + 1}
-                </span>
-                <h3>{fa ? step.faTitle : step.enTitle}</h3>
-                <p>{fa ? step.faText : step.enText}</p>
+          <div className={styles.sectionHeader}>
+            <h2>{fa ? "چرخهٔ تطبیق؛ قدم‌به‌قدم" : "The adaptation loop, step by step"}</h2>
+            <p>
+              {fa
+                ? "هر بار که شواهد جدید ثبت می‌شود، سیستم می‌تواند وضعیت را دوباره ارزیابی کند."
+                : "Each new piece of evidence can trigger another evaluation of learner state."}
+            </p>
+          </div>
+
+          <div className={styles.capabilityGrid}>
+            {cycle.map(([faTitle, enTitle, faText, enText]) => (
+              <article className={styles.richCard} key={enTitle}>
+                <h3>{fa ? faTitle : enTitle}</h3>
+                <p>{fa ? faText : enText}</p>
               </article>
             ))}
           </div>
+        </section>
 
-          <div className={styles.actionRow}>
-            <a className={styles.primaryAction} href="/how-it-works/student">
-              {fa ? "معرفی کامل برای دانش‌آموز" : "Full student walkthrough"}
-            </a>
-            <a className={styles.secondaryAction} href="/how-it-works/teacher">
-              {fa ? "معرفی کامل برای معلم" : "Full teacher walkthrough"}
-            </a>
+        <section className={styles.section}>
+          <div className={styles.sectionHeader}>
+            <h2>{fa ? "لایه‌های معماری یادگیری" : "Learning architecture layers"}</h2>
+            <p>
+              {fa
+                ? "این لایه‌ها عمداً از هم جدا هستند تا منبع محتوا، شواهد، مدل دانش‌آموز و تصمیم الگوریتمی با هم مخلوط نشوند."
+                : "These layers remain deliberately separated so curriculum source, evidence, learner state and algorithmic decisions do not collapse into one opaque system."}
+            </p>
+          </div>
+
+          <div className={styles.layerStack}>
+            {layers.map(([faTitle, enTitle, faText, enText], index) => (
+              <article key={enTitle}>
+                <span>{fa ? "۱۲۳۴۵۶"[index] : index + 1}</span>
+                <div>
+                  <strong>{fa ? faTitle : enTitle}</strong>
+                  <p>{fa ? faText : enText}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <div className={styles.threeColumnPanel}>
+            <article className={styles.deepPanel}>
+              <span className={styles.eyebrow}>{fa ? "دانش‌آموز" : "Student"}</span>
+              <h3>{fa ? "می‌بیند الان کجاست و بعد چه می‌کند." : "Sees where they are and what comes next."}</h3>
+              <a className={styles.textLink} href="/for-students">
+                {fa ? "معرفی کامل برای دانش‌آموز ←" : "Full student overview →"}
+              </a>
+            </article>
+
+            <article className={styles.deepPanel}>
+              <span className={styles.eyebrow}>{fa ? "معلم" : "Teacher"}</span>
+              <h3>{fa ? "شواهد را می‌بیند و کنترل تصمیم را حفظ می‌کند." : "Inspects evidence and keeps control of decisions."}</h3>
+              <a className={styles.textLink} href="/for-teachers">
+                {fa ? "معرفی کامل برای معلم ←" : "Full teacher overview →"}
+              </a>
+            </article>
+
+            <article className={styles.deepPanel}>
+              <span className={styles.eyebrow}>{fa ? "اعتماد" : "Trust"}</span>
+              <h3>{fa ? "منبع، شواهد و محدودیت باید شفاف بمانند." : "Source, evidence and limitations should stay visible."}</h3>
+              <a className={styles.textLink} href="/learning-trust">
+                {fa ? "اصول اعتماد آموزشی ←" : "Learning trust principles →"}
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <div className={styles.callout}>
+            <strong>{fa ? "وضعیت فعلی محصول" : "Current product state"}</strong>
+            <p>
+              {fa
+                ? "ریاضی پایهٔ هشتم تنها دامنهٔ دارای محتوای واقعی واردشده است. پایه‌های ۱ تا ۱۲ در معماری محصول تعریف شده‌اند، اما PDFها و محتوای رسمی سایر دروس هنوز باید وارد و اعتبارسنجی شوند."
+                : "Grade 8 Mathematics is the current domain with imported real content. Grades 1–12 exist in the product structure, but official PDFs and curriculum for other subjects still need to be imported and validated."}
+            </p>
           </div>
         </section>
       </div>

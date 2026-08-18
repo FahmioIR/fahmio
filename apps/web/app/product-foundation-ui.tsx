@@ -20,10 +20,7 @@ export function useProductLanguage() {
     window.localStorage.setItem("fahmio-product-language", language);
   }, [language]);
 
-  return {
-    language,
-    setLanguage: setLanguageState,
-  };
+  return { language, setLanguage: setLanguageState };
 }
 
 export function ProductHeader({
@@ -34,6 +31,22 @@ export function ProductHeader({
   setLanguage: (language: ProductLanguage) => void;
 }) {
   const fa = language === "fa";
+
+  const navItems = fa
+    ? [
+        ["فهمیو چطور کار می‌کند", "/how-it-works"],
+        ["قابلیت‌ها", "/capabilities"],
+        ["پایه‌ها و دروس", "/curriculum"],
+        ["اعتماد آموزشی", "/learning-trust"],
+        ["پایگاه دانش", "/knowledge"],
+      ]
+    : [
+        ["How Fahmio works", "/how-it-works"],
+        ["Capabilities", "/capabilities"],
+        ["Grades & curriculum", "/curriculum"],
+        ["Learning trust", "/learning-trust"],
+        ["Knowledge base", "/knowledge"],
+      ];
 
   return (
     <header className={styles.header}>
@@ -51,21 +64,19 @@ export function ProductHeader({
         </span>
       </a>
 
-      <nav
-        className={styles.nav}
-        aria-label={fa ? "ناوبری محصول" : "Product navigation"}
-      >
-        <a href="/how-it-works">
-          {fa ? "فهمیو چطور کار می‌کند" : "How Fahmio works"}
-        </a>
-        <a href="/curriculum">
-          {fa ? "پایه‌ها و برنامهٔ درسی" : "Grades & curriculum"}
-        </a>
-        <a href="/student">{fa ? "دانش‌آموز" : "Student"}</a>
-        <a href="/teacher">{fa ? "معلم" : "Teacher"}</a>
+      <nav className={styles.nav} aria-label={fa ? "ناوبری محصول" : "Product navigation"}>
+        {navItems.map(([label, href]) => (
+          <a href={href} key={href}>{label}</a>
+        ))}
       </nav>
 
       <div className={styles.headerActions}>
+        <a className={styles.roleHeaderLink} href="/for-students">
+          {fa ? "دانش‌آموز" : "Student"}
+        </a>
+        <a className={styles.roleHeaderLink} href="/for-teachers">
+          {fa ? "معلم" : "Teacher"}
+        </a>
         <button
           className={styles.languageButton}
           type="button"
@@ -75,7 +86,6 @@ export function ProductHeader({
           <span aria-hidden="true">◎</span>
           <strong>{fa ? "انگلیسی" : "Persian"}</strong>
         </button>
-
         <a className={styles.loginButton} href="/login">
           {fa ? "ورود" : "Sign in"}
         </a>
@@ -91,17 +101,10 @@ export function ProductFooter({ language }: { language: ProductLanguage }) {
     <footer className={styles.footer}>
       <div className={styles.footerBrand}>
         <div className={styles.footerBrandTitle}>
-          <Image
-            src="/brand/fahmio-icon-192.png"
-            alt=""
-            width={42}
-            height={42}
-          />
+          <Image src="/brand/fahmio-icon-192.png" alt="" width={42} height={42} />
           <div>
             <strong>{fa ? "فهمیو" : "Fahmio"}</strong>
-            <span>
-              {fa ? "سیستم یادگیری تطبیقی" : "Adaptive Learning System"}
-            </span>
+            <span>{fa ? "سیستم یادگیری تطبیقی" : "Adaptive Learning System"}</span>
           </div>
         </div>
         <p>
@@ -114,29 +117,23 @@ export function ProductFooter({ language }: { language: ProductLanguage }) {
       <div className={styles.footerLinks}>
         <div>
           <strong>{fa ? "محصول" : "Product"}</strong>
-          <a href="/student">{fa ? "مسیر دانش‌آموز" : "Student path"}</a>
-          <a href="/teacher">{fa ? "مسیر معلم" : "Teacher path"}</a>
+          <a href="/for-students">{fa ? "برای دانش‌آموز" : "For students"}</a>
+          <a href="/for-teachers">{fa ? "برای معلم" : "For teachers"}</a>
           <a href="/curriculum">{fa ? "پایه‌ها و دروس" : "Grades & curriculum"}</a>
         </div>
-
         <div>
           <strong>{fa ? "شناخت فهمیو" : "Discover Fahmio"}</strong>
-          <a href="/how-it-works">
-            {fa ? "فهمیو چطور کار می‌کند" : "How Fahmio works"}
-          </a>
-          <a href="/how-it-works/student">
-            {fa ? "برای دانش‌آموز" : "For students"}
-          </a>
-          <a href="/how-it-works/teacher">
-            {fa ? "برای معلم" : "For teachers"}
-          </a>
+          <a href="/how-it-works">{fa ? "فهمیو چطور کار می‌کند" : "How Fahmio works"}</a>
+          <a href="/capabilities">{fa ? "قابلیت‌ها" : "Capabilities"}</a>
+          <a href="/learning-trust">{fa ? "اعتماد آموزشی" : "Learning trust"}</a>
         </div>
-
         <div>
-          <strong>{fa ? "تجربهٔ فعلی" : "Current experience"}</strong>
-          <a href="/learn">{fa ? "یادگیری" : "Learning"}</a>
+          <strong>{fa ? "محتوا" : "Content"}</strong>
+          <a href="/knowledge">{fa ? "پایگاه دانش" : "Knowledge base"}</a>
+          <a href="/knowledge/adaptive-learning-system">
+            {fa ? "سیستم یادگیری تطبیقی" : "Adaptive learning systems"}
+          </a>
           <a href="/practice">{fa ? "تمرین تطبیقی" : "Adaptive practice"}</a>
-          <a href="/tutor">{fa ? "راهنمای سقراطی" : "Socratic tutor"}</a>
         </div>
       </div>
 
@@ -164,12 +161,8 @@ export function StatusPill({
   return (
     <span className={active ? styles.statusActive : styles.statusPlanned}>
       {active
-        ? fa
-          ? "محتوای فعال"
-          : "Active content"
-        : fa
-          ? "ساختار آماده • محتوا در حال تدوین"
-          : "Structure ready • content pending"}
+        ? fa ? "محتوای فعال" : "Active content"
+        : fa ? "ساختار آماده • محتوا در حال تدوین" : "Structure ready • content pending"}
     </span>
   );
 }

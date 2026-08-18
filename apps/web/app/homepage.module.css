@@ -1384,3 +1384,7 @@
     flex-direction: column;
   }
 }
+/* Public header navigation expansion v1.4 */
+.roleQuickLink{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border-radius:12px;padding:0 11px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface-solid) 88%,transparent);color:var(--text);text-decoration:none;font-size:10px;font-weight:900;white-space:nowrap}
+.roleQuickLink:hover{border-color:var(--line-strong);color:var(--brand)}
+@media(max-width:980px){.roleQuickLink{display:none}}

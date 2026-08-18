@@ -56,3 +56,55 @@ test("global founder signature links Amir Motefaker and Fahmio", async ({ page }
     "https://fahmio.ir/",
   );
 });
+test("public header menus resolve to dedicated explanatory pages", async ({ page }) => {
+  await page.goto("/");
+
+  await expect(page.getByRole("link", { name: "قابلیت‌ها", exact: true })).toHaveAttribute(
+    "href",
+    "/capabilities",
+  );
+  await expect(page.getByRole("link", { name: "برای معلم", exact: true }).first()).toHaveAttribute(
+    "href",
+    "/for-teachers",
+  );
+  await expect(page.getByRole("link", { name: "اعتماد آموزشی", exact: true })).toHaveAttribute(
+    "href",
+    "/learning-trust",
+  );
+  await expect(page.getByRole("link", { name: "پایگاه دانش", exact: true }).first()).toHaveAttribute(
+    "href",
+    "/knowledge",
+  );
+  await expect(page.getByRole("link", { name: "دانش‌آموز", exact: true })).toHaveAttribute(
+    "href",
+    "/for-students",
+  );
+  await expect(page.getByRole("link", { name: "معلم", exact: true }).first()).toHaveAttribute(
+    "href",
+    "/for-teachers",
+  );
+});
+
+test("dedicated public education pages and knowledge article are available", async ({ page }) => {
+  await page.goto("/capabilities");
+  await expect(page.getByRole("heading", { name: /زیرساخت یادگیری تطبیقی/ })).toBeVisible();
+
+  await page.goto("/for-students");
+  await expect(page.getByText("فهمیو برای دانش‌آموز", { exact: true })).toBeVisible();
+
+  await page.goto("/for-teachers");
+  await expect(page.getByText("فهمیو برای معلم", { exact: true })).toBeVisible();
+
+  await page.goto("/learning-trust");
+  await expect(page.getByText("اعتماد آموزشی", { exact: true })).toBeVisible();
+
+  await page.goto("/knowledge");
+  await expect(page.getByRole("heading", { name: "مقاله‌های ویژه" })).toBeVisible();
+
+  await page.goto("/knowledge/adaptive-learning-system");
+  await expect(
+    page.getByRole("heading", { name: "سیستم یادگیری تطبیقی چیست؟", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "اجزای اصلی یک سیستم یادگیری تطبیقی" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "پرسش‌های متداول" })).toBeVisible();
+});

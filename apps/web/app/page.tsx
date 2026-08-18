@@ -26,9 +26,10 @@ const copy = {
     themeDark: "حالت تاریک",
     nav: [
       ["فهمیو چطور کار می‌کند", "/how-it-works"],
-      ["قابلیت‌ها", "#features"],
-      ["برای معلم", "#teacher"],
-      ["اعتماد آموزشی", "#trust"]
+      ["قابلیت‌ها", "/capabilities"],
+      ["برای معلم", "/for-teachers"],
+      ["اعتماد آموزشی", "/learning-trust"],
+      ["پایگاه دانش", "/knowledge"]
     ],
     eyebrow: "فهمیو · سیستم یادگیری تطبیقی",
     heroTitleA: "هر دانش‌آموز،",
@@ -111,9 +112,10 @@ const copy = {
     themeDark: "Dark mode",
     nav: [
       ["How Fahmio works", "/how-it-works"],
-      ["Capabilities", "#features"],
-      ["For teachers", "#teacher"],
-      ["Learning trust", "#trust"]
+      ["Capabilities", "/capabilities"],
+      ["For teachers", "/for-teachers"],
+      ["Learning trust", "/learning-trust"],
+      ["Knowledge base", "/knowledge"]
     ],
     eyebrow: "Fahmio · Adaptive Learning System",
     heroTitleA: "Every learner deserves",
@@ -280,6 +282,13 @@ export default function Home() {
         </nav>
 
         <div className={styles.controls}>
+          <a className={styles.roleQuickLink} href="/for-students">
+            {language === "fa" ? "دانش‌آموز" : "Student"}
+          </a>
+          <a className={styles.roleQuickLink} href="/for-teachers">
+            {language === "fa" ? "معلم" : "Teacher"}
+          </a>
+
           <button
             className={styles.preferenceButton}
             type="button"
@@ -533,6 +542,9 @@ export default function Home() {
             </a>
             <a href="/how-it-works/teacher">
               {language === "fa" ? "برای معلم" : "For teachers"}
+            </a>
+            <a href="/knowledge">
+              {language === "fa" ? "پایگاه دانش" : "Knowledge base"}
             </a>
           </div>
 
