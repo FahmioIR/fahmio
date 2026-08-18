@@ -116,3 +116,18 @@ test("dedicated public education pages and knowledge article are available", asy
   await expect(page.getByRole("heading", { name: "اجزای اصلی یک سیستم یادگیری تطبیقی" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "پرسش‌های متداول" })).toBeVisible();
 });
+
+test("curriculum exposes the Grade 1 1405-1406 source batch truthfully", async ({ page }) => {
+  await page.goto("/curriculum");
+
+  await expect(
+    page.getByRole("heading", { name: "پایه اول، سال تحصیلی ۱۴۰۵–۱۴۰۶" }),
+  ).toBeVisible();
+
+  for (const title of ["آموزش قرآن", "فارسی", "نگارش فارسی", "ریاضی", "علوم تجربی"]) {
+    await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
+  }
+
+  await expect(page.getByText("۵ کتاب از ۵ کتاب", { exact: true })).toBeVisible();
+  await expect(page.getByText("PDF رسمی · اتصال در گام بعد").first()).toBeVisible();
+});
