@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0.0",
+  "country": "IR",
+  "locale": "fa-IR",
+  "authority": {
+    "name_fa": "وزارت آموزش و پرورش - سازمان پژوهش و برنامه‌ریزی آموزشی",
+    "portal": "https://www.chap.sch.ir/",
+    "electronic_textbook_policy": "official-source-only"
+  },
+  "repository_policy": {
+    "pdf_retention": "external-only-not-committed",
+    "full_text_redistribution": false,
+    "source_identity": "sha256-plus-official-metadata",
+    "teacher_review_required_for_skill_acceptance": true
+  },
+  "navigation_groups": [
+    {
+      "id": "primary-1",
+      "title_fa": "ابتدایی دورهٔ اول",
+      "grades": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "primary-2",
+      "title_fa": "ابتدایی دورهٔ دوم",
+      "grades": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "secondary-1",
+      "title_fa": "متوسطهٔ اول",
+      "grades": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "secondary-2",
+      "title_fa": "متوسطهٔ دوم",
+      "grades": [
+        10,
+        11,
+        12
+      ]
+    }
+  ],
+  "grades": [
+    {
+      "grade": 1,
+      "status": "structure_ready",
+      "books": []
+    },
+    {
+      "grade": 2,
+      "status": "structure_ready",
+      "books": []
+    },
+    {
+      "grade": 3,
+      "status": "structure_ready",
+      "books": []
+    },
+    {
+      "grade": 4,
+      "status": "structure_ready",
+      "books": []
+    },
+    {
+      "grade": 5,
+      "status": "structure_ready",
+      "books": []
+    },
+    {
+      "grade": 6,
+      "status": "structure_ready",
+      "books": []
+    },
+    {
+      "grade": 7,
+      "status": "structure_ready",
+      "books": []
+    },
+    {
+      "grade": 8,
+      "status": "partial_active",
+      "books": [
+        {
+          "curriculum_id": "IR-MATH-G8",
+          "subject_id": "math",
+          "title_fa": "ریاضی",
+          "status": "active_existing",
+          "data_path": "data/curriculum/ir/math/g8",
+          "source_record": "data/curriculum/ir/math/g8/official-source.json",
+          "toc_record": "data/curriculum/ir/math/g8/official-toc.json",
+          "graph_contract": "data/curriculum/ir/math/g8/graph-contract.json"
+        }
+      ]
+    },
+    {
+      "grade": 9,
+      "status": "structure_ready",
+      "books": []
+    },
+    {
+      "grade": 10,
+      "status": "structure_ready",
+      "books": []
+    },
+    {
+      "grade": 11,
+      "status": "structure_ready",
+      "books": []
+    },
+    {
+      "grade": 12,
+      "status": "structure_ready",
+      "books": []
+    }
+  ]
+}
