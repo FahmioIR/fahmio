@@ -1,0 +1,50 @@
+.signature {
+  width: 100%;
+  padding: 14px 20px 18px;
+  border-top: 1px solid rgba(15, 49, 92, 0.08);
+  background: rgba(248, 250, 253, 0.94);
+  color: #66758d;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.7;
+}
+
+.signature a {
+  text-decoration: none;
+  font-weight: 850;
+  transition:
+    opacity 160ms ease,
+    text-decoration-color 160ms ease;
+}
+
+.signature a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.heart {
+  display: inline-block;
+  color: #e5484d;
+  transform: translateY(1px);
+}
+
+.author {
+  color: #e5484d;
+}
+
+.product {
+  color: #2563eb;
+}
+
+.separator {
+  display: inline-block;
+  margin-inline: 9px;
+  color: #a4afbf;
+}
+
+:global(html[data-theme="dark"]) .signature {
+  border-top-color: rgba(151, 177, 211, 0.12);
+  background: #07111f;
+  color: #97a9c1;
+}

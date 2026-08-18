@@ -6,7 +6,20 @@ const routes = [
   "/launch",
   "/practice",
   "/teacher/review",
-  "/tutor"
+  "/tutor",
+  "/login",
+  "/student",
+  "/teacher",
+  "/curriculum",
+  "/how-it-works",
+  "/how-it-works/student",
+  "/how-it-works/teacher",
+  "/capabilities",
+  "/for-students",
+  "/for-teachers",
+  "/learning-trust",
+  "/knowledge",
+  "/knowledge/adaptive-learning-system"
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
