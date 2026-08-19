@@ -11,7 +11,7 @@ test("product foundation exposes the role entry and curriculum structure", async
   await page.goto("/curriculum");
   await expect(page.getByRole("heading", { name: "ابتدایی دورهٔ اول" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "متوسطهٔ دوم" })).toBeVisible();
-  await expect(page.getByText(/محتوای فعال فعلی: ریاضی پایهٔ هشتم/)).toBeVisible();
+  await expect(page.getByText(/گراف مهارت فعال فعلی: ریاضی پایهٔ هشتم/)).toBeVisible();
 });
 
 test("product foundation exposes student, teacher and how-it-works routes", async ({
@@ -115,4 +115,34 @@ test("dedicated public education pages and knowledge article are available", asy
   ).toBeVisible();
   await expect(page.getByRole("heading", { name: "اجزای اصلی یک سیستم یادگیری تطبیقی" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "پرسش‌های متداول" })).toBeVisible();
+});
+
+test("curriculum exposes the Grade 1 1405-1406 source batch truthfully", async ({ page }) => {
+  await page.goto("/curriculum");
+
+  await expect(
+    page.getByRole("heading", { name: "پایه اول، سال تحصیلی ۱۴۰۵–۱۴۰۶" }),
+  ).toBeVisible();
+
+  for (const title of ["آموزش قرآن", "فارسی", "نگارش فارسی", "ریاضی", "علوم تجربی"]) {
+    await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
+  }
+
+  await expect(page.getByText("۵ کتاب از ۵ کتاب", { exact: true })).toBeVisible();
+  const officialGradeOnePdfLinks = page.getByRole("link", {
+    name: "PDF رسمی · مشاهده در منبع رسمی",
+  });
+  await expect(officialGradeOnePdfLinks).toHaveCount(5);
+
+  const officialGradeOnePdfUrls = [
+    "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C101.pdf",
+    "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C103.pdf",
+    "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C104.pdf",
+    "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C105.pdf",
+    "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C106.pdf",
+  ];
+
+  for (const [index, url] of officialGradeOnePdfUrls.entries()) {
+    await expect(officialGradeOnePdfLinks.nth(index)).toHaveAttribute("href", url);
+  }
 });
