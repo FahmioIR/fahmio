@@ -22,6 +22,7 @@ const gradeOneBooks = [
     titleEn: "Quran Education",
     pages: 96,
     isbn: "978-964-05-1981-3",
+    officialUrl: "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C101.pdf",
   },
   {
     code: "103",
@@ -29,6 +30,7 @@ const gradeOneBooks = [
     titleEn: "Persian",
     pages: 120,
     isbn: "978-964-05-1984-4",
+    officialUrl: "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C103.pdf",
   },
   {
     code: "104",
@@ -36,6 +38,7 @@ const gradeOneBooks = [
     titleEn: "Persian Writing",
     pages: 144,
     isbn: "978-964-05-1985-1",
+    officialUrl: "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C104.pdf",
   },
   {
     code: "105",
@@ -43,6 +46,7 @@ const gradeOneBooks = [
     titleEn: "Mathematics",
     pages: 184,
     isbn: "978-964-05-1983-7",
+    officialUrl: "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C105.pdf",
   },
   {
     code: "106",
@@ -50,6 +54,7 @@ const gradeOneBooks = [
     titleEn: "Science",
     pages: 104,
     isbn: "978-964-05-1989-9",
+    officialUrl: "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C106.pdf",
   },
 ] as const;
 
@@ -105,8 +110,8 @@ export default function CurriculumPage() {
               </h2>
               <p>
                 {fa
-                  ? "هر پنج PDF دریافت و با SHA256 قفل شده‌اند. اتصال دکمهٔ هر کتاب به PDF رسمی chap.sch.ir در گام بعد انجام می‌شود؛ فایل کتاب داخل Git فهمیو قرار نمی‌گیرد."
-                  : "All five PDFs have been received and SHA256-locked. Exact official chap.sch.ir PDF links are bound in the next step; textbook binaries are not committed to Fahmio Git."}
+                  ? "هر پنج PDF دریافت، با SHA256 قفل و به نسخهٔ دقیق رسمی chap.sch.ir متصل شده‌اند؛ فایل کتاب داخل Git فهمیو قرار نمی‌گیرد."
+                  : "All five PDFs have been received, SHA256-locked, and bound to their exact official chap.sch.ir copies; textbook binaries are not committed to Fahmio Git."}
               </p>
             </div>
             <span className={styles.statusPlanned}>
@@ -150,16 +155,16 @@ export default function CurriculumPage() {
                 <span className={curriculumStyles.isbn}>ISBN {book.isbn}</span>
 
                 <div className={curriculumStyles.bookActions}>
-                  <span
-                    className={curriculumStyles.pdfPending}
-                    aria-label={
-                      fa
-                        ? "لینک PDF رسمی در مرحلهٔ بعد متصل می‌شود"
-                        : "Exact official PDF link will be connected next"
-                    }
+                  <a
+                    className={curriculumStyles.officialSource}
+                    href={book.officialUrl}
+                    target="_blank"
+                    rel="noreferrer"
                   >
-                    {fa ? "PDF رسمی · اتصال در گام بعد" : "Official PDF · link next"}
-                  </span>
+                    {fa
+                      ? "PDF رسمی · مشاهده در منبع رسمی"
+                      : "Official PDF · open official source"}
+                  </a>
                   <a
                     className={curriculumStyles.officialSource}
                     href="https://www.chap.sch.ir/"
@@ -175,8 +180,8 @@ export default function CurriculumPage() {
 
           <p className={curriculumStyles.rightsNote}>
             {fa
-              ? "فهمیو در این مرحله PDF کتاب‌ها را بازنشر نمی‌کند؛ هویت فایل‌ها، هش، کد کتاب و دادهٔ ساختاری را نگه می‌دارد و دسترسی عمومی PDF به منبع رسمی متصل خواهد شد."
-              : "At this stage Fahmio does not redistribute textbook binaries; it keeps artifact identity, hashes, book codes and structured data, while public PDF access will point to the official source."}
+              ? "فهمیو PDF کتاب‌ها را بازنشر نمی‌کند؛ هویت فایل، هش، کد کتاب و دادهٔ ساختاری را نگه می‌دارد و دسترسی عمومی PDF مستقیماً به نسخهٔ دقیق رسمی chap.sch.ir متصل است."
+              : "Fahmio does not redistribute textbook binaries; it keeps artifact identity, hashes, book codes and structured data, while public PDF access points directly to the exact official chap.sch.ir copy."}
           </p>
         </section>
 

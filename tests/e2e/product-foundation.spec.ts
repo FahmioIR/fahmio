@@ -129,5 +129,20 @@ test("curriculum exposes the Grade 1 1405-1406 source batch truthfully", async (
   }
 
   await expect(page.getByText("۵ کتاب از ۵ کتاب", { exact: true })).toBeVisible();
-  await expect(page.getByText("PDF رسمی · اتصال در گام بعد").first()).toBeVisible();
+  const officialGradeOnePdfLinks = page.getByRole("link", {
+    name: "PDF رسمی · مشاهده در منبع رسمی",
+  });
+  await expect(officialGradeOnePdfLinks).toHaveCount(5);
+
+  const officialGradeOnePdfUrls = [
+    "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C101.pdf",
+    "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C103.pdf",
+    "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C104.pdf",
+    "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C105.pdf",
+    "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C106.pdf",
+  ];
+
+  for (const [index, url] of officialGradeOnePdfUrls.entries()) {
+    await expect(officialGradeOnePdfLinks.nth(index)).toHaveAttribute("href", url);
+  }
 });

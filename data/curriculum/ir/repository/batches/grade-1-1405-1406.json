@@ -12,11 +12,11 @@
   "publication_year_verified_from_artifacts": "1405",
   "book_count": 5,
   "pdf_delivery_status": "all_five_uploaded_and_hash_locked",
-  "official_link_binding_status": "pending_exact_chap_sch_ir_urls",
+  "official_link_binding_status": "all_five_exact_chap_sch_ir_urls_verified",
   "distribution_policy": {
     "pdf_committed_to_git": false,
     "pdf_rehosted_by_fahmio": false,
-    "planned_public_access": "link_to_exact_official_chap_sch_ir_pdf_or_book_page"
+    "planned_public_access": "link_to_exact_official_chap_sch_ir_pdf"
   },
   "books": [
     {
@@ -33,8 +33,8 @@
       "isbn": "978-964-05-1981-3",
       "grade": 1,
       "source_artifact_status": "uploaded_hash_locked",
-      "official_source_url": null,
-      "official_source_url_status": "pending_exact_verification",
+      "official_source_url": "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C101.pdf",
+      "official_source_url_status": "verified_exact_identity",
       "curriculum_graph_status": "not_started"
     },
     {
@@ -51,8 +51,8 @@
       "isbn": "978-964-05-1984-4",
       "grade": 1,
       "source_artifact_status": "uploaded_hash_locked",
-      "official_source_url": null,
-      "official_source_url_status": "pending_exact_verification",
+      "official_source_url": "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C103.pdf",
+      "official_source_url_status": "verified_exact_identity",
       "curriculum_graph_status": "not_started"
     },
     {
@@ -69,8 +69,8 @@
       "isbn": "978-964-05-1985-1",
       "grade": 1,
       "source_artifact_status": "uploaded_hash_locked",
-      "official_source_url": null,
-      "official_source_url_status": "pending_exact_verification",
+      "official_source_url": "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C104.pdf",
+      "official_source_url_status": "verified_exact_identity",
       "curriculum_graph_status": "not_started"
     },
     {
@@ -87,8 +87,8 @@
       "isbn": "978-964-05-1983-7",
       "grade": 1,
       "source_artifact_status": "uploaded_hash_locked",
-      "official_source_url": null,
-      "official_source_url_status": "pending_exact_verification",
+      "official_source_url": "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C105.pdf",
+      "official_source_url_status": "verified_exact_identity",
       "curriculum_graph_status": "not_started"
     },
     {
@@ -105,8 +105,8 @@
       "isbn": "978-964-05-1989-9",
       "grade": 1,
       "source_artifact_status": "uploaded_hash_locked",
-      "official_source_url": null,
-      "official_source_url_status": "pending_exact_verification",
+      "official_source_url": "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C106.pdf",
+      "official_source_url_status": "verified_exact_identity",
       "curriculum_graph_status": "not_started"
     }
   ]
