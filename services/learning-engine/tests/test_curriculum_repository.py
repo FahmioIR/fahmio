@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -11,6 +12,7 @@ from ai_learning_twin_learning_engine.curriculum_repository import (
     create_source_candidate,
     load_catalog,
     validate_catalog,
+    validate_official_structure_record,
     write_source_candidate,
 )
 
@@ -106,3 +108,83 @@ def test_candidate_writer_outputs_json_only(tmp_path: Path) -> None:
 
     with pytest.raises(CurriculumRepositoryError, match="JSON"):
         write_source_candidate(record, tmp_path / "candidate.pdf")
+
+
+def test_grade_one_math_structure_is_hash_locked_and_contiguous() -> None:
+    catalog = load_catalog(CATALOG)
+    grade_one = next(entry for entry in catalog["grades"] if entry["grade"] == 1)
+    book = next(
+        item for item in grade_one["books"] if item["curriculum_id"] == "IR-MATH-G1"
+    )
+    source = json.loads(
+        (ROOT / book["source_record"]).read_text(encoding="utf-8")
+    )
+    structure = json.loads(
+        (ROOT / book["structure_record"]).read_text(encoding="utf-8")
+    )
+
+    validate_official_structure_record(
+        book=book,
+        source=source,
+        structure=structure,
+    )
+
+    assert book["status"] == "structure_verified"
+    assert structure["section_count"] == 25
+    assert [section["ordinal"] for section in structure["sections"]] == list(
+        range(1, 26)
+    )
+    assert structure["sections"][0]["printed_start_page"] == 1
+    assert structure["sections"][-1]["printed_end_page"] == 175
+    assert all(
+        section["official_title"] is None for section in structure["sections"]
+    )
+
+
+def test_grade_one_math_structure_rejects_source_hash_mismatch() -> None:
+    catalog = load_catalog(CATALOG)
+    grade_one = next(entry for entry in catalog["grades"] if entry["grade"] == 1)
+    book = next(
+        item for item in grade_one["books"] if item["curriculum_id"] == "IR-MATH-G1"
+    )
+    source = json.loads(
+        (ROOT / book["source_record"]).read_text(encoding="utf-8")
+    )
+    structure = json.loads(
+        (ROOT / book["structure_record"]).read_text(encoding="utf-8")
+    )
+    invalid_source = copy.deepcopy(source)
+    invalid_source["artifact_sha256"] = "0" * 64
+
+    with pytest.raises(CurriculumRepositoryError, match="source SHA256 mismatch"):
+        validate_official_structure_record(
+            book=book,
+            source=invalid_source,
+            structure=structure,
+        )
+
+
+def test_grade_one_math_structure_rejects_overlapping_ranges() -> None:
+    catalog = load_catalog(CATALOG)
+    grade_one = next(entry for entry in catalog["grades"] if entry["grade"] == 1)
+    book = next(
+        item for item in grade_one["books"] if item["curriculum_id"] == "IR-MATH-G1"
+    )
+    source = json.loads(
+        (ROOT / book["source_record"]).read_text(encoding="utf-8")
+    )
+    structure = json.loads(
+        (ROOT / book["structure_record"]).read_text(encoding="utf-8")
+    )
+    invalid_structure = copy.deepcopy(structure)
+    invalid_structure["sections"][1]["printed_start_page"] = 7
+
+    with pytest.raises(
+        CurriculumRepositoryError,
+        match="printed page range overlaps or is unordered",
+    ):
+        validate_official_structure_record(
+            book=book,
+            source=source,
+            structure=invalid_structure,
+        )
