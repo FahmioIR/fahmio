@@ -140,6 +140,100 @@ def create_source_candidate(
     }
 
 
+
+def _load_json_object(path: Path) -> dict[str, Any]:
+    with path.open("r", encoding="utf-8") as handle:
+        value = json.load(handle)
+    _require(isinstance(value, dict), f"JSON record must be an object: {path}")
+    return value
+
+
+def validate_official_structure_record(
+    *,
+    book: dict[str, Any],
+    source: dict[str, Any],
+    structure: dict[str, Any],
+) -> None:
+    curriculum_id = book.get("curriculum_id")
+    expected_sha256 = book.get("source_sha256")
+
+    _require(book.get("status") == "structure_verified", "book must be structure_verified")
+    _require(source.get("curriculum_id") == curriculum_id, "source curriculum_id mismatch")
+    _require(
+        source.get("artifact_sha256") == expected_sha256,
+        f"{curriculum_id} source SHA256 mismatch",
+    )
+    _require(
+        source.get("artifact_retention") == "external-only-not-committed",
+        f"{curriculum_id} source artifact must remain external",
+    )
+    _require(
+        source.get("offline_artifact_verified") is True,
+        f"{curriculum_id} source artifact is not verified",
+    )
+    _require(
+        structure.get("curriculum_id") == curriculum_id,
+        "structure curriculum_id mismatch",
+    )
+    _require(
+        structure.get("source_artifact_sha256") == expected_sha256,
+        f"{curriculum_id} structure SHA256 mismatch",
+    )
+    _require(
+        structure.get("verification_status")
+        == "verified_from_hash_locked_offline_artifact",
+        f"{curriculum_id} structure is not verified",
+    )
+
+    sections = structure.get("sections")
+    section_count = structure.get("section_count")
+    _require(isinstance(sections, list), f"{curriculum_id} sections must be a list")
+    _require(section_count == len(sections), f"{curriculum_id} section count mismatch")
+    _require(section_count > 0, f"{curriculum_id} must have at least one section")
+
+    expected_ordinals = list(range(1, section_count + 1))
+    _require(
+        [section.get("ordinal") for section in sections] == expected_ordinals,
+        f"{curriculum_id} section ordinals must be contiguous",
+    )
+
+    seen_ids: set[str] = set()
+    previous_printed_end = 0
+    previous_pdf_end = 0
+    artifact_page_count = source.get("artifact_pdf_page_count")
+
+    for section in sections:
+        section_id = section.get("id")
+        _require(bool(section_id), f"{curriculum_id} section missing id")
+        _require(section_id not in seen_ids, f"duplicate section id: {section_id}")
+        seen_ids.add(section_id)
+
+        printed_start = section.get("printed_start_page")
+        printed_end = section.get("printed_end_page")
+        pdf_start = section.get("source_pdf_start_page")
+        pdf_end = section.get("source_pdf_end_page")
+        _require(
+            all(isinstance(page, int) for page in (printed_start, printed_end, pdf_start, pdf_end)),
+            f"{section_id} page references must be integers",
+        )
+        _require(printed_start <= printed_end, f"{section_id} printed page range invalid")
+        _require(pdf_start <= pdf_end, f"{section_id} PDF page range invalid")
+        _require(
+            printed_start > previous_printed_end,
+            f"{section_id} printed page range overlaps or is unordered",
+        )
+        _require(
+            pdf_start > previous_pdf_end,
+            f"{section_id} PDF page range overlaps or is unordered",
+        )
+        _require(
+            isinstance(artifact_page_count, int) and pdf_end <= artifact_page_count,
+            f"{section_id} exceeds source artifact page count",
+        )
+        previous_printed_end = printed_end
+        previous_pdf_end = pdf_end
+
+
 def load_catalog(path: Path) -> dict[str, Any]:
     with path.open("r", encoding="utf-8") as handle:
         return json.load(handle)
@@ -208,6 +302,27 @@ def validate_catalog(catalog: dict[str, Any], repo_root: Path) -> None:
                         (repo_root / relative).exists(),
                         f"{curriculum_id} referenced path does not exist: {relative}",
                     )
+
+            if book.get("status") == "structure_verified":
+                source_relative = book.get("source_record")
+                structure_relative = book.get("structure_record")
+                for key, relative in (
+                    ("source_record", source_relative),
+                    ("structure_record", structure_relative),
+                ):
+                    _require(bool(relative), f"{curriculum_id} missing {key}")
+                    _require(
+                        (repo_root / relative).exists(),
+                        f"{curriculum_id} referenced path does not exist: {relative}",
+                    )
+
+                source = _load_json_object(repo_root / source_relative)
+                structure = _load_json_object(repo_root / structure_relative)
+                validate_official_structure_record(
+                    book=book,
+                    source=source,
+                    structure=structure,
+                )
 
     _require(
         active_curricula == ["IR-MATH-G8"],
