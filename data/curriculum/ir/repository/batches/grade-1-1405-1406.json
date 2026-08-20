@@ -89,10 +89,11 @@
       "source_artifact_status": "uploaded_hash_locked",
       "official_source_url": "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C105.pdf",
       "official_source_url_status": "verified_exact_identity",
-      "curriculum_graph_status": "not_started",
+      "curriculum_graph_status": "contract_ready",
       "source_structure_status": "structure_verified",
       "source_record": "data/curriculum/ir/math/g1/official-source.json",
-      "structure_record": "data/curriculum/ir/math/g1/official-structure.json"
+      "structure_record": "data/curriculum/ir/math/g1/official-structure.json",
+      "graph_contract": "data/curriculum/ir/math/g1/graph-contract.json"
     },
     {
       "file_name": "C106.pdf",
