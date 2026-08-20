@@ -96,7 +96,9 @@
           "source_sha256": "8C2323CE542ADCB4E53D79287CCCB16A050A2A63EF2484AC337ADDF076B118D4",
           "data_path": "data/curriculum/ir/math/g1",
           "source_record": "data/curriculum/ir/math/g1/official-source.json",
-          "structure_record": "data/curriculum/ir/math/g1/official-structure.json"
+          "structure_record": "data/curriculum/ir/math/g1/official-structure.json",
+          "graph_contract": "data/curriculum/ir/math/g1/graph-contract.json",
+          "curriculum_graph_status": "contract_ready"
         },
         {
           "curriculum_id": "IR-SCIENCE-G1",
