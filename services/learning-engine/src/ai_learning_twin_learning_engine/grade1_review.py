@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import dataclass
 from typing import Any
 
 
@@ -44,6 +43,56 @@ def validate_review_manifest(manifest: dict[str, Any], graph: dict[str, Any], ba
     _require(sum(item.get("item_type") == "diagnostic" for item in items) == manifest["item_bank"]["expected_diagnostic_count"], "diagnostic inventory count mismatch")
     _require(sum(item.get("item_type") == "practice" for item in items) == manifest["item_bank"]["expected_practice_count"], "practice inventory count mismatch")
     return inventory_digest(graph, bank)
+
+
+def build_review_package(
+    manifest: dict[str, Any], graph: dict[str, Any], bank: dict[str, Any]
+) -> dict[str, Any]:
+    digest = validate_review_manifest(manifest, graph, bank)
+    inventory = canonical_inventory(graph, bank)
+    package = {
+        "schema_version": "1.0.0",
+        "curriculum_id": "IR-MATH-G1",
+        "review_cycle": manifest.get("review_cycle"),
+        "inventory_digest": digest,
+        "source_artifact_sha256": manifest.get("source_artifact_sha256"),
+        "graph_version": graph.get("graph_version"),
+        "bank_version": bank.get("bank_version"),
+        "inventory": inventory,
+        "skill_review_context": [
+            {
+                "id": skill.get("id"),
+                "version": skill.get("version"),
+                "title_fa": skill.get("title_fa"),
+                "objective_fa": skill.get("objective_fa"),
+                "section_ids": skill.get("section_ids"),
+                "mastery_evidence": skill.get("mastery_evidence"),
+                "misconception_ids": skill.get("misconception_ids"),
+            }
+            for skill in graph.get("skills") or []
+        ],
+        "item_review_context": [
+            {
+                "id": item.get("id"),
+                "version": item.get("version"),
+                "item_type": item.get("item_type"),
+                "skill_id": item.get("skill_id"),
+                "prompt_fa": item.get("prompt_fa"),
+                "purpose_fa": item.get("purpose_fa"),
+                "objective_fa": item.get("objective_fa"),
+                "misconception_ids": item.get("misconception_ids"),
+                "response": item.get("response"),
+                "evaluation": item.get("evaluation"),
+                "expected_evidence": item.get("expected_evidence"),
+            }
+            for item in bank.get("items") or []
+        ],
+        "acceptance_evidence": False,
+        "requires_genuine_qualified_human_review": True,
+    }
+    package_bytes = json.dumps(package, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    package["package_sha256"] = hashlib.sha256(package_bytes).hexdigest().upper()
+    return package
 
 
 def validate_human_submission(
