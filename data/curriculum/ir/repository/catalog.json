@@ -98,7 +98,9 @@
           "source_record": "data/curriculum/ir/math/g1/official-source.json",
           "structure_record": "data/curriculum/ir/math/g1/official-structure.json",
           "graph_contract": "data/curriculum/ir/math/g1/graph-contract.json",
-          "curriculum_graph_status": "contract_ready"
+          "learning_graph": "data/curriculum/ir/math/g1/learning-graph.json",
+          "coverage_report": "data/curriculum/ir/math/g1/learning-graph-coverage.json",
+          "curriculum_graph_status": "graph_draft"
         },
         {
           "curriculum_id": "IR-SCIENCE-G1",

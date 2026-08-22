@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-MATH-G1",
+  "graph_version": "0.1.0",
+  "milestone_state": "graph_draft",
+  "source_artifact_sha256": "8C2323CE542ADCB4E53D79287CCCB16A050A2A63EF2484AC337ADDF076B118D4",
+  "graph_contract": "data/curriculum/ir/math/g1/graph-contract.json",
+  "official_structure": "data/curriculum/ir/math/g1/official-structure.json",
+  "authorship_policy": {
+    "type": "fahmio-authored",
+    "official_section_titles_must_remain_null": true,
+    "teacher_review_required_before_acceptance": true
+  },
+  "misconceptions": [
+    {"id":"IR-MATH-G1-MIS-001","title_fa":"شمارش ناپایدار","description_fa":"یک عضو دوباره شمرده می‌شود یا از قلم می‌افتد.","authorship":{"type":"fahmio-authored"}},
+    {"id":"IR-MATH-G1-MIS-002","title_fa":"ادامهٔ الگو بدون یافتن واحد تکرار","description_fa":"الگو فقط از روی آخرین شکل ادامه داده می‌شود.","authorship":{"type":"fahmio-authored"}},
+    {"id":"IR-MATH-G1-MIS-003","title_fa":"جدایی نماد عدد از مقدار","description_fa":"نماد عدد به مقدار متناظر وصل نمی‌شود.","authorship":{"type":"fahmio-authored"}},
+    {"id":"IR-MATH-G1-MIS-004","title_fa":"شروع دوباره از یک در جمع","description_fa":"به‌جای شمارش رو به جلو، شمارش کل از یک آغاز می‌شود.","authorship":{"type":"fahmio-authored"}},
+    {"id":"IR-MATH-G1-MIS-005","title_fa":"تفریق به‌عنوان شمارش مقدار اولیه","description_fa":"پس از برداشتن، مقدار اولیه به‌جای باقیمانده گزارش می‌شود.","authorship":{"type":"fahmio-authored"}},
+    {"id":"IR-MATH-G1-MIS-006","title_fa":"مقایسه بر اساس اندازهٔ ظاهری","description_fa":"بزرگی یا پراکندگی اشیا به‌جای تعداد ملاک قرار می‌گیرد.","authorship":{"type":"fahmio-authored"}},
+    {"id":"IR-MATH-G1-MIS-007","title_fa":"نادیده گرفتن ده‌تایی","description_fa":"دستهٔ ده‌تایی به‌عنوان یک واحد ارزش مکانی دیده نمی‌شود.","authorship":{"type":"fahmio-authored"}},
+    {"id":"IR-MATH-G1-MIS-008","title_fa":"گام ناپایدار در شمارش چندتاچندتا","description_fa":"اندازهٔ گام در میانهٔ دنباله تغییر می‌کند.","authorship":{"type":"fahmio-authored"}},
+    {"id":"IR-MATH-G1-MIS-009","title_fa":"انتخاب عملیات از روی واژهٔ کلیدی","description_fa":"بدون مدل‌سازی وضعیت، عملیات فقط از روی یک واژه انتخاب می‌شود.","authorship":{"type":"fahmio-authored"}},
+    {"id":"IR-MATH-G1-MIS-010","title_fa":"قرینه‌سازی بدون حفظ موقعیت","description_fa":"فاصله و موقعیت نسبت به محور تقارن حفظ نمی‌شود.","authorship":{"type":"fahmio-authored"}}
+  ],
+  "skills": [
+    {
+      "id":"IR-MATH-G1-COUNT-001","version":"0.1.0","title_fa":"شمارش تعدادهای کوچک تا ۵","objective_fa":"تعداد اشیای هم‌نوع تا ۵ را با تناظر یک‌به‌یک و شمارش پایدار تعیین کند.","section_ids":["IR-MATH-G1-SE-01"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-01","printed_start_page":1,"printed_end_page":7}],"prerequisite_skill_ids":[],"mastery_evidence":["در چند دستهٔ تازه تا ۵، هر عضو را یک‌بار بشمارد و تعداد نهایی را درست گزارش کند."],"misconception_ids":["IR-MATH-G1-MIS-001"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-PATT-002","version":"0.1.0","title_fa":"تشخیص واحد تکرار در الگو","objective_fa":"بخش تکرارشوندهٔ یک الگوی تصویری ساده را تشخیص دهد و ادامهٔ آن را بسازد.","section_ids":["IR-MATH-G1-SE-02"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-02","printed_start_page":8,"printed_end_page":14}],"prerequisite_skill_ids":["IR-MATH-G1-COUNT-001"],"mastery_evidence":["واحد تکرار را به زبان خود توضیح دهد و دو گام بعدی الگو را بسازد."],"misconception_ids":["IR-MATH-G1-MIS-002"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-ADD-003","version":"0.1.0","title_fa":"شمارش رو به جلو پس از افزودن","objective_fa":"پس از افزودن دو شیء به یک دستهٔ کوچک، شمارش را از مقدار موجود ادامه دهد و کل را تعیین کند.","section_ids":["IR-MATH-G1-SE-03"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-03","printed_start_page":15,"printed_end_page":21}],"prerequisite_skill_ids":["IR-MATH-G1-COUNT-001"],"mastery_evidence":["پس از افزودن دو شیء، بدون شروع دوباره از یک، تعداد کل را پیدا کند."],"misconception_ids":["IR-MATH-G1-MIS-004"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-GEOM-004","version":"0.1.0","title_fa":"مقایسهٔ شکل‌ها با گوشه و لبه","objective_fa":"شکل‌های ساده را با توجه به تعداد گوشه‌ها و لبه‌هایشان مقایسه کند.","section_ids":["IR-MATH-G1-SE-04"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-04","printed_start_page":22,"printed_end_page":28}],"prerequisite_skill_ids":["IR-MATH-G1-COUNT-001"],"mastery_evidence":["برای چند شکل تازه تعداد گوشه و لبه را تعیین و شباهت یا تفاوت را بیان کند."],"misconception_ids":["IR-MATH-G1-MIS-003"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-SUB-005","version":"0.1.0","title_fa":"برداشتن و تعیین باقیمانده","objective_fa":"با برداشتن از یک دستهٔ کوچک، مقدار باقی‌مانده را با انگشت، شکل یا چوب‌خط تعیین کند.","section_ids":["IR-MATH-G1-SE-05"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-05","printed_start_page":29,"printed_end_page":35}],"prerequisite_skill_ids":["IR-MATH-G1-COUNT-001"],"mastery_evidence":["برای یک وضعیت برداشتن، مقدار اولیه، مقدار برداشته‌شده و باقیمانده را از هم جدا کند."],"misconception_ids":["IR-MATH-G1-MIS-005"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-SYM-006","version":"0.1.0","title_fa":"تشخیص تقارن ساده","objective_fa":"جفت‌های متناظر دو سوی یک خط تقارن را در شکل‌های ساده تشخیص دهد.","section_ids":["IR-MATH-G1-SE-06"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-06","printed_start_page":36,"printed_end_page":42}],"prerequisite_skill_ids":["IR-MATH-G1-GEOM-004"],"mastery_evidence":["نیمهٔ ناقص یک شکل ساده را با حفظ موقعیت نسبی کامل کند."],"misconception_ids":["IR-MATH-G1-MIS-010"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-NUM-007","version":"0.1.0","title_fa":"خواندن و نوشتن عددهای ۱ و ۲","objective_fa":"مقدارهای یک و دو را به نمادهای ۱ و ۲ نسبت دهد و نماد مناسب را بنویسد.","section_ids":["IR-MATH-G1-SE-07"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-07","printed_start_page":43,"printed_end_page":49}],"prerequisite_skill_ids":["IR-MATH-G1-COUNT-001"],"mastery_evidence":["برای نمایش‌های مختلف یک و دو، نماد درست را انتخاب و بنویسد."],"misconception_ids":["IR-MATH-G1-MIS-003"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-NUM-008","version":"0.1.0","title_fa":"خواندن و نوشتن عددهای ۳ و ۴","objective_fa":"مقدارهای سه و چهار را به نمادهای ۳ و ۴ نسبت دهد و نماد مناسب را بنویسد.","section_ids":["IR-MATH-G1-SE-08"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-08","printed_start_page":50,"printed_end_page":56}],"prerequisite_skill_ids":["IR-MATH-G1-NUM-007"],"mastery_evidence":["برای نمایش‌های مختلف سه و چهار، نماد درست را انتخاب و بنویسد."],"misconception_ids":["IR-MATH-G1-MIS-003"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-NUM-009","version":"0.1.0","title_fa":"ترتیب عددهای ۰ تا ۵","objective_fa":"عددهای ۰ تا ۵ را به ترتیب قرار دهد و صفر را به نبودن عضو در یک دسته نسبت دهد.","section_ids":["IR-MATH-G1-SE-09"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-09","printed_start_page":57,"printed_end_page":63}],"prerequisite_skill_ids":["IR-MATH-G1-NUM-008"],"mastery_evidence":["کارت‌های عدد ۰ تا ۵ را مرتب کند و برای صفر یک نمونهٔ عینی توضیح دهد."],"misconception_ids":["IR-MATH-G1-MIS-003"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-NUM-010","version":"0.1.0","title_fa":"ساخت عددهای ۶ و ۷ بر پایهٔ ۵","objective_fa":"عددهای ۶ و ۷ را به صورت ۵ و یک یا دو واحد دیگر نمایش دهد.","section_ids":["IR-MATH-G1-SE-10"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-10","printed_start_page":64,"printed_end_page":70}],"prerequisite_skill_ids":["IR-MATH-G1-NUM-009"],"mastery_evidence":["برای ۶ و ۷ دست‌کم دو نمایش متفاوت بر پایهٔ ۵ بسازد."],"misconception_ids":["IR-MATH-G1-MIS-003"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-EQ-011","version":"0.1.0","title_fa":"تشخیص برابری دو مقدار","objective_fa":"دو دسته را از نظر تعداد مقایسه کند و در صورت برابری از علامت مساوی استفاده کند.","section_ids":["IR-MATH-G1-SE-11"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-11","printed_start_page":71,"printed_end_page":77}],"prerequisite_skill_ids":["IR-MATH-G1-NUM-010"],"mastery_evidence":["برای چند جفت نمایش، موارد برابر را تشخیص دهد و علامت = را فقط در موارد درست قرار دهد."],"misconception_ids":["IR-MATH-G1-MIS-006"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-COMP-012","version":"0.1.0","title_fa":"مقایسهٔ عددها تا ۹","objective_fa":"دو عدد تا ۹ را مقایسه کند و کمتر، بیشتر یا مساوی بودن آن‌ها را بیان کند.","section_ids":["IR-MATH-G1-SE-12"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-12","printed_start_page":78,"printed_end_page":84}],"prerequisite_skill_ids":["IR-MATH-G1-EQ-011"],"mastery_evidence":["چند جفت عدد را با نمایش عینی یا نمادی مقایسه و رابطه را درست بیان کند."],"misconception_ids":["IR-MATH-G1-MIS-006"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-ADD-013","version":"0.1.0","title_fa":"نوشتن عبارت جمع","objective_fa":"برای ترکیب دو دسته، عبارت جمع با + و = بنویسد و حاصل را تعیین کند.","section_ids":["IR-MATH-G1-SE-13"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-13","printed_start_page":85,"printed_end_page":91}],"prerequisite_skill_ids":["IR-MATH-G1-ADD-003","IR-MATH-G1-NUM-010"],"mastery_evidence":["از روی یک تصویر ترکیب دو دسته، عبارت جمع متناظر را بنویسد و حاصل را توضیح دهد."],"misconception_ids":["IR-MATH-G1-MIS-004"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-SUB-014","version":"0.1.0","title_fa":"نوشتن عبارت تفریق","objective_fa":"برای وضعیت «بود، رفت، ماند» عبارت تفریق با - و = بنویسد.","section_ids":["IR-MATH-G1-SE-14"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-14","printed_start_page":92,"printed_end_page":98}],"prerequisite_skill_ids":["IR-MATH-G1-SUB-005","IR-MATH-G1-NUM-010"],"mastery_evidence":["از روی یک داستان برداشتن، عبارت تفریق متناظر را بنویسد و هر عدد را به بخش داستان نسبت دهد."],"misconception_ids":["IR-MATH-G1-MIS-005"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-PLACE-015","version":"0.1.0","title_fa":"ساخت دستهٔ ده‌تایی","objective_fa":"مجموعه‌ای کمتر از ۲۰ را به یک دستهٔ ده‌تایی و تعدادی یکی سازمان دهد.","section_ids":["IR-MATH-G1-SE-15"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-15","printed_start_page":99,"printed_end_page":105}],"prerequisite_skill_ids":["IR-MATH-G1-NUM-010"],"mastery_evidence":["برای چند مجموعه، دستهٔ ده‌تایی بسازد و یکی‌های باقی‌مانده را جدا گزارش کند."],"misconception_ids":["IR-MATH-G1-MIS-007"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-PLACE-016","version":"0.1.0","title_fa":"ساخت عددهای ۱۱ تا ۱۹","objective_fa":"عددهای ۱۱ تا ۱۹ را به یک ده‌تایی و تعدادی یکی تجزیه و از روی دسته‌ها عدد را بنویسد.","section_ids":["IR-MATH-G1-SE-16"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-16","printed_start_page":106,"printed_end_page":112}],"prerequisite_skill_ids":["IR-MATH-G1-PLACE-015"],"mastery_evidence":["برای یک عدد بین ۱۱ و ۱۹، نمایش ده‌تایی/یکی بسازد و مسیر معکوس را نیز انجام دهد."],"misconception_ids":["IR-MATH-G1-MIS-007"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-ADD-017","version":"0.1.0","title_fa":"جمع با تشکیل ده‌تایی","objective_fa":"با کامل کردن گروه‌های ۵تایی و تشکیل ۱۰، حاصل جمع‌های کوچک را تعیین کند.","section_ids":["IR-MATH-G1-SE-17"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-17","printed_start_page":113,"printed_end_page":119}],"prerequisite_skill_ids":["IR-MATH-G1-ADD-013","IR-MATH-G1-PLACE-015"],"mastery_evidence":["یک جمع کوچک را با تشکیل ۱۰ مدل کند و توضیح دهد چگونه باقی‌مانده به ۱۰ اضافه شد."],"misconception_ids":["IR-MATH-G1-MIS-004"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-SKIP-018","version":"0.1.0","title_fa":"شمارش ۲تا۲تا و ۳تا۳تا","objective_fa":"با شکل یا محور، دنباله‌های شمارش ۲تا۲تا و ۳تا۳تا را ادامه دهد.","section_ids":["IR-MATH-G1-SE-18"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-18","printed_start_page":120,"printed_end_page":126}],"prerequisite_skill_ids":["IR-MATH-G1-NUM-010"],"mastery_evidence":["یک دنبالهٔ ۲تایی و یک دنبالهٔ ۳تایی را با گام ثابت ادامه دهد."],"misconception_ids":["IR-MATH-G1-MIS-008"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-SKIP-019","version":"0.1.0","title_fa":"شمارش ۱۰تا۱۰تا تا ۹۰","objective_fa":"دسته‌های ده‌تایی را بشمارد و دنبالهٔ ۱۰، ۲۰ تا ۹۰ را بسازد.","section_ids":["IR-MATH-G1-SE-19"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-19","printed_start_page":127,"printed_end_page":133}],"prerequisite_skill_ids":["IR-MATH-G1-PLACE-016","IR-MATH-G1-SKIP-018"],"mastery_evidence":["از ۱۰ تا ۹۰ با گام ۱۰ پیش برود و هر عدد را به تعداد دسته‌های ده‌تایی نسبت دهد."],"misconception_ids":["IR-MATH-G1-MIS-008","IR-MATH-G1-MIS-007"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-PLACE-020","version":"0.1.0","title_fa":"ساخت عددهای دورقمی ۲۰ تا ۹۹","objective_fa":"عددهای دورقمی را با ده‌تایی و یکی بسازد و نمایش جدولی و عددی را به هم تبدیل کند.","section_ids":["IR-MATH-G1-SE-20"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-20","printed_start_page":134,"printed_end_page":140}],"prerequisite_skill_ids":["IR-MATH-G1-PLACE-016","IR-MATH-G1-SKIP-019"],"mastery_evidence":["برای یک عدد دورقمی، تعداد ده‌تایی و یکی را مشخص کند و از یک نمایش به نمایش دیگر برود."],"misconception_ids":["IR-MATH-G1-MIS-007"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-MEAS-021","version":"0.1.0","title_fa":"مقایسهٔ طول با واژه‌های ترتیبی","objective_fa":"چند شیء را با واژه‌های کوتاه‌تر، کوتاه‌ترین، بلندتر و بلندترین مقایسه کند.","section_ids":["IR-MATH-G1-SE-21"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-21","printed_start_page":141,"printed_end_page":147}],"prerequisite_skill_ids":["IR-MATH-G1-COMP-012"],"mastery_evidence":["سه یا بیشتر شیء را از نظر طول مرتب و رابطهٔ هرکدام را با واژهٔ مناسب بیان کند."],"misconception_ids":["IR-MATH-G1-MIS-006"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-PROB-022","version":"0.1.0","title_fa":"حل مسئلهٔ دو مرحله‌ای روی محور","objective_fa":"یک مسئلهٔ دو مرحله‌ای ساده را با دو حرکت متوالی روی محور مدل کند و پاسخ نهایی را بیابد.","section_ids":["IR-MATH-G1-SE-22"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-22","printed_start_page":148,"printed_end_page":154}],"prerequisite_skill_ids":["IR-MATH-G1-ADD-017","IR-MATH-G1-SUB-014"],"mastery_evidence":["دو تغییر پیاپی یک داستان را به دو حرکت درست روی محور تبدیل کند و پاسخ نهایی را توضیح دهد."],"misconception_ids":["IR-MATH-G1-MIS-009"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-SKIP-023","version":"0.1.0","title_fa":"شمارش ۸تا۸تا با جدول","objective_fa":"با کمک جدول عددها، الگوی شمارش ۸تا۸تا را تشخیص دهد و ادامه دهد.","section_ids":["IR-MATH-G1-SE-23"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-23","printed_start_page":155,"printed_end_page":161}],"prerequisite_skill_ids":["IR-MATH-G1-SKIP-019"],"mastery_evidence":["با جدول عددها چند گام متوالی ۸تایی را با گام ثابت ادامه دهد و الگوی دیداری را توضیح دهد."],"misconception_ids":["IR-MATH-G1-MIS-008"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-PROB-024","version":"0.1.0","title_fa":"تفکیک مسئلهٔ چندمرحله‌ای به زیرمسئله","objective_fa":"یک مسئلهٔ چندمرحله‌ای را به زیرمسئله‌های مرتب تقسیم کند و پاسخ هر مرحله را در مرحلهٔ بعد به‌کار ببرد.","section_ids":["IR-MATH-G1-SE-24"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-24","printed_start_page":162,"printed_end_page":168}],"prerequisite_skill_ids":["IR-MATH-G1-PROB-022"],"mastery_evidence":["مراحل یک مسئلهٔ چندمرحله‌ای را به ترتیب بیان کند و نشان دهد هر پاسخ کجا در مرحلهٔ بعد استفاده می‌شود."],"misconception_ids":["IR-MATH-G1-MIS-009"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    },
+    {
+      "id":"IR-MATH-G1-PROB-025","version":"0.1.0","title_fa":"تشخیص اطلاعات لازم، اضافی و ناکافی","objective_fa":"در یک مسئله تشخیص دهد کدام داده‌ها برای پاسخ لازم، اضافی یا ناکافی‌اند.","section_ids":["IR-MATH-G1-SE-25"],"source_page_ranges":[{"section_id":"IR-MATH-G1-SE-25","printed_start_page":169,"printed_end_page":175}],"prerequisite_skill_ids":["IR-MATH-G1-PROB-024"],"mastery_evidence":["پیش از محاسبه، داده‌های مسئله را دسته‌بندی و توضیح دهد چرا یک داده لازم، اضافی یا ناکافی است."],"misconception_ids":["IR-MATH-G1-MIS-009"],"review_state":"source-aligned","authorship":{"type":"fahmio-authored"}
+    }
+  ]
+}
