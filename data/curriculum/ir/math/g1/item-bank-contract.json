@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-MATH-G1",
+  "contract_version": "0.1.0",
+  "milestone_state": "item_bank_contract_draft",
+  "learning_graph": "data/curriculum/ir/math/g1/learning-graph.json",
+  "source_artifact_sha256": "8C2323CE542ADCB4E53D79287CCCB16A050A2A63EF2484AC337ADDF076B118D4",
+  "ids": {
+    "diagnostic_item_pattern": "^IR-MATH-G1-DIAG-[0-9]{4}$",
+    "practice_item_pattern": "^IR-MATH-G1-PRAC-[0-9]{4}$"
+  },
+  "item_types": ["diagnostic", "practice"],
+  "supported_response_types": ["single_choice", "integer", "ordered_sequence"],
+  "required_fields": ["id", "version", "item_type", "skill_id", "prompt_fa", "response", "evaluation", "review_state", "authorship"],
+  "evaluation_contract": {
+    "deterministic_required": true,
+    "llm_scoring_required": false,
+    "single_choice": {"required": ["options", "correct_option_id"]},
+    "integer": {"required": ["correct_value"]},
+    "ordered_sequence": {"required": ["correct_sequence"]}
+  },
+  "diagnostic_contract": {
+    "purpose_required": true,
+    "misconception_ids_allowed": true,
+    "misconception_references_must_exist": true
+  },
+  "practice_contract": {
+    "objective_fa_required": true,
+    "difficulty_band_values": [1, 2, 3],
+    "expected_evidence_required": true
+  },
+  "review_workflow": {
+    "allowed_states_for_this_milestone": ["draft", "source-aligned"],
+    "forbidden_states": ["teacher-reviewed", "accepted", "active"],
+    "human_review_required_before_acceptance": true
+  },
+  "authorship": {
+    "required_type": "fahmio-authored",
+    "official_text_reproduction_allowed": false,
+    "official_page_images_allowed": false
+  },
+  "completion_thresholds": {
+    "final_item_count_min": null,
+    "final_item_count_max": null,
+    "threshold_status": "intentionally_deferred_pending_prototyping_evaluation_and_qualified_teacher_review"
+  }
+}
