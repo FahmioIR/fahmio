@@ -14,10 +14,42 @@
     "teacher_review_required_for_skill_acceptance": true
   },
   "navigation_groups": [
-    {"id":"primary-1","title_fa":"ابتدایی دورهٔ اول","grades":[1,2,3]},
-    {"id":"primary-2","title_fa":"ابتدایی دورهٔ دوم","grades":[4,5,6]},
-    {"id":"secondary-1","title_fa":"متوسطهٔ اول","grades":[7,8,9]},
-    {"id":"secondary-2","title_fa":"متوسطهٔ دوم","grades":[10,11,12]}
+    {
+      "id": "primary-1",
+      "title_fa": "ابتدایی دورهٔ اول",
+      "grades": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "primary-2",
+      "title_fa": "ابتدایی دورهٔ دوم",
+      "grades": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "secondary-1",
+      "title_fa": "متوسطهٔ اول",
+      "grades": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "secondary-2",
+      "title_fa": "متوسطهٔ دوم",
+      "grades": [
+        10,
+        11,
+        12
+      ]
+    }
   ],
   "grades": [
     {
@@ -27,9 +59,33 @@
       "batch_label_fa": "پایه اول، سال تحصیلی ۱۴۰۵–۱۴۰۶",
       "batch_manifest": "data/curriculum/ir/repository/batches/grade-1-1405-1406.json",
       "books": [
-        {"curriculum_id":"IR-QURAN-G1","subject_id":"quran","title_fa":"آموزش قرآن","status":"source_artifact_received","book_code":"101","publication_year":"1405","source_sha256":"B1E0F3E6A0432FC4A19F4BD25E08563EC036DE6FDA7089769533B2C28207854E"},
-        {"curriculum_id":"IR-PERSIAN-G1","subject_id":"persian","title_fa":"فارسی","status":"source_artifact_received","book_code":"103","publication_year":"1405","source_sha256":"5EAD7C66862389D2E2D6DA7D0E8729D615F3465CE0533ED3B2CB31B42DD524AA"},
-        {"curriculum_id":"IR-PERSIAN_WRITING-G1","subject_id":"persian-writing","title_fa":"نگارش فارسی","status":"source_artifact_received","book_code":"104","publication_year":"1405","source_sha256":"C2DDBD642FAFEFD6C86803FB23F6217042895BFF757EB6A08D0284A060499631"},
+        {
+          "curriculum_id": "IR-QURAN-G1",
+          "subject_id": "quran",
+          "title_fa": "آموزش قرآن",
+          "status": "source_artifact_received",
+          "book_code": "101",
+          "publication_year": "1405",
+          "source_sha256": "B1E0F3E6A0432FC4A19F4BD25E08563EC036DE6FDA7089769533B2C28207854E"
+        },
+        {
+          "curriculum_id": "IR-PERSIAN-G1",
+          "subject_id": "persian",
+          "title_fa": "فارسی",
+          "status": "source_artifact_received",
+          "book_code": "103",
+          "publication_year": "1405",
+          "source_sha256": "5EAD7C66862389D2E2D6DA7D0E8729D615F3465CE0533ED3B2CB31B42DD524AA"
+        },
+        {
+          "curriculum_id": "IR-PERSIAN_WRITING-G1",
+          "subject_id": "persian-writing",
+          "title_fa": "نگارش فارسی",
+          "status": "source_artifact_received",
+          "book_code": "104",
+          "publication_year": "1405",
+          "source_sha256": "C2DDBD642FAFEFD6C86803FB23F6217042895BFF757EB6A08D0284A060499631"
+        },
         {
           "curriculum_id": "IR-MATH-G1",
           "subject_id": "math",
@@ -46,15 +102,47 @@
           "coverage_report": "data/curriculum/ir/math/g1/learning-graph-coverage.json",
           "curriculum_graph_status": "graph_draft"
         },
-        {"curriculum_id":"IR-SCIENCE-G1","subject_id":"science","title_fa":"علوم تجربی","status":"source_artifact_received","book_code":"106","publication_year":"1405","source_sha256":"8EBED3CF04FF08CA31160697D0C36E02FB4A60707B5925FB3883945CC1F52438"}
+        {
+          "curriculum_id": "IR-SCIENCE-G1",
+          "subject_id": "science",
+          "title_fa": "علوم تجربی",
+          "status": "source_artifact_received",
+          "book_code": "106",
+          "publication_year": "1405",
+          "source_sha256": "8EBED3CF04FF08CA31160697D0C36E02FB4A60707B5925FB3883945CC1F52438"
+        }
       ]
     },
-    {"grade":2,"status":"structure_ready","books":[]},
-    {"grade":3,"status":"structure_ready","books":[]},
-    {"grade":4,"status":"structure_ready","books":[]},
-    {"grade":5,"status":"structure_ready","books":[]},
-    {"grade":6,"status":"structure_ready","books":[]},
-    {"grade":7,"status":"structure_ready","books":[]},
+    {
+      "grade": 2,
+      "status": "structure_ready",
+      "books": []
+    },
+    {
+      "grade": 3,
+      "status": "structure_ready",
+      "books": []
+    },
+    {
+      "grade": 4,
+      "status": "structure_ready",
+      "books": []
+    },
+    {
+      "grade": 5,
+      "status": "structure_ready",
+      "books": []
+    },
+    {
+      "grade": 6,
+      "status": "structure_ready",
+      "books": []
+    },
+    {
+      "grade": 7,
+      "status": "structure_ready",
+      "books": []
+    },
     {
       "grade": 8,
       "status": "partial_active",
@@ -71,9 +159,25 @@
         }
       ]
     },
-    {"grade":9,"status":"structure_ready","books":[]},
-    {"grade":10,"status":"structure_ready","books":[]},
-    {"grade":11,"status":"structure_ready","books":[]},
-    {"grade":12,"status":"structure_ready","books":[]}
+    {
+      "grade": 9,
+      "status": "structure_ready",
+      "books": []
+    },
+    {
+      "grade": 10,
+      "status": "structure_ready",
+      "books": []
+    },
+    {
+      "grade": 11,
+      "status": "structure_ready",
+      "books": []
+    },
+    {
+      "grade": 12,
+      "status": "structure_ready",
+      "books": []
+    }
   ]
 }
