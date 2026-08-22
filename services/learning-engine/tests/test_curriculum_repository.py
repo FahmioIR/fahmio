@@ -12,6 +12,8 @@ from ai_learning_twin_learning_engine.curriculum_repository import (
     create_source_candidate,
     load_catalog,
     validate_catalog,
+    validate_graph_contract,
+    validate_learning_graph_payload,
     validate_official_structure_record,
     write_source_candidate,
 )
@@ -187,4 +189,132 @@ def test_grade_one_math_structure_rejects_overlapping_ranges() -> None:
             book=book,
             source=source,
             structure=invalid_structure,
+        )
+
+
+def _grade_one_contract_fixture() -> tuple[dict, dict, dict]:
+    catalog = load_catalog(CATALOG)
+    grade_one = next(entry for entry in catalog["grades"] if entry["grade"] == 1)
+    book = next(
+        item for item in grade_one["books"] if item["curriculum_id"] == "IR-MATH-G1"
+    )
+    structure = json.loads(
+        (ROOT / book["structure_record"]).read_text(encoding="utf-8")
+    )
+    contract = json.loads(
+        (ROOT / book["graph_contract"]).read_text(encoding="utf-8")
+    )
+    return book, structure, contract
+
+
+def _synthetic_grade_one_graph() -> dict:
+    return {
+        "misconceptions": [
+            {"id": "IR-MATH-G1-MIS-001", "review_state": "draft"}
+        ],
+        "skills": [
+            {
+                "id": "IR-MATH-G1-NUM-001",
+                "version": "0.1.0",
+                "title_fa": "مهارت آزمایشی یک",
+                "objective_fa": "هدف آزمایشی مستقل از متن کتاب",
+                "section_ids": ["IR-MATH-G1-SE-01"],
+                "source_page_ranges": [
+                    {
+                        "section_id": "IR-MATH-G1-SE-01",
+                        "printed_start_page": 1,
+                        "printed_end_page": 2,
+                    }
+                ],
+                "prerequisite_skill_ids": [],
+                "mastery_evidence": ["شاهد قابل مشاهده آزمایشی"],
+                "misconception_ids": ["IR-MATH-G1-MIS-001"],
+                "review_state": "draft",
+                "authorship": {"type": "fahmio-authored"},
+            },
+            {
+                "id": "IR-MATH-G1-NUM-002",
+                "version": "0.1.0",
+                "title_fa": "مهارت آزمایشی دو",
+                "objective_fa": "هدف آزمایشی مستقل دوم",
+                "section_ids": ["IR-MATH-G1-SE-01"],
+                "source_page_ranges": [
+                    {
+                        "section_id": "IR-MATH-G1-SE-01",
+                        "printed_start_page": 2,
+                        "printed_end_page": 3,
+                    }
+                ],
+                "prerequisite_skill_ids": ["IR-MATH-G1-NUM-001"],
+                "mastery_evidence": ["شاهد قابل مشاهده آزمایشی"],
+                "misconception_ids": ["IR-MATH-G1-MIS-001"],
+                "review_state": "source-aligned",
+                "authorship": {"type": "fahmio-authored"},
+            },
+        ],
+    }
+
+
+def test_grade_one_graph_contract_matches_verified_structure() -> None:
+    book, structure, contract = _grade_one_contract_fixture()
+    source = json.loads((ROOT / book["source_record"]).read_text(encoding="utf-8"))
+
+    validate_graph_contract(
+        book=book,
+        source=source,
+        structure=structure,
+        contract=contract,
+    )
+
+    assert contract["milestone_state"] == "graph_contract_ready"
+    assert len(contract["section_slots"]) == 25
+    assert contract["completion_thresholds"]["accepted_skill_min"] is None
+    assert contract["safety_and_privacy"]["real_learner_data_allowed"] is False
+
+
+def test_grade_one_graph_payload_accepts_valid_dag() -> None:
+    _, structure, contract = _grade_one_contract_fixture()
+    validate_learning_graph_payload(
+        contract=contract,
+        structure=structure,
+        graph=_synthetic_grade_one_graph(),
+    )
+
+
+def test_grade_one_graph_payload_rejects_prerequisite_cycle() -> None:
+    _, structure, contract = _grade_one_contract_fixture()
+    graph = _synthetic_grade_one_graph()
+    graph["skills"][0]["prerequisite_skill_ids"] = ["IR-MATH-G1-NUM-002"]
+
+    with pytest.raises(CurriculumRepositoryError, match="contains a cycle"):
+        validate_learning_graph_payload(
+            contract=contract,
+            structure=structure,
+            graph=graph,
+        )
+
+
+def test_grade_one_graph_payload_rejects_out_of_section_range() -> None:
+    _, structure, contract = _grade_one_contract_fixture()
+    graph = _synthetic_grade_one_graph()
+    graph["skills"][0]["source_page_ranges"][0]["printed_end_page"] = 8
+
+    with pytest.raises(CurriculumRepositoryError, match="outside verified structure"):
+        validate_learning_graph_payload(
+            contract=contract,
+            structure=structure,
+            graph=graph,
+        )
+
+
+def test_grade_one_graph_payload_requires_human_acceptance_evidence() -> None:
+    _, structure, contract = _grade_one_contract_fixture()
+    graph = _synthetic_grade_one_graph()
+    graph["skills"][0]["review_state"] = "accepted"
+
+    with pytest.raises(CurriculumRepositoryError, match="human review evidence"):
+        validate_learning_graph_payload(
+            contract=contract,
+            structure=structure,
+            graph=graph,
         )

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -234,6 +235,171 @@ def validate_official_structure_record(
         previous_pdf_end = pdf_end
 
 
+
+def validate_graph_contract(
+    *,
+    book: dict[str, Any],
+    source: dict[str, Any],
+    structure: dict[str, Any],
+    contract: dict[str, Any],
+) -> None:
+    curriculum_id = book.get("curriculum_id")
+    expected_sha256 = book.get("source_sha256")
+    curriculum = contract.get("curriculum") or {}
+    source_gate = contract.get("source_gate") or {}
+    review = contract.get("review_workflow") or {}
+    thresholds = contract.get("completion_thresholds") or {}
+
+    _require(
+        contract.get("milestone_state") == "graph_contract_ready",
+        f"{curriculum_id} graph contract milestone is invalid",
+    )
+    _require(curriculum.get("curriculum_id") == curriculum_id, "graph contract curriculum mismatch")
+    _require(
+        curriculum.get("source_artifact_sha256") == expected_sha256,
+        f"{curriculum_id} graph contract SHA256 mismatch",
+    )
+    _require(
+        source_gate.get("official_structure_verified") is True,
+        f"{curriculum_id} graph contract requires verified structure",
+    )
+
+    structure_sections = structure.get("sections") or []
+    section_slots = contract.get("section_slots")
+    _require(isinstance(section_slots, list), f"{curriculum_id} section slots must be a list")
+    _require(
+        len(section_slots) == len(structure_sections),
+        f"{curriculum_id} section slot count mismatch",
+    )
+    for official, slot in zip(structure_sections, section_slots, strict=True):
+        _require(slot.get("id") == official.get("id"), "graph contract section id mismatch")
+        _require(
+            slot.get("ordinal") == official.get("ordinal"),
+            "graph contract section ordinal mismatch",
+        )
+        _require(
+            slot.get("official_title") is None
+            and slot.get("title_status") == "not_present_in_official_artifact",
+            "graph contract must not invent official section titles",
+        )
+
+    states = review.get("states") or []
+    human_only = set(review.get("human_only_states") or [])
+    _require(
+        {"draft", "source-aligned", "teacher-reviewed", "accepted", "rejected"}
+        == set(states),
+        f"{curriculum_id} review states mismatch",
+    )
+    _require(
+        human_only == {"teacher-reviewed", "accepted"},
+        f"{curriculum_id} human-only review states mismatch",
+    )
+    _require(
+        thresholds.get("accepted_skill_min") is None
+        and thresholds.get("accepted_skill_max") is None,
+        f"{curriculum_id} skill thresholds must remain deferred",
+    )
+
+
+def validate_learning_graph_payload(
+    *,
+    contract: dict[str, Any],
+    structure: dict[str, Any],
+    graph: dict[str, Any],
+) -> None:
+    ids = contract.get("ids") or {}
+    skill_pattern = re.compile(ids.get("skill_pattern") or r"(?!x)x")
+    misconception_pattern = re.compile(ids.get("misconception_pattern") or r"(?!x)x")
+    valid_sections = {section["id"]: section for section in structure.get("sections") or []}
+    review = contract.get("review_workflow") or {}
+    valid_states = set(review.get("states") or [])
+    human_only_states = set(review.get("human_only_states") or [])
+
+    misconceptions = graph.get("misconceptions")
+    skills = graph.get("skills")
+    _require(isinstance(misconceptions, list), "misconceptions must be a list")
+    _require(isinstance(skills, list), "skills must be a list")
+
+    misconception_ids = {item.get("id") for item in misconceptions}
+    _require(None not in misconception_ids, "misconception missing id")
+    _require(
+        len(misconception_ids) == len(misconceptions),
+        "duplicate misconception id",
+    )
+    _require(
+        all(misconception_pattern.fullmatch(value or "") for value in misconception_ids),
+        "misconception id violates graph contract",
+    )
+
+    skill_by_id = {skill.get("id"): skill for skill in skills}
+    _require(None not in skill_by_id, "skill missing id")
+    _require(len(skill_by_id) == len(skills), "duplicate skill id")
+    _require(
+        all(skill_pattern.fullmatch(value or "") for value in skill_by_id),
+        "skill id violates graph contract",
+    )
+
+    required = set((contract.get("skill_contract") or {}).get("required_fields") or [])
+    for skill_id, skill in skill_by_id.items():
+        _require(required.issubset(skill), f"{skill_id} missing required skill fields")
+        section_ids = skill.get("section_ids")
+        ranges = skill.get("source_page_ranges")
+        prerequisites = skill.get("prerequisite_skill_ids")
+        linked_misconceptions = skill.get("misconception_ids")
+        _require(bool(section_ids), f"{skill_id} requires a verified section")
+        _require(
+            all(section_id in valid_sections for section_id in section_ids),
+            f"{skill_id} references unknown section",
+        )
+        _require(bool(ranges), f"{skill_id} requires source page ranges")
+        for page_range in ranges:
+            section = valid_sections.get(page_range.get("section_id"))
+            start = page_range.get("printed_start_page")
+            end = page_range.get("printed_end_page")
+            _require(section is not None, f"{skill_id} page range references unknown section")
+            _require(
+                isinstance(start, int)
+                and isinstance(end, int)
+                and section["printed_start_page"] <= start <= end <= section["printed_end_page"],
+                f"{skill_id} source page range is outside verified structure",
+            )
+        _require(
+            all(reference in skill_by_id for reference in prerequisites),
+            f"{skill_id} references unknown prerequisite",
+        )
+        _require(
+            all(reference in misconception_ids for reference in linked_misconceptions),
+            f"{skill_id} references unknown misconception",
+        )
+        _require(bool(skill.get("mastery_evidence")), f"{skill_id} requires mastery evidence")
+        state = skill.get("review_state")
+        _require(state in valid_states, f"{skill_id} review state is invalid")
+        if state in human_only_states:
+            evidence = skill.get("human_review_evidence")
+            _require(
+                isinstance(evidence, dict)
+                and bool(evidence.get("reviewer_id"))
+                and bool(evidence.get("reviewed_at")),
+                f"{skill_id} human review evidence is required",
+            )
+
+    visiting: set[str] = set()
+    visited: set[str] = set()
+
+    def visit(skill_id: str) -> None:
+        _require(skill_id not in visiting, "prerequisite graph contains a cycle")
+        if skill_id in visited:
+            return
+        visiting.add(skill_id)
+        for prerequisite in skill_by_id[skill_id].get("prerequisite_skill_ids") or []:
+            visit(prerequisite)
+        visiting.remove(skill_id)
+        visited.add(skill_id)
+
+    for skill_id in skill_by_id:
+        visit(skill_id)
+
+
 def load_catalog(path: Path) -> dict[str, Any]:
     with path.open("r", encoding="utf-8") as handle:
         return json.load(handle)
@@ -323,6 +489,20 @@ def validate_catalog(catalog: dict[str, Any], repo_root: Path) -> None:
                     source=source,
                     structure=structure,
                 )
+
+                graph_contract_relative = book.get("graph_contract")
+                if graph_contract_relative:
+                    _require(
+                        (repo_root / graph_contract_relative).exists(),
+                        f"{curriculum_id} referenced path does not exist: {graph_contract_relative}",
+                    )
+                    graph_contract = _load_json_object(repo_root / graph_contract_relative)
+                    validate_graph_contract(
+                        book=book,
+                        source=source,
+                        structure=structure,
+                        contract=graph_contract,
+                    )
 
     _require(
         active_curricula == ["IR-MATH-G8"],
