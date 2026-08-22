@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-from pathlib import Path
 from typing import Any
 
 
@@ -40,16 +39,22 @@ def validate_versions(manifest: dict[str, Any], graph: dict[str, Any], bank: dic
 def validate_accessibility(bank: dict[str, Any]) -> None:
     items = bank.get("items") or []
     _require(bool(items), "item bank is empty")
+    supported_response_types = {"integer", "single_choice", "ordered_sequence"}
     for item in items:
         prompt = item.get("prompt_fa")
         _require(isinstance(prompt, str) and bool(prompt.strip()), "prompt_fa is required")
         response = item.get("response") or {}
-        _require(response.get("type") in {"integer", "single_choice"}, "unsupported response type")
-        if response.get("type") == "single_choice":
+        response_type = response.get("type")
+        _require(response_type in supported_response_types, "unsupported response type")
+        if response_type == "single_choice":
             options = response.get("options") or []
             _require(len(options) >= 2, "single choice needs at least two labeled options")
             for option in options:
                 _require(bool((option.get("text_fa") or "").strip()), "choice labels must not be empty")
+        if response_type == "ordered_sequence":
+            evaluation = item.get("evaluation") or {}
+            sequence = evaluation.get("correct_sequence")
+            _require(isinstance(sequence, list) and bool(sequence), "ordered sequence needs a non-empty correct_sequence")
 
 
 def build_evidence_summary(manifest: dict[str, Any], graph: dict[str, Any], bank: dict[str, Any]) -> dict[str, Any]:
