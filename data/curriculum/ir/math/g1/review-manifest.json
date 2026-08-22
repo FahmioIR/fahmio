@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-MATH-G1",
+  "review_cycle": "C1.5",
+  "phase": "engineering-readiness",
+  "learning_graph": {
+    "path": "data/curriculum/ir/math/g1/learning-graph.json",
+    "expected_version": "0.1.0",
+    "expected_skill_count": 25
+  },
+  "item_bank": {
+    "path": "data/curriculum/ir/math/g1/item-bank.json",
+    "expected_version": "0.1.0",
+    "expected_item_count": 50,
+    "expected_diagnostic_count": 25,
+    "expected_practice_count": 25
+  },
+  "source_artifact_sha256": "8C2323CE542ADCB4E53D79287CCCB16A050A2A63EF2484AC337ADDF076B118D4",
+  "inventory_digest": {
+    "algorithm": "sha256",
+    "canonicalization": "sorted-json-v1",
+    "computed_from": ["skill.id", "skill.version", "item.id", "item.version"],
+    "value": null,
+    "value_policy": "must_be_computed_and_persisted_by_review_package_builder_before_real_review"
+  },
+  "review_policy": {
+    "human_only": true,
+    "qualified_grade1_teacher_required": true,
+    "synthetic_records_are_acceptance_evidence": false,
+    "raw_pii_or_qualification_documents_in_git": false,
+    "accepted_state_requires_acceptance_bridge": true
+  },
+  "human_only_fields": [
+    "reviewer.reference",
+    "reviewer.qualification_evidence_reference",
+    "decisions.*.decision",
+    "decisions.*.rationale",
+    "decisions.*.checklist",
+    "decisions.*.suggested_revision",
+    "human_attestation"
+  ],
+  "allowed_decisions": ["accept", "revise", "reject"],
+  "allowed_pre_acceptance_states": ["source-aligned", "teacher-reviewed"],
+  "synthetic_marker": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE"
+}
