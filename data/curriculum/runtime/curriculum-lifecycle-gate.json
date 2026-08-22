@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-MATH-G1",
+  "allowed_states": ["teacher-reviewed", "accepted"],
+  "forbidden_states": ["source-aligned", "draft", "diagnostic_practice_draft"],
+  "default_activation": false,
+  "requires_audit_event": true
+}
