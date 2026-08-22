@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-MATH-G1",
+  "qa_cycle": "C1.7",
+  "release_readiness": "blocked_pending_human_review",
+  "required_artifacts": [
+    "data/curriculum/ir/math/g1/structure.json",
+    "data/curriculum/ir/math/g1/graph-contract.json",
+    "data/curriculum/ir/math/g1/learning-graph.json",
+    "data/curriculum/ir/math/g1/item-bank-contract.json",
+    "data/curriculum/ir/math/g1/item-bank.json",
+    "data/curriculum/ir/math/g1/review-manifest.json",
+    "data/curriculum/ir/math/g1/review-schema.json",
+    "data/curriculum/runtime/curriculum-lifecycle-gate.json"
+  ],
+  "source_sha256": "8C2323CE542ADCB4E53D79287CCCB16A050A2A63EF2484AC337ADDF076B118D4",
+  "expected_versions": {
+    "learning_graph": "0.1.0",
+    "item_bank": "0.1.0"
+  },
+  "activation_policy": {
+    "production_activation_allowed": false,
+    "requires_genuine_human_review": true,
+    "requires_separate_release_decision": true
+  }
+}
