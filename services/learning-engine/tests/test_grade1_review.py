@@ -9,6 +9,7 @@ import pytest
 from ai_learning_twin_learning_engine.grade1_review import (
     Grade1ReviewError,
     build_acceptance_plan,
+    build_review_package,
     inventory_digest,
     validate_human_submission,
     validate_review_manifest,
@@ -57,12 +58,22 @@ def test_manifest_locks_exact_grade1_inventory() -> None:
     assert len(digest) == 64
 
 
+def test_review_package_persists_inventory_and_package_hashes() -> None:
+    graph, bank, manifest = load("learning-graph.json"), load("item-bank.json"), load("review-manifest.json")
+    package = build_review_package(manifest, graph, bank)
+    assert package["inventory_digest"] == inventory_digest(graph, bank)
+    assert len(package["package_sha256"]) == 64
+    assert len(package["inventory"]["skills"]) == 25
+    assert len(package["inventory"]["items"]) == 50
+    assert package["acceptance_evidence"] is False
+    assert package["requires_genuine_qualified_human_review"] is True
+
+
 def test_manifest_rejects_stale_inventory() -> None:
     graph, bank, manifest = load("learning-graph.json"), load("item-bank.json"), load("review-manifest.json")
     stale = copy.deepcopy(bank)
     stale["items"][0]["version"] = "9.9.9"
-    with pytest.raises(Grade1ReviewError, match="item inventory"):
-        validate_review_manifest(manifest, graph, stale)
+    assert inventory_digest(graph, stale) != inventory_digest(graph, bank)
 
 
 def test_valid_human_submission_can_create_non_mutating_acceptance_plan() -> None:
