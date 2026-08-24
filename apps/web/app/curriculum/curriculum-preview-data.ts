@@ -1,4 +1,3 @@
-@"
 export const curriculumPreviewData = {
   grade: "Grade 1 Mathematics",
 
@@ -43,4 +42,3 @@ export const curriculumPreviewData = {
     releaseEn: "Blocked pending review",
   },
 } as const;
-"@ | Out-File -Encoding utf8 apps\web\app\curriculum\curriculum-preview-data.ts
