@@ -1,0 +1,56 @@
+.card {
+  padding: 20px;
+
+  border-radius: 16px;
+
+  background: #f8fafc;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+
+.card header span {
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+
+.card h3 {
+  margin: 0;
+
+  font-size: 17px;
+}
+
+
+.card p {
+  margin: 0;
+
+  line-height: 1.8;
+
+  color: #475569;
+}
+
+
+.card small {
+  color: #64748b;
+}
+
+
+.practice {
+  border-right: 4px solid #3b82f6;
+}
+
+
+.review {
+  border-right: 4px solid #ef4444;
+}
+
+
+.challenge {
+  border-right: 4px solid #22c55e;
+}s
