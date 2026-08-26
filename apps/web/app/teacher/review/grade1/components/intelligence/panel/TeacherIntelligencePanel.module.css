@@ -1,0 +1,36 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  padding: 24px;
+
+  border-radius: 24px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+}
+
+
+.header h2 {
+  margin: 0;
+
+  font-size: 22px;
+}
+
+
+.header p {
+  margin: 8px 0 0;
+
+  color: #64748b;
+
+  line-height: 1.8;
+}
+
+
+.content {
+  display: grid;
+
+  gap: 16px;
+}
