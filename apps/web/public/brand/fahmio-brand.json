@@ -1,0 +1,31 @@
+{
+  "brand": "Fahmio",
+  "version": "1.0.0",
+  "issue": 110,
+  "status": "approved",
+  "identity": {
+    "concepts": [
+      "learning",
+      "knowledge",
+      "learner",
+      "growth"
+    ],
+    "primaryColor": "#6D28D9",
+    "darkColor": "#11123F",
+    "gradient": [
+      "#4C1D95",
+      "#6D28D9",
+      "#8B5CF6"
+    ]
+  },
+  "canonicalAssets": {
+    "mark": "/brand/fahmio-mark.svg",
+    "monochromeMark": "/brand/fahmio-mark-monochrome.svg",
+    "horizontalLogo": "/brand/fahmio-logo.svg"
+  },
+  "usage": {
+    "githubAvatar": "/brand/fahmio-icon-512.png",
+    "applicationIcon": "/brand/fahmio-icon-512.png",
+    "siteLogo": "/brand/fahmio-logo.svg"
+  }
+}

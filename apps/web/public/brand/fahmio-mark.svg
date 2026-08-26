@@ -1,0 +1,83 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 512 512"
+  role="img"
+  aria-labelledby="title desc"
+>
+  <title id="title">Fahmio</title>
+  <desc id="desc">
+    Fahmio learning mark combining an open book,
+    a learner and upward growth.
+  </desc>
+
+  <defs>
+    <linearGradient
+      id="fahmioGradient"
+      x1="96"
+      y1="80"
+      x2="416"
+      y2="432"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop offset="0" stop-color="#4C1D95"/>
+      <stop offset="0.52" stop-color="#6D28D9"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Learner -->
+  <circle
+    cx="256"
+    cy="104"
+    r="38"
+    fill="url(#fahmioGradient)"
+  />
+
+  <!--
+    Open book + learner body + growth geometry.
+    Deliberately simple for favicon/avatar legibility.
+  -->
+  <path
+    d="
+      M104 154
+      C104 140 119 132 131 139
+      C177 164 218 195 256 232
+      C294 195 335 164 381 139
+      C393 132 408 140 408 154
+
+      V326
+      C408 344 398 361 382 370
+      L276 431
+      C264 438 248 438 236 431
+      L130 370
+      C114 361 104 344 104 326
+      Z
+
+      M144 201
+      V318
+      C144 325 148 332 154 335
+      L236 382
+      V267
+      C209 241 178 219 144 201
+      Z
+
+      M368 201
+      C334 219 303 241 276 267
+      V382
+      L358 335
+      C364 332 368 325 368 318
+      Z
+    "
+    fill="url(#fahmioGradient)"
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+  />
+
+  <!-- Central learning path -->
+  <path
+    d="M256 288V394"
+    stroke="#FFFFFF"
+    stroke-width="24"
+    stroke-linecap="round"
+  />
+</svg>
