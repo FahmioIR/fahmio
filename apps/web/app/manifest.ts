@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "فهمیو — سیستم یادگیری تطبیقی",
+    name: "فهمیو — یادگیری متناسب با هر دانش‌آموز",
     short_name: "فهمیو",
     description:
-      "فهمیو یک سیستم یادگیری تطبیقی فارسی‌محور برای تشخیص مهارت، مدل‌سازی وضعیت یادگیری و پیشنهاد قدم بعدی هر دانش‌آموز است.",
+      "سیستم یادگیری تطبیقی مبتنی بر هوش مصنوعی برای تشخیص مهارت و پیشنهاد قدم بعدی متناسب با هر دانش‌آموز.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
@@ -16,13 +16,13 @@ export default function manifest(): MetadataRoute.Manifest {
       {
         src: "/brand/fahmio-icon-192.png",
         sizes: "192x192",
-        type: "image/png"
+        type: "image/png",
       },
       {
         src: "/brand/fahmio-icon-512.png",
         sizes: "512x512",
-        type: "image/png"
-      }
-    ]
+        type: "image/png",
+      },
+    ],
   };
 }

@@ -1,15 +1,7 @@
 import type { MetadataRoute } from "next";
 
-const routes = [
+const publicSearchRoutes = [
   "",
-  "/learn",
-  "/launch",
-  "/practice",
-  "/teacher/review",
-  "/tutor",
-  "/login",
-  "/student",
-  "/teacher",
   "/curriculum",
   "/how-it-works",
   "/how-it-works/student",
@@ -19,16 +11,23 @@ const routes = [
   "/for-teachers",
   "/learning-trust",
   "/knowledge",
-  "/knowledge/adaptive-learning-system"
+  "/knowledge/adaptive-learning-system",
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
-  return routes.map((route) => ({
+  return publicSearchRoutes.map((route) => ({
     url: `https://fahmio.ir${route || "/"}`,
     lastModified: now,
-    changeFrequency: route === "" ? "daily" : "weekly",
-    priority: route === "" ? 1 : 0.8
+    changeFrequency: route === "" ? "weekly" : "monthly",
+    priority:
+      route === ""
+        ? 1
+        : route === "/curriculum" ||
+            route === "/for-students" ||
+            route === "/for-teachers"
+          ? 0.9
+          : 0.8,
   }));
 }
