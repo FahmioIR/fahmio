@@ -2,88 +2,153 @@ import type { Metadata } from "next";
 import "@fontsource-variable/vazirmatn/wght.css";
 import "./globals.css";
 import SiteSignature from "./site-signature";
+import {
+  brandDescriptorEn,
+  brandDescriptorFa,
+  brandTaglineEn,
+  brandTaglineFa,
+} from "./seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://fahmio.ir"),
   title: {
-    default: "فهمیو — سیستم یادگیری تطبیقی",
-    template: "%s | فهمیو"
+    default: "فهمیو — یادگیری متناسب با هر دانش‌آموز",
+    template: "%s | فهمیو",
   },
   description:
-    "فهمیو یک سیستم یادگیری تطبیقی فارسی‌محور برای تشخیص مهارت، مدل‌سازی وضعیت یادگیری و پیشنهاد قدم بعدی هر دانش‌آموز است.",
+    "فهمیو یک سیستم یادگیری تطبیقی مبتنی بر هوش مصنوعی برای تشخیص مهارت، مدل‌سازی وضعیت یادگیری و پیشنهاد قدم بعدی متناسب با هر دانش‌آموز است.",
   applicationName: "فهمیو",
+  keywords: [
+    "فهمیو",
+    "یادگیری تطبیقی",
+    "یادگیری شخصی سازی شده",
+    "هوش مصنوعی آموزشی",
+    "سیستم یادگیری تطبیقی",
+    "ارزیابی تشخیصی",
+    "مدل دانش آموز",
+    "Adaptive Learning",
+    "Personalized Learning",
+    "Educational AI",
+    "AI Tutor",
+    "Fahmio",
+  ],
+  category: "education",
   alternates: {
-    canonical: "/"
+    canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "fa_IR",
     url: "https://fahmio.ir/",
     siteName: "فهمیو",
-    title: "فهمیو — سیستم یادگیری تطبیقی",
+    title: "فهمیو — یادگیری متناسب با هر دانش‌آموز",
     description:
-      "مسیر یادگیری شخصی‌سازی‌شده برای هر دانش‌آموز؛ از تشخیص مهارت تا پیشنهاد قدم بعدی.",
+      "سیستم یادگیری تطبیقی مبتنی بر هوش مصنوعی؛ از تشخیص مهارت و مدل دانش‌آموز تا انتخاب قدم بعدی.",
     images: [
       {
         url: "/brand/fahmio-header-dark.png",
         width: 1672,
         height: 941,
-        alt: "فهمیو — سیستم یادگیری تطبیقی"
-      }
-    ]
+        alt: "فهمیو — سیستم یادگیری تطبیقی",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "فهمیو — سیستم یادگیری تطبیقی",
+    title: "فهمیو — یادگیری متناسب با هر دانش‌آموز",
     description:
-      "مسیر یادگیری شخصی‌سازی‌شده برای هر دانش‌آموز؛ از تشخیص مهارت تا پیشنهاد قدم بعدی.",
-    images: ["/brand/fahmio-header-dark.png"]
+      "سیستم یادگیری تطبیقی مبتنی بر هوش مصنوعی برای مسیر یادگیری متناسب با هر دانش‌آموز.",
+    images: ["/brand/fahmio-header-dark.png"],
   },
   icons: {
     icon: [
       {
         url: "/brand/fahmio-icon-192.png",
         sizes: "192x192",
-        type: "image/png"
-      }
+        type: "image/png",
+      },
     ],
     apple: [
       {
         url: "/apple-icon.png",
         sizes: "180x180",
-        type: "image/png"
-      }
-    ]
+        type: "image/png",
+      },
+    ],
   },
-  manifest: "/manifest.webmanifest"
+  manifest: "/manifest.webmanifest",
 };
 
-const organizationJsonLd = {
+const entityGraph = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "فهمیو",
-  alternateName: "Fahmio",
-  url: "https://fahmio.ir/",
-  logo: {
-    "@type": "ImageObject",
-    url: "https://fahmio.ir/brand/fahmio-icon-512.png",
-    contentUrl: "https://fahmio.ir/brand/fahmio-icon-512.png",
-    width: 512,
-    height: 512
-  },
-  description:
-    "فهمیو یک سیستم یادگیری تطبیقی فارسی‌محور برای تشخیص مهارت و پیشنهاد مسیر یادگیری شخصی‌سازی‌شده است."
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://fahmio.ir/#organization",
+      name: "فهمیو",
+      alternateName: "Fahmio",
+      url: "https://fahmio.ir/",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://fahmio.ir/brand/fahmio-icon-512.png",
+        contentUrl: "https://fahmio.ir/brand/fahmio-icon-512.png",
+        width: 512,
+        height: 512,
+      },
+      description: brandDescriptorFa,
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://fahmio.ir/#website",
+      name: "فهمیو",
+      alternateName: "Fahmio",
+      url: "https://fahmio.ir/",
+      inLanguage: ["fa-IR", "en"],
+      publisher: {
+        "@id": "https://fahmio.ir/#organization",
+      },
+      description: brandTaglineFa,
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://fahmio.ir/#product",
+      name: "فهمیو",
+      alternateName: "Fahmio",
+      url: "https://fahmio.ir/",
+      applicationCategory: "EducationalApplication",
+      operatingSystem: "Web",
+      inLanguage: ["fa-IR", "en"],
+      description:
+        "سیستم یادگیری تطبیقی مبتنی بر هوش مصنوعی برای تشخیص مهارت، مدل‌سازی وضعیت یادگیری و انتخاب قدم بعدی متناسب با هر دانش‌آموز.",
+      featureList: [
+        "Adaptive learning",
+        "Diagnostic assessment",
+        "Learner modeling",
+        "Curriculum skill graph",
+        "Learning evidence tracking",
+        "Next-step recommendation",
+        "Teacher oversight",
+      ],
+      provider: {
+        "@id": "https://fahmio.ir/#organization",
+      },
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://fahmio.ir/#adaptive-learning",
+      name: "یادگیری تطبیقی",
+      alternateName: "Adaptive Learning",
+      description:
+        "رویکردی که مسیر، تمرین یا پشتیبانی آموزشی را بر اساس شواهد مربوط به وضعیت فعلی یادگیرنده تغییر می‌دهد.",
+      inDefinedTermSet: {
+        "@id": "https://fahmio.ir/#website",
+      },
+    },
+  ],
 };
 
-const websiteJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "فهمیو",
-  alternateName: "Fahmio",
-  url: "https://fahmio.ir/"
-};
 export default function RootLayout({
-  children
+  children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fa" dir="rtl">
@@ -91,7 +156,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify([organizationJsonLd, websiteJsonLd])
+            __html: JSON.stringify(entityGraph),
           }}
         />
         {children}
