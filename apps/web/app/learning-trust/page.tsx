@@ -116,6 +116,18 @@ export default function LearningTrustPage() {
           </div>
         </section>
       </div>
+      <section className={styles.section} aria-labelledby="related-guides-heading">
+        <div className={styles.sectionHeader}>
+          <h2 id="related-guides-heading">{fa ? "راهنماهای مرتبط با هوش مصنوعی آموزشی" : "Related educational AI guides"}</h2>
+          <p>{fa ? "برای فهم دقیق‌تر مفاهیم، مسیرهای مرتبط فهمیو را از همین صفحه ادامه دهید." : "Continue through Fahmio’s related guides for deeper context and clearer terminology."}</p>
+        </div>
+        <div className={styles.actionRow}>
+          <a className={styles.secondaryAction} href="/knowledge/adaptive-learning-system">{fa ? "یادگیری تطبیقی؛ تعریف، معماری و محدودیت‌ها" : "Adaptive learning: definition, architecture and limits"}</a>
+          <a className={styles.secondaryAction} href="/for-teachers">{fa ? "نقش معلم در فهمیو" : "The teacher’s role in Fahmio"}</a>
+          <a className={styles.secondaryAction} href="/capabilities">{fa ? "قابلیت‌های سیستم یادگیری تطبیقی" : "Adaptive learning capabilities"}</a>
+        </div>
+      </section>
+
       <ProductFooter language={language} />
     </main>
   );
