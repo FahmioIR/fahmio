@@ -99,6 +99,18 @@ export default function ForStudentsPage() {
         </section>
       </div>
 
+      <section className={styles.section} aria-labelledby="related-guides-heading">
+        <div className={styles.sectionHeader}>
+          <h2 id="related-guides-heading">{fa ? "راهنماهای مرتبط برای یادگیری بهتر" : "Related learning guides"}</h2>
+          <p>{fa ? "برای فهم دقیق‌تر مفاهیم، مسیرهای مرتبط فهمیو را از همین صفحه ادامه دهید." : "Continue through Fahmio’s related guides for deeper context and clearer terminology."}</p>
+        </div>
+        <div className={styles.actionRow}>
+          <a className={styles.secondaryAction} href="/knowledge/adaptive-learning-system">{fa ? "سیستم یادگیری تطبیقی چیست؟" : "What is adaptive learning?"}</a>
+          <a className={styles.secondaryAction} href="/how-it-works">{fa ? "فهمیو چطور مسیر یادگیری را تطبیق می‌دهد؟" : "How Fahmio adapts a learning path"}</a>
+          <a className={styles.secondaryAction} href="/learning-trust">{fa ? "هوش مصنوعی آموزشی قابل اعتماد" : "Trustworthy educational AI"}</a>
+        </div>
+      </section>
+
       <ProductFooter language={language} />
     </main>
   );

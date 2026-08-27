@@ -174,6 +174,18 @@ export default function CapabilitiesPage() {
           </div>
         </section>
       </div>
+      <section className={styles.section} aria-labelledby="related-guides-heading">
+        <div className={styles.sectionHeader}>
+          <h2 id="related-guides-heading">{fa ? "برای درک عمیق‌تر معماری فهمیو" : "Explore Fahmio’s learning architecture"}</h2>
+          <p>{fa ? "برای فهم دقیق‌تر مفاهیم، مسیرهای مرتبط فهمیو را از همین صفحه ادامه دهید." : "Continue through Fahmio’s related guides for deeper context and clearer terminology."}</p>
+        </div>
+        <div className={styles.actionRow}>
+          <a className={styles.secondaryAction} href="/knowledge/adaptive-learning-system">{fa ? "سیستم یادگیری تطبیقی چیست؟" : "What is an adaptive learning system?"}</a>
+          <a className={styles.secondaryAction} href="/curriculum">{fa ? "برنامهٔ درسی و منابع آموزشی" : "Curriculum and learning sources"}</a>
+          <a className={styles.secondaryAction} href="/learning-trust">{fa ? "اعتماد آموزشی و هوش مصنوعی" : "Learning trust and AI"}</a>
+        </div>
+      </section>
+
       <ProductFooter language={language} />
     </main>
   );

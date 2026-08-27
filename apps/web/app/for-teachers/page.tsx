@@ -125,6 +125,18 @@ export default function ForTeachersPage() {
         </section>
       </div>
 
+      <section className={styles.section} aria-labelledby="related-guides-heading">
+        <div className={styles.sectionHeader}>
+          <h2 id="related-guides-heading">{fa ? "مطالعهٔ مرتبط برای معلم" : "Related reading for teachers"}</h2>
+          <p>{fa ? "برای فهم دقیق‌تر مفاهیم، مسیرهای مرتبط فهمیو را از همین صفحه ادامه دهید." : "Continue through Fahmio’s related guides for deeper context and clearer terminology."}</p>
+        </div>
+        <div className={styles.actionRow}>
+          <a className={styles.secondaryAction} href="/knowledge/adaptive-learning-system">{fa ? "راهنمای سیستم یادگیری تطبیقی" : "Adaptive learning system guide"}</a>
+          <a className={styles.secondaryAction} href="/learning-trust">{fa ? "اعتماد، شواهد و نظارت انسانی" : "Trust, evidence and human oversight"}</a>
+          <a className={styles.secondaryAction} href="/curriculum">{fa ? "برنامهٔ درسی و گراف مهارت" : "Curriculum and skill graph"}</a>
+        </div>
+      </section>
+
       <ProductFooter language={language} />
     </main>
   );

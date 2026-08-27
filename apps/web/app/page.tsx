@@ -476,6 +476,21 @@ export default function Home() {
         </div>
       </section>
 
+      <section className={styles.audienceSection} aria-label={language === "fa" ? "راهنماهای یادگیری" : "Learning guides"}>
+        <article className={styles.audienceCard}>
+          <span>{language === "fa" ? "راهنمای یادگیری تطبیقی" : "Adaptive learning guide"}</span>
+          <h2>{language === "fa" ? "سیستم یادگیری تطبیقی چیست و چطور کار می‌کند؟" : "What is an adaptive learning system and how does it work?"}</h2>
+          <p>{language === "fa" ? "تعریف، معماری، ارزیابی تشخیصی، مدل دانش‌آموز و نقش معلم را در راهنمای جامع فهمیو بخوانید." : "Explore the definition, architecture, diagnostics, learner model and teacher role in Fahmio’s complete guide."}</p>
+          <a href="/knowledge/adaptive-learning-system">{language === "fa" ? "خواندن راهنمای جامع" : "Read the complete guide"}<span aria-hidden="true">↗</span></a>
+        </article>
+        <article className={`${styles.audienceCard} ${styles.teacherCard}`}>
+          <span>{language === "fa" ? "هوش مصنوعی آموزشی" : "Educational AI"}</span>
+          <h2>{language === "fa" ? "هوش مصنوعی در آموزش باید قابل توضیح و تحت نظارت انسان باشد." : "Educational AI should remain explainable and human-supervised."}</h2>
+          <p>{language === "fa" ? "اصول اعتماد آموزشی، مرز مدل زبانی، شواهد مهارتی و نظارت انسانی در فهمیو را ببینید." : "Review Fahmio’s principles for learning trust, language-model boundaries, skill evidence and human oversight."}</p>
+          <a href="/learning-trust">{language === "fa" ? "اصول اعتماد آموزشی" : "Learning trust principles"}<span aria-hidden="true">↗</span></a>
+        </article>
+      </section>
+
       <section className={styles.finalCta}>
         <div>
           <span>{language === "fa" ? "فهمیو" : "Fahmio"}</span>

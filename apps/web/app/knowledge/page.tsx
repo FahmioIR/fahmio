@@ -101,6 +101,19 @@ export default function KnowledgePage() {
         </section>
       </div>
 
+      <section className={styles.section} aria-labelledby="related-guides-heading">
+        <div className={styles.sectionHeader}>
+          <h2 id="related-guides-heading">{fa ? "مسیرهای پیشنهادی برای ادامه" : "Suggested paths to continue"}</h2>
+          <p>{fa ? "برای فهم دقیق‌تر مفاهیم، مسیرهای مرتبط فهمیو را از همین صفحه ادامه دهید." : "Continue through Fahmio’s related guides for deeper context and clearer terminology."}</p>
+        </div>
+        <div className={styles.actionRow}>
+          <a className={styles.secondaryAction} href="/capabilities">{fa ? "قابلیت‌های یادگیری تطبیقی فهمیو" : "Fahmio adaptive-learning capabilities"}</a>
+          <a className={styles.secondaryAction} href="/for-students">{fa ? "یادگیری شخصی‌سازی‌شده برای دانش‌آموز" : "Personalized learning for students"}</a>
+          <a className={styles.secondaryAction} href="/for-teachers">{fa ? "هوشمندی آموزشی برای معلم" : "Learning intelligence for teachers"}</a>
+          <a className={styles.secondaryAction} href="/learning-trust">{fa ? "اعتماد و نظارت انسانی در هوش مصنوعی آموزشی" : "Trust and human oversight in educational AI"}</a>
+        </div>
+      </section>
+
       <ProductFooter language={language} />
     </main>
   );
