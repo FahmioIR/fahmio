@@ -52,7 +52,7 @@ export function ProductHeader({
     <header className={styles.header}>
       <a className={styles.brand} href="/">
         <Image
-          src="/brand/fahmio-icon-192.png"
+          src="/brand/fahmio-mark.svg"
           alt={fa ? "نشان فهمیو" : "Fahmio mark"}
           width={44}
           height={44}
@@ -101,7 +101,7 @@ export function ProductFooter({ language }: { language: ProductLanguage }) {
     <footer className={styles.footer}>
       <div className={styles.footerBrand}>
         <div className={styles.footerBrandTitle}>
-          <Image src="/brand/fahmio-icon-192.png" alt="" width={42} height={42} />
+          <Image src="/brand/fahmio-mark.svg" alt="" width={42} height={42} />
           <div>
             <strong>{fa ? "فهمیو" : "Fahmio"}</strong>
             <span>{fa ? "سیستم یادگیری تطبیقی" : "Adaptive Learning System"}</span>
