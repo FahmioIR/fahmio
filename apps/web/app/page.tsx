@@ -258,7 +258,7 @@ export default function Home() {
         <a className={styles.brand} href="/" aria-label={language === "fa" ? "صفحه اصلی فهمیو" : "Fahmio home"}>
           <img
             className={styles.brandLogo}
-            src="/brand/fahmio-icon-192.png"
+            src="/brand/fahmio-mark.svg"
             alt={language === "fa" ? "نشان فهمیو" : "Fahmio mark"}
             width="42"
             height="42"
@@ -512,7 +512,7 @@ export default function Home() {
         <div className={styles.footerBrandBlock}>
           <div className={styles.footerBrandTitle}>
             <img
-              src="/brand/fahmio-icon-192.png"
+              src="/brand/fahmio-mark.svg"
               alt=""
               width="44"
               height="44"
