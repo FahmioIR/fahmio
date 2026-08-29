@@ -197,3 +197,32 @@ def create_curriculum_runtime_router() -> APIRouter:
         )
 
     return router
+
+@dataclass(frozen=True)
+class CurriculumSelectionDecision:
+    curriculum_id: str
+    state: str
+    allowed: bool
+    reason: str
+
+
+ALLOWED_STATES = {"teacher-reviewed", "accepted"}
+
+
+def select_curriculum(
+    curriculum_id: str,
+    state: str,
+) -> CurriculumSelectionDecision:
+    normalized_state = _normalize_state(state)
+    allowed = normalized_state in ALLOWED_STATES
+
+    return CurriculumSelectionDecision(
+        curriculum_id=curriculum_id,
+        state=normalized_state,
+        allowed=allowed,
+        reason=(
+            "allowed lifecycle state"
+            if allowed
+            else "curriculum lifecycle state is not permitted"
+        ),
+    )
