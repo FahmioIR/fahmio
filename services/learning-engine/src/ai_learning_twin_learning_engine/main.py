@@ -10,6 +10,9 @@ from typing import Any, Literal
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from ai_learning_twin_learning_engine.runtime_cors import resolve_runtime_cors_origins
+from ai_learning_twin_learning_engine.curriculum_runtime_gate import (
+    create_curriculum_runtime_router,
+)
 from pydantic import BaseModel, Field
 
 ALGORITHM_VERSION = "m1.2.1-runtime-baseline-0.2"
@@ -554,6 +557,8 @@ def create_app(
         allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
         allow_headers=["*"],
     )
+
+    app.include_router(create_curriculum_runtime_router())
 
     def require_skill(skill_id: str) -> dict[str, Any]:
         skill = curriculum.skill_by_id.get(skill_id)
