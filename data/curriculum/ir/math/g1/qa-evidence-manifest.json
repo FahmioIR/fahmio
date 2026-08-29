@@ -4,7 +4,7 @@
   "qa_cycle": "C1.7",
   "release_readiness": "blocked_pending_human_review",
   "required_artifacts": [
-    "data/curriculum/ir/math/g1/structure.json",
+    "data/curriculum/ir/math/g1/official-structure.json",
     "data/curriculum/ir/math/g1/graph-contract.json",
     "data/curriculum/ir/math/g1/learning-graph.json",
     "data/curriculum/ir/math/g1/item-bank-contract.json",
