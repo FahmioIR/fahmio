@@ -58,3 +58,54 @@ export function createPageMetadata({
     },
   };
 }
+
+type RuntimeMetadataInput = {
+  title: string;
+  description: string;
+  path: string;
+};
+
+export function createRuntimeMetadata({
+  title,
+  description,
+  path,
+}: RuntimeMetadataInput): Metadata {
+  const canonical = path === "/" ? "/" : path.replace(/\/$/, "");
+
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    robots: {
+      index: false,
+      follow: false,
+      googleBot: {
+        index: false,
+        follow: false,
+        noimageindex: true,
+      },
+    },
+    openGraph: {
+      type: "website",
+      locale: "fa_IR",
+      url: canonical,
+      siteName: siteNameFa,
+      title: `${title} | ${siteNameFa}`,
+      description,
+      images: [
+        {
+          url: defaultSocialImage,
+          width: 1672,
+          height: 941,
+          alt: `${siteNameFa} — ${brandDescriptorFa}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | ${siteNameFa}`,
+      description,
+      images: [defaultSocialImage],
+    },
+  };
+}
