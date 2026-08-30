@@ -26,6 +26,7 @@ const copy = {
     themeDark: "حالت تاریک",
     nav: [
       ["فهمیو چطور کار می‌کند", "/how-it-works"],
+      ["برنامهٔ درسی", "/curriculum"],
       ["قابلیت‌ها", "/capabilities"],
       ["برای معلم", "/for-teachers"],
       ["اعتماد آموزشی", "/learning-trust"],
@@ -112,6 +113,7 @@ const copy = {
     themeDark: "Dark mode",
     nav: [
       ["How Fahmio works", "/how-it-works"],
+      ["Curriculum", "/curriculum"],
       ["Capabilities", "/capabilities"],
       ["For teachers", "/for-teachers"],
       ["Learning trust", "/learning-trust"],
@@ -326,6 +328,24 @@ export default function Home() {
         </div>
       </header>
 
+      <nav
+        className={styles.mobileNav}
+        aria-label={language === "fa" ? "ناوبری موبایل" : "Mobile navigation"}
+      >
+        <a className={styles.mobileRoleLink} href="/for-students">
+          {language === "fa" ? "برای دانش‌آموز" : "For students"}
+        </a>
+        <a className={styles.mobileRoleLink} href="/for-teachers">
+          {language === "fa" ? "برای معلم" : "For teachers"}
+        </a>
+        {navItems
+          .filter(([, href]) => href !== "/for-teachers")
+          .map(([label, href]) => (
+            <a href={href} key={`mobile-${href}`}>
+              {label}
+            </a>
+          ))}
+      </nav>
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
           <div className={styles.eyebrow}>
