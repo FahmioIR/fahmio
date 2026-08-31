@@ -146,3 +146,55 @@ test("curriculum exposes the Grade 1 1405-1406 source batch truthfully", async (
     await expect(officialGradeOnePdfLinks.nth(index)).toHaveAttribute("href", url);
   }
 });
+
+test("homepage vNext exposes canonical curriculum and complete mobile discovery", async ({ page }) => {
+  await page.goto("/");
+
+  await expect(
+    page.getByRole("link", { name: "برنامهٔ درسی", exact: true }).first(),
+  ).toHaveAttribute("href", "/curriculum");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+
+  const mobileNavigation = page.getByRole("navigation", { name: "ناوبری موبایل" });
+  await expect(mobileNavigation).toBeVisible();
+
+  await expect(
+    mobileNavigation.getByRole("link", { name: "برای دانش‌آموز", exact: true }),
+  ).toHaveAttribute("href", "/for-students");
+
+  await expect(
+    mobileNavigation.getByRole("link", { name: "برای معلم", exact: true }),
+  ).toHaveAttribute("href", "/for-teachers");
+
+  await expect(
+    mobileNavigation.getByRole("link", { name: "برنامهٔ درسی", exact: true }),
+  ).toHaveAttribute("href", "/curriculum");
+});
+
+test("global theme persists across public and runtime routes", async ({ page }) => {
+  await page.goto("/capabilities");
+
+  const themeToggle = page.getByRole("button", { name: "تغییر به حالت تاریک" });
+  await expect(themeToggle).toBeVisible();
+  await themeToggle.click();
+
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect.poll(async () => page.evaluate(() => localStorage.getItem("fahmio-theme"))).toBe("dark");
+
+  await page.goto("/curriculum");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+  await page.goto("/learn");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+  await page.goto("/learning-trust");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+  const lightToggle = page.getByRole("button", { name: "تغییر به حالت روشن" });
+  await expect(lightToggle).toBeVisible();
+  await lightToggle.click();
+
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});

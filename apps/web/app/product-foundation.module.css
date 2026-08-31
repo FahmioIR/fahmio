@@ -564,3 +564,47 @@
 .faqGrid{display:grid;gap:10px}.faqGrid details{border:1px solid rgba(13,27,61,.09);border-radius:16px;background:#fff;padding:16px 18px}.faqGrid summary{cursor:pointer;font-weight:850}.faqGrid p{margin-bottom:0}.sourceList{display:grid;gap:10px}.sourceList a{color:#205cc3;text-underline-offset:3px}
 @media(max-width:1040px){.header{flex-wrap:wrap}.headerActions{margin-inline-start:auto}.nav{order:3;width:100%;justify-content:flex-start;overflow-x:auto;padding-bottom:4px}.journeyGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.articleLayout{grid-template-columns:1fr;gap:24px}.articleToc{position:static}}
 @media(max-width:760px){.capabilityGrid,.threeColumnPanel,.knowledgeGrid{grid-template-columns:1fr}.twoColumnPanel,.articleComponentGrid{grid-template-columns:1fr}.journeyGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.comparisonTable>div{grid-template-columns:1fr;gap:5px}.roleHeaderLink{display:none}}
+
+/* Global dark mode bridge — Issue #126 */
+:global(html[data-theme="dark"]) .page {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(109, 40, 217, 0.22), transparent 30rem),
+    radial-gradient(circle at 88% 8%, rgba(139, 92, 246, 0.16), transparent 28rem),
+    #0d0b1d;
+  color: #faf8ff;
+}
+:global(html[data-theme="dark"]) .header { border-bottom-color: rgba(196, 181, 253, 0.15); }
+:global(html[data-theme="dark"]) .brand small,
+:global(html[data-theme="dark"]) .nav a,
+:global(html[data-theme="dark"]) .hero p,
+:global(html[data-theme="dark"]) .sectionHeader p,
+:global(html[data-theme="dark"]) .card p,
+:global(html[data-theme="dark"]) .roleCard p,
+:global(html[data-theme="dark"]) .stepCard p,
+:global(html[data-theme="dark"]) .footer p,
+:global(html[data-theme="dark"]) .footer a,
+:global(html[data-theme="dark"]) .footerBottom { color: #b7aecf; }
+:global(html[data-theme="dark"]) .nav a:hover,
+:global(html[data-theme="dark"]) .eyebrow { color: #c4b5fd; }
+:global(html[data-theme="dark"]) .languageButton,
+:global(html[data-theme="dark"]) .secondaryAction,
+:global(html[data-theme="dark"]) .card,
+:global(html[data-theme="dark"]) .roleCard,
+:global(html[data-theme="dark"]) .stepCard,
+:global(html[data-theme="dark"]) .heroPanel {
+  border-color: rgba(196, 181, 253, 0.16);
+  background: #17132e;
+  color: #faf8ff;
+  box-shadow: 0 18px 52px rgba(0, 0, 0, 0.24);
+}
+:global(html[data-theme="dark"]) .primaryAction {
+  background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+  color: #ffffff;
+}
+:global(html[data-theme="dark"]) .gradeChip,
+:global(html[data-theme="dark"]) .statusPlanned {
+  border-color: rgba(196, 181, 253, 0.16);
+  background: #211a43;
+  color: #c4b5fd;
+}
+:global(html[data-theme="dark"]) .footer { border-top-color: rgba(196, 181, 253, 0.14); }

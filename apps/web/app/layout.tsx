@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "@fontsource-variable/vazirmatn/wght.css";
 import "./globals.css";
 import SiteSignature from "./site-signature";
+import GlobalThemeControl from "./global-theme-control";
 import {
   brandDescriptorEn,
   brandDescriptorFa,
@@ -160,6 +161,7 @@ export default function RootLayout({
           }}
         />
         {children}
+        <GlobalThemeControl />
         <SiteSignature />
       </body>
     </html>
