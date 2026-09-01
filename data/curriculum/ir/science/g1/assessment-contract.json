@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-SCIENCE-G1",
+  "contract_version": "0.1.0",
+  "milestone_state": "assessment_contract_draft",
+  "learning_graph": "data/curriculum/ir/science/g1/learning-graph.json",
+  "misconception_record": "data/curriculum/ir/science/g1/misconceptions.json",
+  "source_artifact_sha256": "8EBED3CF04FF08CA31160697D0C36E02FB4A60707B5925FB3883945CC1F52438",
+  "coverage_requirements": {
+    "required_skill_count": 27,
+    "required_lesson_count": 14,
+    "all_skills_must_have_assessment_coverage": true,
+    "all_lessons_must_remain_traceable": true,
+    "orphan_skill_references_allowed": false,
+    "orphan_lesson_references_allowed": false,
+    "orphan_misconception_references_allowed": false
+  },
+  "ids": {
+    "assessment_item_pattern": "^IR-SCIENCE-G1-ASMT-[0-9]{4}$",
+    "diagnostic_item_pattern": "^IR-SCIENCE-G1-DIAG-[0-9]{4}$",
+    "practice_item_pattern": "^IR-SCIENCE-G1-PRAC-[0-9]{4}$"
+  },
+  "item_types": [
+    "diagnostic",
+    "practice"
+  ],
+  "supported_response_types": [
+    "single_choice",
+    "binary_choice",
+    "ordered_sequence",
+    "classification"
+  ],
+  "required_fields": [
+    "id",
+    "version",
+    "item_type",
+    "skill_id",
+    "prompt_fa",
+    "response",
+    "evaluation",
+    "review_state",
+    "authorship"
+  ],
+  "evaluation_contract": {
+    "deterministic_required": true,
+    "llm_scoring_required": false,
+    "single_choice": {
+      "required": [
+        "options",
+        "correct_option_id"
+      ]
+    },
+    "binary_choice": {
+      "required": [
+        "options",
+        "correct_option_id"
+      ]
+    },
+    "ordered_sequence": {
+      "required": [
+        "correct_sequence"
+      ]
+    },
+    "classification": {
+      "required": [
+        "groups",
+        "correct_assignments"
+      ]
+    }
+  },
+  "diagnostic_contract": {
+    "purpose_required": true,
+    "misconception_ids_allowed": true,
+    "misconception_references_must_exist": true,
+    "misconception_signal_is_not_learner_diagnosis": true,
+    "high_stakes_inference_allowed": false
+  },
+  "practice_contract": {
+    "objective_fa_required": true,
+    "difficulty_band_values": [
+      1,
+      2,
+      3
+    ],
+    "expected_evidence_required": true,
+    "age_appropriate_interaction_required": true
+  },
+  "mastery_evidence_contract": {
+    "evidence_types": [
+      "recognition",
+      "comparison",
+      "classification",
+      "observation",
+      "sequence",
+      "application"
+    ],
+    "single_item_mastery_allowed": false,
+    "deterministic_evidence_required": true,
+    "learner_state_mutation_allowed": false
+  },
+  "science_assessment_policy": {
+    "fahmio_authored_items_required": true,
+    "official_textbook_exercise_copying_allowed": false,
+    "official_textbook_prose_copying_allowed": false,
+    "official_page_images_allowed": false,
+    "source_aligned_objectives_allowed": true,
+    "unsupported_official_claims_allowed": false
+  },
+  "review_workflow": {
+    "allowed_states_for_this_milestone": [
+      "draft",
+      "source-aligned"
+    ],
+    "forbidden_states": [
+      "teacher-reviewed",
+      "accepted",
+      "active"
+    ],
+    "human_review_required_before_acceptance": true
+  },
+  "activation_policy": {
+    "activation_allowed": false,
+    "runtime_use_allowed": false,
+    "ai_teacher_use_allowed": false,
+    "production_use_allowed": false
+  },
+  "safety_and_privacy": {
+    "real_learner_data_allowed": false,
+    "automated_high_stakes_decisions_allowed": false,
+    "learner_diagnosis_allowed": false,
+    "assessment_evidence_may_be_used_only_as_low_stakes_signal": true
+  },
+  "authorship": {
+    "required_type": "fahmio-authored",
+    "official_text_reproduction_allowed": false,
+    "official_page_images_allowed": false
+  },
+  "completion_thresholds": {
+    "final_item_count_min": null,
+    "final_item_count_max": null,
+    "threshold_status": "intentionally_deferred_pending_prototyping_evaluation_and_qualified_teacher_review",
+    "all_27_skills_must_have_coverage": true,
+    "all_14_lessons_must_remain_traceable": true
+  }
+}
