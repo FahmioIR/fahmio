@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-SCIENCE-G1",
+  "artifact_type": "teacher_review_revision_queue",
+  "queue_version": "0.1.0",
+  "source_decision_schema": "data/curriculum/ir/science/g1/review-decision-schema.json",
+  "policy": {
+    "human_decision_required_to_enqueue": true,
+    "automated_enqueue_allowed": false,
+    "allowed_source_decisions": [
+      "revise",
+      "reject"
+    ],
+    "queue_starts_empty": true,
+    "activation_allowed": false,
+    "acceptance_allowed": false
+  },
+  "queue": [],
+  "summary": {
+    "queued_items": 0,
+    "revise_items": 0,
+    "reject_items": 0,
+    "activation_allowed": false,
+    "acceptance_allowed": false
+  }
+}
