@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-SCIENCE-G1",
+  "source_artifact_sha256": "8EBED3CF04FF08CA31160697D0C36E02FB4A60707B5925FB3883945CC1F52438",
+  "book_code": "106",
+  "publication_year": "1405",
+  "verification_status": "verified_from_hash_locked_offline_artifact",
+  "verification_method": "page_level_text_inspection_against_hash_locked_artifact",
+  "evidence_pdf_pages": [
+    10,
+    14,
+    18,
+    26,
+    34,
+    42,
+    50,
+    58,
+    60,
+    66,
+    70,
+    80,
+    92,
+    100
+  ],
+  "official_structure_type": "numbered_lessons",
+  "section_count": 14,
+  "artifact_pdf_page_count": 104,
+  "title_policy": "Lesson titles are recorded only where observed on numbered lesson openers in the hash-locked official artifact.",
+  "sections": [
+    {
+      "id": "IR-SCIENCE-G1-LE-01",
+      "ordinal": 1,
+      "official_title": "زنگ علوم",
+      "title_status": "observed_in_official_artifact",
+      "source_pdf_start_page": 10,
+      "source_pdf_end_page": 13,
+      "opener_type": "numbered_lesson_opener",
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    },
+    {
+      "id": "IR-SCIENCE-G1-LE-02",
+      "ordinal": 2,
+      "official_title": "سلام، به من نگاه کن",
+      "title_status": "observed_in_official_artifact",
+      "source_pdf_start_page": 14,
+      "source_pdf_end_page": 17,
+      "opener_type": "numbered_lesson_opener",
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    },
+    {
+      "id": "IR-SCIENCE-G1-LE-03",
+      "ordinal": 3,
+      "official_title": "سالم باش، شاداب باش",
+      "title_status": "observed_in_official_artifact",
+      "source_pdf_start_page": 18,
+      "source_pdf_end_page": 25,
+      "opener_type": "numbered_lesson_opener",
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    },
+    {
+      "id": "IR-SCIENCE-G1-LE-04",
+      "ordinal": 4,
+      "official_title": "دنیای جانوران",
+      "title_status": "observed_in_official_artifact",
+      "source_pdf_start_page": 26,
+      "source_pdf_end_page": 33,
+      "opener_type": "numbered_lesson_opener",
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    },
+    {
+      "id": "IR-SCIENCE-G1-LE-05",
+      "ordinal": 5,
+      "official_title": "دنیای گیاهان",
+      "title_status": "observed_in_official_artifact",
+      "source_pdf_start_page": 34,
+      "source_pdf_end_page": 41,
+      "opener_type": "numbered_lesson_opener",
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    },
+    {
+      "id": "IR-SCIENCE-G1-LE-06",
+      "ordinal": 6,
+      "official_title": "زمین، خانه‌ی پرآب ما",
+      "title_status": "observed_in_official_artifact",
+      "source_pdf_start_page": 42,
+      "source_pdf_end_page": 49,
+      "opener_type": "numbered_lesson_opener",
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    },
+    {
+      "id": "IR-SCIENCE-G1-LE-07",
+      "ordinal": 7,
+      "official_title": "زمین، خانه‌ی سنگی ما",
+      "title_status": "observed_in_official_artifact",
+      "source_pdf_start_page": 50,
+      "source_pdf_end_page": 57,
+      "opener_type": "numbered_lesson_opener",
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    },
+    {
+      "id": "IR-SCIENCE-G1-LE-08",
+      "ordinal": 8,
+      "official_title": "چه می‌خواهم بسازم؟",
+      "title_status": "observed_in_official_artifact",
+      "source_pdf_start_page": 58,
+      "source_pdf_end_page": 59,
+      "opener_type": "numbered_lesson_opener",
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    },
+    {
+      "id": "IR-SCIENCE-G1-LE-09",
+      "ordinal": 9,
+      "official_title": "زمین، خانه‌ی خاکی ما",
+      "title_status": "observed_in_official_artifact",
+      "source_pdf_start_page": 60,
+      "source_pdf_end_page": 65,
+      "opener_type": "numbered_lesson_opener",
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    },
+    {
+      "id": "IR-SCIENCE-G1-LE-10",
+      "ordinal": 10,
+      "official_title": "در اطراف ما هوا وجود دارد",
+      "title_status": "observed_in_official_artifact",
+      "source_pdf_start_page": 66,
+      "source_pdf_end_page": 69,
+      "opener_type": "numbered_lesson_opener",
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    },
+    {
+      "id": "IR-SCIENCE-G1-LE-11",
+      "ordinal": 11,
+      "official_title": "دنیای سرد و گرم",
+      "title_status": "observed_in_official_artifact",
+      "source_pdf_start_page": 70,
+      "source_pdf_end_page": 79,
+      "opener_type": "numbered_lesson_opener",
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    },
+    {
+      "id": "IR-SCIENCE-G1-LE-12",
+      "ordinal": 12,
+      "official_title": "از خانه تا مدرسه",
+      "title_status": "observed_in_official_artifact",
+      "source_pdf_start_page": 80,
+      "source_pdf_end_page": 91,
+      "opener_type": "numbered_lesson_opener",
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    },
+    {
+      "id": "IR-SCIENCE-G1-LE-13",
+      "ordinal": 13,
+      "official_title": "آهن‌ربای من",
+      "title_status": "observed_in_official_artifact",
+      "source_pdf_start_page": 92,
+      "source_pdf_end_page": 99,
+      "opener_type": "numbered_lesson_opener",
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    },
+    {
+      "id": "IR-SCIENCE-G1-LE-14",
+      "ordinal": 14,
+      "official_title": "از گذشته تا آینده",
+      "title_status": "observed_in_official_artifact",
+      "source_pdf_start_page": 100,
+      "source_pdf_end_page": 103,
+      "opener_type": "numbered_lesson_opener",
+      "verification_status": "verified_from_hash_locked_offline_artifact"
+    }
+  ]
+}
