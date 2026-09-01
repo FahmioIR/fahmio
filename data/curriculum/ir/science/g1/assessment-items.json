@@ -1,0 +1,2108 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-SCIENCE-G1",
+  "artifact_type": "prototype_assessment_item_bank",
+  "item_count": 54,
+  "diagnostic_item_count": 27,
+  "practice_item_count": 27,
+  "covered_skill_count": 27,
+  "review_state": "draft",
+  "activation_allowed": false,
+  "items": [
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0001",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-OBS-001",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-01"
+      ],
+      "prompt_fa": "کدام کار به مشاهده‌ی دقیق‌تر یک برگ کمک می‌کند؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "فقط حدس زدن"
+          },
+          {
+            "id": "o2",
+            "text_fa": "دقت به رنگ، شکل و اندازه"
+          },
+          {
+            "id": "o3",
+            "text_fa": "بستن چشم‌ها"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o2"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": []
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0001",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-OBS-001",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-01"
+      ],
+      "prompt_fa": "یک شیء نزدیک خود را انتخاب کن و دو ویژگی قابل مشاهده‌ی آن را پیدا کن.",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "فقط نام شیء را بگو"
+          },
+          {
+            "id": "o2",
+            "text_fa": "دو ویژگی قابل مشاهده را مشخص کن"
+          },
+          {
+            "id": "o3",
+            "text_fa": "درباره‌ی چیزی نامرتبط حرف بزن"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o2"
+      },
+      "practice": {
+        "objective_fa": "با استفاده از مشاهده، ویژگی‌های قابل مشاهده‌ی پدیده‌ها و اشیا را تشخیص دهد",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0002",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-INQ-002",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-01"
+      ],
+      "prompt_fa": "کدام پرسش را می‌توان با مشاهده بررسی کرد؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "این سنگ چه رنگی است؟"
+          },
+          {
+            "id": "o2",
+            "text_fa": "چرا من امروز خوشحالم؟"
+          },
+          {
+            "id": "o3",
+            "text_fa": "فردا چه خوابی می‌بینم؟"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": []
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0002",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-INQ-002",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-01"
+      ],
+      "prompt_fa": "بعد از دیدن دو برگ متفاوت، کدام پرسش علمی مناسب‌تر است؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "کدام برگ بزرگ‌تر است؟"
+          },
+          {
+            "id": "o2",
+            "text_fa": "کدام برگ را بیشتر دوست دارم؟"
+          },
+          {
+            "id": "o3",
+            "text_fa": "امروز چه بازی کنم؟"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "درباره‌ی مشاهده‌های خود پرسش قابل بررسی مطرح کند",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0003",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-SNS-003",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-02"
+      ],
+      "prompt_fa": "برای فهمیدن بوی یک گل بیشتر از کدام حس استفاده می‌کنیم؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "بویایی"
+          },
+          {
+            "id": "o2",
+            "text_fa": "شنوایی"
+          },
+          {
+            "id": "o3",
+            "text_fa": "بینایی"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": [
+          "IR-SCIENCE-G1-MIS-001"
+        ]
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0003",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-SNS-003",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-02"
+      ],
+      "prompt_fa": "برای شناختن زبری یک سطح بیشتر از کدام حس کمک می‌گیریم؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "لامسه"
+          },
+          {
+            "id": "o2",
+            "text_fa": "چشایی"
+          },
+          {
+            "id": "o3",
+            "text_fa": "شنوایی"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "نقش حواس مختلف را در شناخت محیط تشخیص دهد",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0004",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-HLT-004",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-03"
+      ],
+      "prompt_fa": "کدام رفتار به سلامت کمک می‌کند؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "شستن دست‌ها"
+          },
+          {
+            "id": "o2",
+            "text_fa": "نخوابیدن شب"
+          },
+          {
+            "id": "o3",
+            "text_fa": "استفاده از لیوان مشترک"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": []
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0004",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-HLT-004",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-03"
+      ],
+      "prompt_fa": "پیش از خوردن غذا کدام کار مناسب‌تر است؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "شستن دست‌ها"
+          },
+          {
+            "id": "o2",
+            "text_fa": "دویدن در خیابان"
+          },
+          {
+            "id": "o3",
+            "text_fa": "دست نزدن به آب"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "رفتارهای پایه‌ی مؤثر بر سلامت و بهداشت را تشخیص دهد",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0005",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-ANM-005",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-04"
+      ],
+      "prompt_fa": "برای مقایسه‌ی دو جانور به چه چیزی می‌توان توجه کرد؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "شکل بدن و نوع حرکت"
+          },
+          {
+            "id": "o2",
+            "text_fa": "اسم صاحب آن‌ها"
+          },
+          {
+            "id": "o3",
+            "text_fa": "رنگ کیف مدرسه"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": [
+          "IR-SCIENCE-G1-MIS-002"
+        ]
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0005",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-ANM-005",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-04"
+      ],
+      "prompt_fa": "دو جانور را با توجه به یک ویژگی قابل مشاهده مقایسه کن.",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "ویژگی مشترک یا متفاوت را پیدا کن"
+          },
+          {
+            "id": "o2",
+            "text_fa": "فقط اسمشان را تکرار کن"
+          },
+          {
+            "id": "o3",
+            "text_fa": "حدس بزن کدام باهوش‌تر است"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "ویژگی‌ها و تفاوت‌های قابل مشاهده‌ی جانوران را مقایسه کند",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0006",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-ANM-006",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-04"
+      ],
+      "prompt_fa": "جانوران برای زنده ماندن به کدام مورد نیاز دارند؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "غذا"
+          },
+          {
+            "id": "o2",
+            "text_fa": "اسباب‌بازی"
+          },
+          {
+            "id": "o3",
+            "text_fa": "تلویزیون"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": []
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0006",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-ANM-006",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-04"
+      ],
+      "prompt_fa": "اگر جانوری برای پیدا کردن غذا حرکت کند، این حرکت با چه نیازی مرتبط است؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "نیاز به غذا"
+          },
+          {
+            "id": "o2",
+            "text_fa": "نیاز به رنگ"
+          },
+          {
+            "id": "o3",
+            "text_fa": "نیاز به صدا"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "ارتباط نیازهای جانوران با غذا و حرکت را در نمونه‌های ساده بررسی کند",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0007",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-PLT-007",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-05"
+      ],
+      "prompt_fa": "کدام مورد یکی از بخش‌های اصلی گیاه است؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "ریشه"
+          },
+          {
+            "id": "o2",
+            "text_fa": "چرخ"
+          },
+          {
+            "id": "o3",
+            "text_fa": "آهن‌ربا"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": []
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0007",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-PLT-007",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-05"
+      ],
+      "prompt_fa": "برای مقایسه‌ی دو گیاه کدام ویژگی مناسب است؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "شکل برگ‌ها"
+          },
+          {
+            "id": "o2",
+            "text_fa": "شماره‌ی خانه"
+          },
+          {
+            "id": "o3",
+            "text_fa": "نام خیابان"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "بخش‌های اصلی گیاهان را مشاهده و مقایسه کند",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0008",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-PLT-008",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-05"
+      ],
+      "prompt_fa": "کدام نشانه می‌تواند رشد گیاه را نشان دهد؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "بزرگ‌تر شدن ساقه"
+          },
+          {
+            "id": "o2",
+            "text_fa": "تغییر رنگ مداد"
+          },
+          {
+            "id": "o3",
+            "text_fa": "حرکت خودرو"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": [
+          "IR-SCIENCE-G1-MIS-003"
+        ]
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0008",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-PLT-008",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-05"
+      ],
+      "prompt_fa": "برای دیدن تغییر یک گیاه در طول زمان چه کار کنیم؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "چند روز آن را مشاهده و مقایسه کنیم"
+          },
+          {
+            "id": "o2",
+            "text_fa": "فقط یک لحظه نگاه کنیم"
+          },
+          {
+            "id": "o3",
+            "text_fa": "آن را پنهان کنیم"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "تغییر و رشد گیاه را در طول زمان تشخیص دهد",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0009",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-WTR-009",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-06"
+      ],
+      "prompt_fa": "کدام مورد یکی از کاربردهای آب در زندگی است؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "آشامیدن"
+          },
+          {
+            "id": "o2",
+            "text_fa": "ساختن صدا با زنگ"
+          },
+          {
+            "id": "o3",
+            "text_fa": "جذب آهن"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": []
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0009",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-WTR-009",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-06"
+      ],
+      "prompt_fa": "چرا آب برای جانداران مهم است؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "برای ادامه‌ی زندگی به آن نیاز دارند"
+          },
+          {
+            "id": "o2",
+            "text_fa": "چون همیشه سرد است"
+          },
+          {
+            "id": "o3",
+            "text_fa": "چون آهن را جذب می‌کند"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "کاربردها و اهمیت آب برای جانداران و زندگی روزمره را توضیح دهد",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0010",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-WTR-010",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-06"
+      ],
+      "prompt_fa": "آب را در کدام محیط می‌توان پیدا کرد؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "رودخانه"
+          },
+          {
+            "id": "o2",
+            "text_fa": "داخل سنگ آهن‌ربایی فقط"
+          },
+          {
+            "id": "o3",
+            "text_fa": "در صدای زنگ"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": [
+          "IR-SCIENCE-G1-MIS-004"
+        ]
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0010",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-WTR-010",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-06"
+      ],
+      "prompt_fa": "کدام مثال نشان می‌دهد آب در محیط‌های مختلف وجود دارد؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "باران و رودخانه"
+          },
+          {
+            "id": "o2",
+            "text_fa": "مداد و پاک‌کن"
+          },
+          {
+            "id": "o3",
+            "text_fa": "آهن‌ربا و میخ"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "وجود آب در محیط و شکل‌های ساده‌ی حضور آن را شناسایی کند",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0011",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-RCK-011",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-07"
+      ],
+      "prompt_fa": "برای دسته‌بندی سنگ‌ها کدام ویژگی مناسب است؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "رنگ یا اندازه"
+          },
+          {
+            "id": "o2",
+            "text_fa": "نام صاحب سنگ"
+          },
+          {
+            "id": "o3",
+            "text_fa": "روز هفته"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": [
+          "IR-SCIENCE-G1-MIS-005"
+        ]
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0011",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-RCK-011",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-07"
+      ],
+      "prompt_fa": "سه سنگ داری؛ بهترین راه دسته‌بندی آن‌ها چیست؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "بر اساس یک ویژگی قابل مشاهده"
+          },
+          {
+            "id": "o2",
+            "text_fa": "به صورت تصادفی"
+          },
+          {
+            "id": "o3",
+            "text_fa": "بر اساس اسم دوستان"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "سنگ‌ها را بر اساس ویژگی‌های قابل مشاهده مقایسه و دسته‌بندی کند",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0012",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-RCK-012",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-07"
+      ],
+      "prompt_fa": "کدام مورد نمونه‌ای از کاربرد سنگ است؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "ساخت بعضی ساختمان‌ها"
+          },
+          {
+            "id": "o2",
+            "text_fa": "شنیدن صدا"
+          },
+          {
+            "id": "o3",
+            "text_fa": "جذب همه‌ی مواد"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": []
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0012",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-RCK-012",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-07"
+      ],
+      "prompt_fa": "انسان چگونه می‌تواند شکل یک سنگ را تغییر دهد؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "با بریدن یا تراشیدن"
+          },
+          {
+            "id": "o2",
+            "text_fa": "با گوش دادن به آن"
+          },
+          {
+            "id": "o3",
+            "text_fa": "با بو کردن"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "نمونه‌هایی از کاربرد سنگ و تغییر آن توسط انسان یا محیط را تشخیص دهد",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0013",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-ENG-013",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-08"
+      ],
+      "prompt_fa": "برای بریدن کاغذ کدام ابزار مناسب‌تر است؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "قیچی"
+          },
+          {
+            "id": "o2",
+            "text_fa": "لیوان"
+          },
+          {
+            "id": "o3",
+            "text_fa": "بالش"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": []
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0013",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-ENG-013",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-08"
+      ],
+      "prompt_fa": "هنگام انتخاب ابزار، مهم‌ترین چیز چیست؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "تناسب ابزار با کار"
+          },
+          {
+            "id": "o2",
+            "text_fa": "رنگ ابزار"
+          },
+          {
+            "id": "o3",
+            "text_fa": "اسم ابزار"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "رابطه‌ی ابزار با کاری را که انجام می‌دهد تشخیص دهد",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0014",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-ENG-014",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-08"
+      ],
+      "prompt_fa": "اگر بخواهیم وسیله‌ای برای حمل چند مداد بسازیم، اولین کار چیست؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "فکر کردن به نیاز و طرح"
+          },
+          {
+            "id": "o2",
+            "text_fa": "پرتاب وسایل"
+          },
+          {
+            "id": "o3",
+            "text_fa": "انتخاب تصادفی"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": []
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0014",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-ENG-014",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-08"
+      ],
+      "prompt_fa": "برای بهتر شدن یک وسیله‌ی ساده چه کار می‌توان کرد؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "مشکل آن را پیدا و راه‌حل پیشنهاد کرد"
+          },
+          {
+            "id": "o2",
+            "text_fa": "فقط رنگش را حدس زد"
+          },
+          {
+            "id": "o3",
+            "text_fa": "آن را کنار گذاشت"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "برای یک نیاز ساده، ایده‌ای برای ساخت یا بهبود یک وسیله پیشنهاد کند",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0015",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-SOL-015",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-09"
+      ],
+      "prompt_fa": "برای مقایسه‌ی دو نمونه خاک به چه چیزی می‌توان توجه کرد؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "رنگ و اندازه‌ی ذرات"
+          },
+          {
+            "id": "o2",
+            "text_fa": "نام خیابان"
+          },
+          {
+            "id": "o3",
+            "text_fa": "صدای زنگ"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": []
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0015",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-SOL-015",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-09"
+      ],
+      "prompt_fa": "کدام روش برای شناخت تفاوت دو خاک مناسب‌تر است؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "مشاهده‌ی ویژگی‌های آن‌ها"
+          },
+          {
+            "id": "o2",
+            "text_fa": "فقط حدس زدن"
+          },
+          {
+            "id": "o3",
+            "text_fa": "شمردن مدادها"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "ویژگی‌ها و تفاوت‌های قابل مشاهده‌ی نمونه‌های خاک را مقایسه کند",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0016",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-SOL-016",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-09"
+      ],
+      "prompt_fa": "آیا آب از همه‌ی خاک‌ها با سرعت یکسان عبور می‌کند؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "نه، می‌تواند متفاوت باشد"
+          },
+          {
+            "id": "o2",
+            "text_fa": "بله، همیشه یکسان است"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": [
+          "IR-SCIENCE-G1-MIS-006"
+        ]
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0016",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-SOL-016",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-09"
+      ],
+      "prompt_fa": "برای مقایسه‌ی عبور آب از دو خاک چه باید کرد؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "مقدار مشابه آب بریزیم و مشاهده کنیم"
+          },
+          {
+            "id": "o2",
+            "text_fa": "فقط اسم خاک‌ها را بخوانیم"
+          },
+          {
+            "id": "o3",
+            "text_fa": "یکی را پنهان کنیم"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "عبور آب از خاک‌های مختلف را با مشاهده و آزمایش ساده مقایسه کند",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0017",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-AIR-017",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-10"
+      ],
+      "prompt_fa": "کدام کار می‌تواند وجود هوا را نشان دهد؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "باد کردن بادکنک"
+          },
+          {
+            "id": "o2",
+            "text_fa": "نگاه کردن به یک سنگ"
+          },
+          {
+            "id": "o3",
+            "text_fa": "شمردن کتاب‌ها"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": [
+          "IR-SCIENCE-G1-MIS-007"
+        ]
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0017",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-AIR-017",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-10"
+      ],
+      "prompt_fa": "اگر بادکنک پر شود، چه چیزی داخل آن وجود دارد؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "هوا"
+          },
+          {
+            "id": "o2",
+            "text_fa": "سنگ"
+          },
+          {
+            "id": "o3",
+            "text_fa": "خاک خشک"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "از مشاهده و تجربه‌ی ساده برای استنباط وجود هوا استفاده کند",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0018",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-AIR-018",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-10"
+      ],
+      "prompt_fa": "چرا هوای پاک مهم است؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "برای تنفس جانداران"
+          },
+          {
+            "id": "o2",
+            "text_fa": "برای جذب آهن"
+          },
+          {
+            "id": "o3",
+            "text_fa": "برای ساخت سنگ"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": []
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0018",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-AIR-018",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-10"
+      ],
+      "prompt_fa": "کدام کار به پاکیزگی هوا کمک می‌کند؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "کم کردن دود"
+          },
+          {
+            "id": "o2",
+            "text_fa": "سوزاندن زباله"
+          },
+          {
+            "id": "o3",
+            "text_fa": "روشن گذاشتن بی‌دلیل خودرو"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "نقش هوا در زندگی و اهمیت پاکیزگی آن را تشخیص دهد",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0019",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-TMP-019",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-11"
+      ],
+      "prompt_fa": "کدام مورد معمولاً گرم‌تر است؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "چای تازه"
+          },
+          {
+            "id": "o2",
+            "text_fa": "یخ"
+          },
+          {
+            "id": "o3",
+            "text_fa": "برف"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": []
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0019",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-TMP-019",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-11"
+      ],
+      "prompt_fa": "برای مقایسه‌ی گرم و سرد چه کاری مناسب است؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "مقایسه‌ی کیفی شرایط آن‌ها"
+          },
+          {
+            "id": "o2",
+            "text_fa": "حدس بدون مشاهده"
+          },
+          {
+            "id": "o3",
+            "text_fa": "مقایسه‌ی اسم‌ها"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "موقعیت‌ها و اجسام گرم‌تر و سردتر را به‌صورت کیفی مقایسه کند",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0020",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-TMP-020",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-11"
+      ],
+      "prompt_fa": "اگر یخ در محیط گرم بماند چه تغییری می‌کند؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "ذوب می‌شود"
+          },
+          {
+            "id": "o2",
+            "text_fa": "سخت‌تر می‌شود"
+          },
+          {
+            "id": "o3",
+            "text_fa": "آهن‌ربا می‌شود"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": [
+          "IR-SCIENCE-G1-MIS-008"
+        ]
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0020",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-TMP-020",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-11"
+      ],
+      "prompt_fa": "کدام مثال اثر گرما را نشان می‌دهد؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "ذوب شدن یخ"
+          },
+          {
+            "id": "o2",
+            "text_fa": "نوشتن با مداد"
+          },
+          {
+            "id": "o3",
+            "text_fa": "شنیدن زنگ"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "اثر گرم‌شدن و سردشدن را در نمونه‌های روزمره مشاهده و توصیف کند",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0021",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-MOV-021",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-12"
+      ],
+      "prompt_fa": "کدام مورد در حال حرکت است؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "توپی که می‌غلتد"
+          },
+          {
+            "id": "o2",
+            "text_fa": "کتابی روی میز"
+          },
+          {
+            "id": "o3",
+            "text_fa": "دیوار کلاس"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": []
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0021",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-MOV-021",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-12"
+      ],
+      "prompt_fa": "برای توصیف حرکت چه چیزی را می‌توان بررسی کرد؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "تغییر جای جسم"
+          },
+          {
+            "id": "o2",
+            "text_fa": "رنگ کیف"
+          },
+          {
+            "id": "o3",
+            "text_fa": "نام خیابان"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "حرکت اشیا و افراد را در موقعیت‌های روزمره شناسایی و توصیف کند",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0022",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-MOV-022",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-12"
+      ],
+      "prompt_fa": "حرکت روی کدام سطح معمولاً آسان‌تر است؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "سطح صاف"
+          },
+          {
+            "id": "o2",
+            "text_fa": "سطح بسیار ناهموار"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": [
+          "IR-SCIENCE-G1-MIS-009"
+        ]
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0022",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-MOV-022",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-12"
+      ],
+      "prompt_fa": "برای بررسی اثر سطح بر حرکت چه کنیم؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "یک جسم را روی دو سطح مقایسه کنیم"
+          },
+          {
+            "id": "o2",
+            "text_fa": "دو جسم متفاوت را بدون مقایسه رها کنیم"
+          },
+          {
+            "id": "o3",
+            "text_fa": "فقط به رنگ سطح نگاه کنیم"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "اثر نوع سطح و شرایط مسیر را بر آسانی حرکت مقایسه کند",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0023",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-MOV-023",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-12"
+      ],
+      "prompt_fa": "چرخ چه کمکی می‌کند؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "حرکت را آسان‌تر می‌کند"
+          },
+          {
+            "id": "o2",
+            "text_fa": "هوا را ناپدید می‌کند"
+          },
+          {
+            "id": "o3",
+            "text_fa": "سنگ را آهن‌ربا می‌کند"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": [
+          "IR-SCIENCE-G1-MIS-010"
+        ]
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0023",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-MOV-023",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-12"
+      ],
+      "prompt_fa": "کدام وسیله از چرخ برای آسان‌تر شدن حرکت استفاده می‌کند؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "دوچرخه"
+          },
+          {
+            "id": "o2",
+            "text_fa": "کتاب"
+          },
+          {
+            "id": "o3",
+            "text_fa": "لیوان"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "نقش چرخ را در آسان‌تر شدن حرکت در نمونه‌های ساده تشخیص دهد",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0024",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-MAG-024",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-13"
+      ],
+      "prompt_fa": "آهن‌ربا کدام مورد را جذب می‌کند؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "میخ آهنی"
+          },
+          {
+            "id": "o2",
+            "text_fa": "کاغذ"
+          },
+          {
+            "id": "o3",
+            "text_fa": "چوب"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": [
+          "IR-SCIENCE-G1-MIS-011"
+        ]
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0024",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-MAG-024",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-13"
+      ],
+      "prompt_fa": "برای فهمیدن اینکه یک جسم جذب آهن‌ربا می‌شود چه کنیم؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "آهن‌ربا را به آن نزدیک کنیم و مشاهده کنیم"
+          },
+          {
+            "id": "o2",
+            "text_fa": "فقط حدس بزنیم"
+          },
+          {
+            "id": "o3",
+            "text_fa": "آن را بو کنیم"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "با آزمایش ساده مواد جذب‌شونده و جذب‌نشونده توسط آهن‌ربا را مقایسه کند",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0025",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-MAG-025",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-13"
+      ],
+      "prompt_fa": "کدام وسیله می‌تواند از آهن‌ربا استفاده کند؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "قطب‌نما"
+          },
+          {
+            "id": "o2",
+            "text_fa": "لیوان کاغذی"
+          },
+          {
+            "id": "o3",
+            "text_fa": "مداد رنگی"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": []
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0025",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-MAG-025",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-13"
+      ],
+      "prompt_fa": "برای پیدا کردن کاربرد آهن‌ربا چه کاری مناسب است؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "بررسی ابزارهای روزمره"
+          },
+          {
+            "id": "o2",
+            "text_fa": "نادیده گرفتن ابزارها"
+          },
+          {
+            "id": "o3",
+            "text_fa": "فقط شمردن کتاب‌ها"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "نمونه‌هایی از کاربرد آهن‌ربا در ابزارها و زندگی روزمره را شناسایی کند",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0026",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-TEC-026",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-14"
+      ],
+      "prompt_fa": "وسایل روشنایی امروز نسبت به گذشته چگونه‌اند؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "در طول زمان تغییر کرده‌اند"
+          },
+          {
+            "id": "o2",
+            "text_fa": "هیچ تغییری نکرده‌اند"
+          },
+          {
+            "id": "o3",
+            "text_fa": "همه از سنگ ساخته شده‌اند"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": [
+          "IR-SCIENCE-G1-MIS-012"
+        ]
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0026",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-TEC-026",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-14"
+      ],
+      "prompt_fa": "برای بررسی تغییر فناوری چه چیزی را مقایسه کنیم؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "نمونه‌ی قدیمی و جدید یک وسیله"
+          },
+          {
+            "id": "o2",
+            "text_fa": "دو رنگ مداد"
+          },
+          {
+            "id": "o3",
+            "text_fa": "دو اسم"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "نمونه‌هایی از تغییر ابزارهای روشنایی و فناوری در گذر زمان را مقایسه کند",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-DIAG-0027",
+      "version": "1.0.0",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-TEC-027",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-14"
+      ],
+      "prompt_fa": "چرا ابزارها در طول زمان بهتر می‌شوند؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "برای پاسخ بهتر به نیازهای انسان"
+          },
+          {
+            "id": "o2",
+            "text_fa": "چون همیشه باید بزرگ‌تر شوند"
+          },
+          {
+            "id": "o3",
+            "text_fa": "چون باید آهن‌ربایی شوند"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "diagnostic": {
+        "purpose_fa": "بررسی اولیه‌ی درک این مهارت",
+        "misconception_ids": []
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-PRAC-0027",
+      "version": "1.0.0",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-TEC-027",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-14"
+      ],
+      "prompt_fa": "اگر یک وسیله کار را سخت انجام دهد، چه راهی مناسب است؟",
+      "response": {
+        "type": "single_choice",
+        "options": [
+          {
+            "id": "o1",
+            "text_fa": "پیشنهاد تغییر برای بهتر شدن آن"
+          },
+          {
+            "id": "o2",
+            "text_fa": "استفاده نکردن از فکر"
+          },
+          {
+            "id": "o3",
+            "text_fa": "انتخاب تصادفی وسیله"
+          }
+        ]
+      },
+      "evaluation": {
+        "type": "deterministic",
+        "correct_option_id": "o1"
+      },
+      "practice": {
+        "objective_fa": "ارتباط نیازهای انسان با تغییر و بهبود ابزارها را در نمونه‌های ساده توضیح دهد",
+        "difficulty_band": 1,
+        "expected_evidence": "observable_correct_response"
+      },
+      "review_state": "draft",
+      "authorship": "fahmio-authored",
+      "activation_allowed": false
+    }
+  ]
+}
