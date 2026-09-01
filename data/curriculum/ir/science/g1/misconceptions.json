@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-SCIENCE-G1",
+  "artifact_type": "misconception_layer",
+  "authorship": "fahmio-authored",
+  "review_state": "draft",
+  "activation_allowed": false,
+  "misconception_count": 12,
+  "misconceptions": [
+    {
+      "id": "IR-SCIENCE-G1-MIS-001",
+      "skill_id": "IR-SCIENCE-G1-SNS-003",
+      "statement_fa": "شناخت محیط فقط با دیدن انجام می‌شود.",
+      "type": "product_authored_misconception_hypothesis",
+      "evidence_status": "not_claimed_as_official_textbook_statement",
+      "review_state": "draft",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-MIS-002",
+      "skill_id": "IR-SCIENCE-G1-ANM-005",
+      "statement_fa": "همه‌ی جانوران ویژگی‌ها و شکل زندگی یکسانی دارند.",
+      "type": "product_authored_misconception_hypothesis",
+      "evidence_status": "not_claimed_as_official_textbook_statement",
+      "review_state": "draft",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-MIS-003",
+      "skill_id": "IR-SCIENCE-G1-PLT-008",
+      "statement_fa": "گیاهان در طول زمان تغییر نمی‌کنند.",
+      "type": "product_authored_misconception_hypothesis",
+      "evidence_status": "not_claimed_as_official_textbook_statement",
+      "review_state": "draft",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-MIS-004",
+      "skill_id": "IR-SCIENCE-G1-WTR-010",
+      "statement_fa": "آب فقط به شکل آب مایع قابل مشاهده است.",
+      "type": "product_authored_misconception_hypothesis",
+      "evidence_status": "not_claimed_as_official_textbook_statement",
+      "review_state": "draft",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-MIS-005",
+      "skill_id": "IR-SCIENCE-G1-RCK-011",
+      "statement_fa": "همه‌ی سنگ‌ها از نظر ویژگی‌های قابل مشاهده یکسان‌اند.",
+      "type": "product_authored_misconception_hypothesis",
+      "evidence_status": "not_claimed_as_official_textbook_statement",
+      "review_state": "draft",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-MIS-006",
+      "skill_id": "IR-SCIENCE-G1-SOL-016",
+      "statement_fa": "آب از همه‌ی خاک‌ها با سرعت یکسان عبور می‌کند.",
+      "type": "product_authored_misconception_hypothesis",
+      "evidence_status": "not_claimed_as_official_textbook_statement",
+      "review_state": "draft",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-MIS-007",
+      "skill_id": "IR-SCIENCE-G1-AIR-017",
+      "statement_fa": "چون هوا دیده نمی‌شود، وجود ندارد.",
+      "type": "product_authored_misconception_hypothesis",
+      "evidence_status": "not_claimed_as_official_textbook_statement",
+      "review_state": "draft",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-MIS-008",
+      "skill_id": "IR-SCIENCE-G1-TMP-020",
+      "statement_fa": "گرم و سرد شدن تغییری در مواد و اشیا ایجاد نمی‌کند.",
+      "type": "product_authored_misconception_hypothesis",
+      "evidence_status": "not_claimed_as_official_textbook_statement",
+      "review_state": "draft",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-MIS-009",
+      "skill_id": "IR-SCIENCE-G1-MOV-022",
+      "statement_fa": "نوع سطح مسیر روی آسانی حرکت اثری ندارد.",
+      "type": "product_authored_misconception_hypothesis",
+      "evidence_status": "not_claimed_as_official_textbook_statement",
+      "review_state": "draft",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-MIS-010",
+      "skill_id": "IR-SCIENCE-G1-MOV-023",
+      "statement_fa": "چرخ در آسان‌تر شدن حرکت نقشی ندارد.",
+      "type": "product_authored_misconception_hypothesis",
+      "evidence_status": "not_claimed_as_official_textbook_statement",
+      "review_state": "draft",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-MIS-011",
+      "skill_id": "IR-SCIENCE-G1-MAG-024",
+      "statement_fa": "آهن‌ربا همه‌ی مواد را جذب می‌کند.",
+      "type": "product_authored_misconception_hypothesis",
+      "evidence_status": "not_claimed_as_official_textbook_statement",
+      "review_state": "draft",
+      "activation_allowed": false
+    },
+    {
+      "id": "IR-SCIENCE-G1-MIS-012",
+      "skill_id": "IR-SCIENCE-G1-TEC-026",
+      "statement_fa": "ابزارها و فناوری در طول زمان تغییر نمی‌کنند.",
+      "type": "product_authored_misconception_hypothesis",
+      "evidence_status": "not_claimed_as_official_textbook_statement",
+      "review_state": "draft",
+      "activation_allowed": false
+    }
+  ]
+}

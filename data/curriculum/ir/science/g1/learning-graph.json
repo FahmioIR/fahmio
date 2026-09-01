@@ -1,0 +1,730 @@
+{
+  "schema_version": "1.0.0",
+  "milestone_state": "prototype_learning_graph",
+  "curriculum_id": "IR-SCIENCE-G1",
+  "source_artifact_sha256": "8EBED3CF04FF08CA31160697D0C36E02FB4A60707B5925FB3883945CC1F52438",
+  "skill_count": 27,
+  "section_count": 14,
+  "review_state": "draft",
+  "activation_allowed": false,
+  "skills": [
+    {
+      "id": "IR-SCIENCE-G1-OBS-001",
+      "version": "1.0.0",
+      "title_fa": "مشاهده‌ی دقیق",
+      "objective_fa": "با استفاده از مشاهده، ویژگی‌های قابل مشاهده‌ی پدیده‌ها و اشیا را تشخیص دهد",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-01"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 10,
+          "end": 13
+        }
+      ],
+      "prerequisite_skill_ids": [],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-INQ-002",
+      "version": "1.0.0",
+      "title_fa": "پرسشگری علمی",
+      "objective_fa": "درباره‌ی مشاهده‌های خود پرسش قابل بررسی مطرح کند",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-01"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 10,
+          "end": 13
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-OBS-001"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-SNS-003",
+      "version": "1.0.0",
+      "title_fa": "شناخت حواس",
+      "objective_fa": "نقش حواس مختلف را در شناخت محیط تشخیص دهد",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-02"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 14,
+          "end": 17
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-OBS-001"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [
+        "IR-SCIENCE-G1-MIS-001"
+      ],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-HLT-004",
+      "version": "1.0.0",
+      "title_fa": "رفتارهای سلامت‌محور",
+      "objective_fa": "رفتارهای پایه‌ی مؤثر بر سلامت و بهداشت را تشخیص دهد",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-03"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 18,
+          "end": 25
+        }
+      ],
+      "prerequisite_skill_ids": [],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-ANM-005",
+      "version": "1.0.0",
+      "title_fa": "شناخت جانوران",
+      "objective_fa": "ویژگی‌ها و تفاوت‌های قابل مشاهده‌ی جانوران را مقایسه کند",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-04"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 26,
+          "end": 33
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-OBS-001"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [
+        "IR-SCIENCE-G1-MIS-002"
+      ],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-ANM-006",
+      "version": "1.0.0",
+      "title_fa": "نیازها و حرکت جانوران",
+      "objective_fa": "ارتباط نیازهای جانوران با غذا و حرکت را در نمونه‌های ساده بررسی کند",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-04"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 26,
+          "end": 33
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-ANM-005"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-PLT-007",
+      "version": "1.0.0",
+      "title_fa": "بخش‌های گیاه",
+      "objective_fa": "بخش‌های اصلی گیاهان را مشاهده و مقایسه کند",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-05"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 34,
+          "end": 41
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-OBS-001"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-PLT-008",
+      "version": "1.0.0",
+      "title_fa": "رشد و تغییر گیاه",
+      "objective_fa": "تغییر و رشد گیاه را در طول زمان تشخیص دهد",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-05"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 34,
+          "end": 41
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-PLT-007"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [
+        "IR-SCIENCE-G1-MIS-003"
+      ],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-WTR-009",
+      "version": "1.0.0",
+      "title_fa": "آب در زندگی",
+      "objective_fa": "کاربردها و اهمیت آب برای جانداران و زندگی روزمره را توضیح دهد",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-06"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 42,
+          "end": 49
+        }
+      ],
+      "prerequisite_skill_ids": [],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-WTR-010",
+      "version": "1.0.0",
+      "title_fa": "آب در محیط",
+      "objective_fa": "وجود آب در محیط و شکل‌های ساده‌ی حضور آن را شناسایی کند",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-06"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 42,
+          "end": 49
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-WTR-009"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [
+        "IR-SCIENCE-G1-MIS-004"
+      ],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-RCK-011",
+      "version": "1.0.0",
+      "title_fa": "مشاهده و دسته‌بندی سنگ‌ها",
+      "objective_fa": "سنگ‌ها را بر اساس ویژگی‌های قابل مشاهده مقایسه و دسته‌بندی کند",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-07"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 50,
+          "end": 57
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-OBS-001"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [
+        "IR-SCIENCE-G1-MIS-005"
+      ],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-RCK-012",
+      "version": "1.0.0",
+      "title_fa": "کاربرد و تغییر سنگ",
+      "objective_fa": "نمونه‌هایی از کاربرد سنگ و تغییر آن توسط انسان یا محیط را تشخیص دهد",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-07"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 50,
+          "end": 57
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-RCK-011"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-ENG-013",
+      "version": "1.0.0",
+      "title_fa": "ابزار و کارکرد",
+      "objective_fa": "رابطه‌ی ابزار با کاری را که انجام می‌دهد تشخیص دهد",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-08"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 58,
+          "end": 59
+        }
+      ],
+      "prerequisite_skill_ids": [],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-ENG-014",
+      "version": "1.0.0",
+      "title_fa": "طراحی و ساخت ساده",
+      "objective_fa": "برای یک نیاز ساده، ایده‌ای برای ساخت یا بهبود یک وسیله پیشنهاد کند",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-08"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 58,
+          "end": 59
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-ENG-013"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-SOL-015",
+      "version": "1.0.0",
+      "title_fa": "شناخت خاک",
+      "objective_fa": "ویژگی‌ها و تفاوت‌های قابل مشاهده‌ی نمونه‌های خاک را مقایسه کند",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-09"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 60,
+          "end": 65
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-OBS-001"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-SOL-016",
+      "version": "1.0.0",
+      "title_fa": "آب و خاک",
+      "objective_fa": "عبور آب از خاک‌های مختلف را با مشاهده و آزمایش ساده مقایسه کند",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-09"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 60,
+          "end": 65
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-SOL-015"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [
+        "IR-SCIENCE-G1-MIS-006"
+      ],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-AIR-017",
+      "version": "1.0.0",
+      "title_fa": "وجود هوا",
+      "objective_fa": "از مشاهده و تجربه‌ی ساده برای استنباط وجود هوا استفاده کند",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-10"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 66,
+          "end": 69
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-OBS-001"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [
+        "IR-SCIENCE-G1-MIS-007"
+      ],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-AIR-018",
+      "version": "1.0.0",
+      "title_fa": "کاربرد و پاکیزگی هوا",
+      "objective_fa": "نقش هوا در زندگی و اهمیت پاکیزگی آن را تشخیص دهد",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-10"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 66,
+          "end": 69
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-AIR-017"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-TMP-019",
+      "version": "1.0.0",
+      "title_fa": "گرم و سرد",
+      "objective_fa": "موقعیت‌ها و اجسام گرم‌تر و سردتر را به‌صورت کیفی مقایسه کند",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-11"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 70,
+          "end": 79
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-OBS-001"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-TMP-020",
+      "version": "1.0.0",
+      "title_fa": "اثر گرما",
+      "objective_fa": "اثر گرم‌شدن و سردشدن را در نمونه‌های روزمره مشاهده و توصیف کند",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-11"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 70,
+          "end": 79
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-TMP-019"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [
+        "IR-SCIENCE-G1-MIS-008"
+      ],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-MOV-021",
+      "version": "1.0.0",
+      "title_fa": "حرکت در محیط",
+      "objective_fa": "حرکت اشیا و افراد را در موقعیت‌های روزمره شناسایی و توصیف کند",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-12"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 80,
+          "end": 91
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-OBS-001"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-MOV-022",
+      "version": "1.0.0",
+      "title_fa": "سطح و حرکت",
+      "objective_fa": "اثر نوع سطح و شرایط مسیر را بر آسانی حرکت مقایسه کند",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-12"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 80,
+          "end": 91
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-MOV-021"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [
+        "IR-SCIENCE-G1-MIS-009"
+      ],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-MOV-023",
+      "version": "1.0.0",
+      "title_fa": "چرخ و آسان‌شدن حرکت",
+      "objective_fa": "نقش چرخ را در آسان‌تر شدن حرکت در نمونه‌های ساده تشخیص دهد",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-12"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 80,
+          "end": 91
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-MOV-021"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [
+        "IR-SCIENCE-G1-MIS-010"
+      ],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-MAG-024",
+      "version": "1.0.0",
+      "title_fa": "جذب آهن‌ربایی",
+      "objective_fa": "با آزمایش ساده مواد جذب‌شونده و جذب‌نشونده توسط آهن‌ربا را مقایسه کند",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-13"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 92,
+          "end": 99
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-OBS-001"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [
+        "IR-SCIENCE-G1-MIS-011"
+      ],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-MAG-025",
+      "version": "1.0.0",
+      "title_fa": "کاربرد آهن‌ربا",
+      "objective_fa": "نمونه‌هایی از کاربرد آهن‌ربا در ابزارها و زندگی روزمره را شناسایی کند",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-13"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 92,
+          "end": 99
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-MAG-024"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-TEC-026",
+      "version": "1.0.0",
+      "title_fa": "تغییر فناوری در زمان",
+      "objective_fa": "نمونه‌هایی از تغییر ابزارهای روشنایی و فناوری در گذر زمان را مقایسه کند",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-14"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 100,
+          "end": 103
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-ENG-013"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [
+        "IR-SCIENCE-G1-MIS-012"
+      ],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    },
+    {
+      "id": "IR-SCIENCE-G1-TEC-027",
+      "version": "1.0.0",
+      "title_fa": "نیاز و بهبود فناوری",
+      "objective_fa": "ارتباط نیازهای انسان با تغییر و بهبود ابزارها را در نمونه‌های ساده توضیح دهد",
+      "section_ids": [
+        "IR-SCIENCE-G1-LE-14"
+      ],
+      "source_page_ranges": [
+        {
+          "start": 100,
+          "end": 103
+        }
+      ],
+      "prerequisite_skill_ids": [
+        "IR-SCIENCE-G1-TEC-026"
+      ],
+      "mastery_evidence": {
+        "type": "observable_learning_evidence",
+        "requires_direct_textbook_reproduction": false,
+        "status": "prototype"
+      },
+      "misconception_ids": [],
+      "review_state": "draft",
+      "authorship": "fahmio-authored"
+    }
+  ]
+}
