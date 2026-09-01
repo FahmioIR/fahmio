@@ -165,3 +165,38 @@ html[data-theme="dark"] .text-emerald-800 { color: #6ee7b7 !important; }
 html[data-theme="dark"] .bg-rose-50 { background-color: #3b1720 !important; }
 html[data-theme="dark"] .text-rose-700,
 html[data-theme="dark"] .text-rose-800 { color: #fda4af !important; }
+
+/* Issue #128 — Final Product Experience */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+@media (max-width: 720px) {
+  .fahmio-global-theme-toggle {
+    inset-inline-end: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
