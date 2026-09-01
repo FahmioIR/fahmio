@@ -198,3 +198,45 @@ test("global theme persists across public and runtime routes", async ({ page }) 
 
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
+
+test("issue 128 keeps the public experience usable on narrow mobile viewports", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/");
+
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+  const mobileNavigation = page.getByRole("navigation", { name: "ناوبری موبایل" });
+  await expect(mobileNavigation).toBeVisible();
+  await expect(mobileNavigation.getByRole("link", { name: "برای دانش‌آموز", exact: true })).toBeVisible();
+  await expect(mobileNavigation.getByRole("link", { name: "برای معلم", exact: true })).toBeVisible();
+
+  const horizontalOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+  );
+  expect(horizontalOverflow).toBe(false);
+});
+
+test("issue 128 keeps product-foundation navigation and actions usable on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/curriculum");
+
+  const productNavigation = page.getByRole("navigation", { name: "ناوبری محصول" });
+  await expect(
+    productNavigation.getByRole("link", { name: "فهمیو چطور کار می‌کند", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "تغییر زبان به انگلیسی" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "ورود", exact: true })).toBeVisible();
+
+  const horizontalOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+  );
+  expect(horizontalOverflow).toBe(false);
+});
+
+test("issue 128 preserves keyboard focus visibility on public controls", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+
+  const focused = page.locator(":focus-visible");
+  await expect(focused).toBeVisible();
+});
