@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-SCIENCE-G1",
+  "artifact_type": "learning_graph_coverage",
+  "section_count": 14,
+  "skill_count": 27,
+  "covered_section_count": 14,
+  "coverage_ratio": 1.0,
+  "all_sections_covered": true,
+  "review_state": "draft",
+  "activation_allowed": false,
+  "sections": [
+    {
+      "section_id": "IR-SCIENCE-G1-LE-01",
+      "skill_count": 2
+    },
+    {
+      "section_id": "IR-SCIENCE-G1-LE-02",
+      "skill_count": 1
+    },
+    {
+      "section_id": "IR-SCIENCE-G1-LE-03",
+      "skill_count": 1
+    },
+    {
+      "section_id": "IR-SCIENCE-G1-LE-04",
+      "skill_count": 2
+    },
+    {
+      "section_id": "IR-SCIENCE-G1-LE-05",
+      "skill_count": 2
+    },
+    {
+      "section_id": "IR-SCIENCE-G1-LE-06",
+      "skill_count": 2
+    },
+    {
+      "section_id": "IR-SCIENCE-G1-LE-07",
+      "skill_count": 2
+    },
+    {
+      "section_id": "IR-SCIENCE-G1-LE-08",
+      "skill_count": 2
+    },
+    {
+      "section_id": "IR-SCIENCE-G1-LE-09",
+      "skill_count": 2
+    },
+    {
+      "section_id": "IR-SCIENCE-G1-LE-10",
+      "skill_count": 2
+    },
+    {
+      "section_id": "IR-SCIENCE-G1-LE-11",
+      "skill_count": 2
+    },
+    {
+      "section_id": "IR-SCIENCE-G1-LE-12",
+      "skill_count": 3
+    },
+    {
+      "section_id": "IR-SCIENCE-G1-LE-13",
+      "skill_count": 2
+    },
+    {
+      "section_id": "IR-SCIENCE-G1-LE-14",
+      "skill_count": 2
+    }
+  ]
+}
