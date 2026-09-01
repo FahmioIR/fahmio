@@ -1,0 +1,4883 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-SCIENCE-G1",
+  "artifact_type": "assessment_quality_gate",
+  "quality_gate_version": "0.1.0",
+  "source_item_bank": "data/curriculum/ir/science/g1/assessment-items.json",
+  "assessment_contract": "data/curriculum/ir/science/g1/assessment-contract.json",
+  "review_state": "draft",
+  "activation_allowed": false,
+  "acceptance_allowed": false,
+  "teacher_review_required": true,
+  "summary": {
+    "total_items": 54,
+    "passed_items": 54,
+    "failed_items": 0,
+    "diagnostic_skill_coverage": 27,
+    "practice_skill_coverage": 27,
+    "lesson_traceability": 14,
+    "all_items_pass": true
+  },
+  "items": [
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0001",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-OBS-001",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0001",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-OBS-001",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0002",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-INQ-002",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0002",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-INQ-002",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0003",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-SNS-003",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0003",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-SNS-003",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0004",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-HLT-004",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0004",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-HLT-004",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0005",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-ANM-005",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0005",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-ANM-005",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0006",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-ANM-006",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0006",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-ANM-006",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0007",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-PLT-007",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0007",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-PLT-007",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0008",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-PLT-008",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0008",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-PLT-008",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0009",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-WTR-009",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0009",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-WTR-009",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0010",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-WTR-010",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0010",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-WTR-010",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0011",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-RCK-011",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0011",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-RCK-011",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0012",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-RCK-012",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0012",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-RCK-012",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0013",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-ENG-013",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0013",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-ENG-013",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0014",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-ENG-014",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0014",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-ENG-014",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0015",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-SOL-015",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0015",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-SOL-015",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0016",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-SOL-016",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0016",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-SOL-016",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0017",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-AIR-017",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0017",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-AIR-017",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0018",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-AIR-018",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0018",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-AIR-018",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0019",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-TMP-019",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0019",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-TMP-019",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0020",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-TMP-020",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0020",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-TMP-020",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0021",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-MOV-021",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0021",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-MOV-021",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0022",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-MOV-022",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0022",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-MOV-022",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0023",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-MOV-023",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0023",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-MOV-023",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0024",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-MAG-024",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0024",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-MAG-024",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0025",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-MAG-025",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0025",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-MAG-025",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0026",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-TEC-026",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0026",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-TEC-026",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-DIAG-0027",
+      "item_type": "diagnostic",
+      "skill_id": "IR-SCIENCE-G1-TEC-027",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "misconception_references",
+          "passed": true,
+          "detail": "Diagnostic misconception references exist."
+        }
+      ]
+    },
+    {
+      "item_id": "IR-SCIENCE-G1-PRAC-0027",
+      "item_type": "practice",
+      "skill_id": "IR-SCIENCE-G1-TEC-027",
+      "status": "pass",
+      "check_count": 16,
+      "failed_check_count": 0,
+      "checks": [
+        {
+          "code": "id_format",
+          "passed": true,
+          "detail": "Item ID uses Grade 1 Science namespace."
+        },
+        {
+          "code": "skill_reference",
+          "passed": true,
+          "detail": "Referenced skill exists in learning graph."
+        },
+        {
+          "code": "lesson_reference",
+          "passed": true,
+          "detail": "All referenced lessons exist."
+        },
+        {
+          "code": "prompt_present",
+          "passed": true,
+          "detail": "Prompt is present and non-trivial."
+        },
+        {
+          "code": "prompt_length",
+          "passed": true,
+          "detail": "Prompt length is suitable for prototype Grade 1 review."
+        },
+        {
+          "code": "response_type",
+          "passed": true,
+          "detail": "Response type is allowed by assessment contract."
+        },
+        {
+          "code": "option_count",
+          "passed": true,
+          "detail": "Single-choice item has 2–4 options."
+        },
+        {
+          "code": "unique_option_ids",
+          "passed": true,
+          "detail": "Option IDs are unique."
+        },
+        {
+          "code": "unique_option_texts",
+          "passed": true,
+          "detail": "Option texts are unique."
+        },
+        {
+          "code": "nonempty_options",
+          "passed": true,
+          "detail": "All options contain text."
+        },
+        {
+          "code": "correct_answer_exists",
+          "passed": true,
+          "detail": "Deterministic correct option references an existing option."
+        },
+        {
+          "code": "deterministic_evaluation",
+          "passed": true,
+          "detail": "Evaluation is deterministic."
+        },
+        {
+          "code": "authorship",
+          "passed": true,
+          "detail": "Item is explicitly Fahmio-authored."
+        },
+        {
+          "code": "review_state",
+          "passed": true,
+          "detail": "Item remains draft."
+        },
+        {
+          "code": "activation_blocked",
+          "passed": true,
+          "detail": "Runtime activation remains blocked."
+        },
+        {
+          "code": "practice_objective",
+          "passed": true,
+          "detail": "Practice item has a learning objective."
+        }
+      ]
+    }
+  ]
+}
