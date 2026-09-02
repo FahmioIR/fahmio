@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-SCIENCE-G1",
+  "allowed_states": [
+    "teacher-reviewed",
+    "accepted"
+  ],
+  "forbidden_states": [
+    "source-aligned",
+    "draft",
+    "diagnostic_practice_draft"
+  ],
+  "default_activation": false,
+  "requires_audit_event": true,
+  "activation_policy": {
+    "mode": "fail-closed",
+    "automated_activation_allowed": false,
+    "production_activation_allowed": false,
+    "requirements": [
+      "qualified_teacher_review",
+      "accepted_review_decision",
+      "artifact_activation_allowed",
+      "audit_event"
+    ]
+  },
+  "artifacts": {
+    "learning_graph": "data/curriculum/ir/science/g1/learning-graph.json",
+    "misconceptions": "data/curriculum/ir/science/g1/misconceptions.json",
+    "assessment_items": "data/curriculum/ir/science/g1/assessment-items.json",
+    "assessment_quality_gate": "data/curriculum/ir/science/g1/assessment-quality-gate.json",
+    "teacher_review_package": "data/curriculum/ir/science/g1/teacher-review-package.json",
+    "review_decision_schema": "data/curriculum/ir/science/g1/review-decision-schema.json",
+    "review_revision_queue": "data/curriculum/ir/science/g1/review-revision-queue.json"
+  }
+}
