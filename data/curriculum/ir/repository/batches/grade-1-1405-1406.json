@@ -113,7 +113,16 @@
       "source_artifact_status": "uploaded_hash_locked",
       "official_source_url": "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C106.pdf",
       "official_source_url_status": "verified_exact_identity",
-      "curriculum_graph_status": "not_started"
+      "curriculum_graph_status": "prototype_learning_graph",
+      "source_structure_status": "structure_verified",
+      "source_record": "data/curriculum/ir/science/g1/official-source.json",
+      "structure_record": "data/curriculum/ir/science/g1/official-structure.json",
+      "graph_contract": "data/curriculum/ir/science/g1/graph-contract.json",
+      "learning_graph": "data/curriculum/ir/science/g1/learning-graph.json",
+      "coverage_report": "data/curriculum/ir/science/g1/learning-graph-coverage.json",
+      "runtime_gate": "data/curriculum/runtime/ir-science-g1-lifecycle-gate.json",
+      "runtime_state": "blocked_pending_qualified_review",
+      "activation_allowed": false
     }
   ]
 }

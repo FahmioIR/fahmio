@@ -106,10 +106,25 @@
           "curriculum_id": "IR-SCIENCE-G1",
           "subject_id": "science",
           "title_fa": "علوم تجربی",
-          "status": "source_artifact_received",
+          "status": "runtime_registered_fail_closed",
           "book_code": "106",
           "publication_year": "1405",
-          "source_sha256": "8EBED3CF04FF08CA31160697D0C36E02FB4A60707B5925FB3883945CC1F52438"
+          "source_sha256": "8EBED3CF04FF08CA31160697D0C36E02FB4A60707B5925FB3883945CC1F52438",
+          "data_path": "data/curriculum/ir/science/g1",
+          "source_record": "data/curriculum/ir/science/g1/official-source.json",
+          "structure_record": "data/curriculum/ir/science/g1/official-structure.json",
+          "graph_contract": "data/curriculum/ir/science/g1/graph-contract.json",
+          "learning_graph": "data/curriculum/ir/science/g1/learning-graph.json",
+          "coverage_report": "data/curriculum/ir/science/g1/learning-graph-coverage.json",
+          "misconceptions": "data/curriculum/ir/science/g1/misconceptions.json",
+          "assessment_items": "data/curriculum/ir/science/g1/assessment-items.json",
+          "assessment_quality_gate": "data/curriculum/ir/science/g1/assessment-quality-gate.json",
+          "teacher_review_package": "data/curriculum/ir/science/g1/teacher-review-package.json",
+          "review_decision_schema": "data/curriculum/ir/science/g1/review-decision-schema.json",
+          "review_revision_queue": "data/curriculum/ir/science/g1/review-revision-queue.json",
+          "runtime_gate": "data/curriculum/runtime/ir-science-g1-lifecycle-gate.json",
+          "runtime_state": "blocked_pending_qualified_review",
+          "activation_allowed": false
         }
       ]
     },
