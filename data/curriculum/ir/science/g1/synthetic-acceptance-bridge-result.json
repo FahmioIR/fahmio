@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-SCIENCE-G1",
+  "artifact_type": "synthetic_acceptance_bridge_result",
+  "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+  "bridge_mode": "isolated_synthetic_test",
+  "candidates_seen": 48,
+  "mechanics_exercised": true,
+  "acceptance_checks": {
+    "decision_approved": true,
+    "inventory_reference_valid": true,
+    "synthetic_qualification_fixture_present": true,
+    "synthetic_attestation_present": true,
+    "genuine_human_identity_present": false,
+    "genuine_qualification_evidence_present": false,
+    "genuine_human_attestation_present": false
+  },
+  "canonical_transition": {
+    "attempted": false,
+    "allowed": false,
+    "reason": "synthetic evidence is prohibited from canonical acceptance"
+  },
+  "synthetic_transition": {
+    "exercised": true,
+    "state": "synthetic-accepted-for-test-only",
+    "canonical_effect": "none"
+  },
+  "canonical_counts_after_run": {
+    "human_review_decisions": 0,
+    "accepted_items": 0
+  },
+  "runtime_after_run": {
+    "activation_allowed": false,
+    "production_activation_allowed": false
+  }
+}
