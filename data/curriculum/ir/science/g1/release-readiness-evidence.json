@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-SCIENCE-G1",
+  "artifact_type": "release_readiness_evidence",
+  "evidence_label": "AUTOMATED QA ONLY / NOT HUMAN ACCEPTANCE EVIDENCE",
+  "automated_qa": {
+    "status": "pass",
+    "artifact_integrity": "pass",
+    "source_structure_provenance": "pass",
+    "learning_graph_integrity": "pass",
+    "assessment_integrity": "pass",
+    "runtime_fail_closed": "pass",
+    "discovery_registration": "pass",
+    "math_g1_regression_guard": "pass",
+    "math_g8_regression_guard": "pass"
+  },
+  "counts": {
+    "lessons": 14,
+    "skills": 27,
+    "misconceptions": 12,
+    "assessment_items": 54,
+    "automated_quality_passed_items": 54,
+    "canonical_human_review_decisions": 0
+  },
+  "lifecycle": {
+    "genuine_qualified_human_review_complete": false,
+    "accepted_state": false,
+    "activation_allowed": false,
+    "production_activation_allowed": false,
+    "release_status": "engineering_ready_human_acceptance_blocked"
+  },
+  "unresolved_human_blockers": [
+    "genuine qualified Grade 1 teacher identity/reference not yet recorded",
+    "genuine qualification evidence reference not yet recorded",
+    "54/54 canonical teacher review decisions not yet completed by a qualified human",
+    "human attestation not yet recorded",
+    "accepted lifecycle state not yet established through genuine evidence"
+  ],
+  "validator_runs": [
+    {
+      "path": "scripts/curriculum/validate-ir-science-g1-runtime.cjs",
+      "status": "pass",
+      "exit_code": 0,
+      "stdout": "PASS: IR-SCIENCE-G1 runtime contract is fail-closed and artifact-bound.",
+      "stderr": ""
+    },
+    {
+      "path": "scripts/curriculum/validate-ir-science-g1-discovery.cjs",
+      "status": "pass",
+      "exit_code": 0,
+      "stdout": "PASS: IR-SCIENCE-G1 discovery registered and fail-closed.\nPASS: IR-MATH-G1 and IR-MATH-G8 discovery preserved.",
+      "stderr": ""
+    }
+  ],
+  "artifacts": {
+    "official_source": {
+      "path": "data/curriculum/ir/science/g1/official-source.json",
+      "sha256": "d8a8a43bacf62b4869b16bd67276e91672b17a06c2b4127767c309f1a0e66a22",
+      "parse_status": "pass"
+    },
+    "official_structure": {
+      "path": "data/curriculum/ir/science/g1/official-structure.json",
+      "sha256": "ff70067f079cb3c3455844923759021ef8553f0029e2e25fa6e8878c996d4f37",
+      "parse_status": "pass"
+    },
+    "graph_contract": {
+      "path": "data/curriculum/ir/science/g1/graph-contract.json",
+      "sha256": "d965910595db94c4f0da39e2de36efc5e0e4e17bf7d6848fe63bb62387db2fa4",
+      "parse_status": "pass"
+    },
+    "learning_graph": {
+      "path": "data/curriculum/ir/science/g1/learning-graph.json",
+      "sha256": "5c979676adcdb3c097ae4ea5d8c0a12e56dbfb29d1ee548f197a544057f7c69a",
+      "parse_status": "pass"
+    },
+    "learning_graph_coverage": {
+      "path": "data/curriculum/ir/science/g1/learning-graph-coverage.json",
+      "sha256": "39f8e220e13bec828a3820a6cd70908c888c3d5d02ad00738c692e7931b40f0f",
+      "parse_status": "pass"
+    },
+    "misconceptions": {
+      "path": "data/curriculum/ir/science/g1/misconceptions.json",
+      "sha256": "dc8b9d69f206f53aa14f026b015597122fb661d0e80efc674b8922502d97936d",
+      "parse_status": "pass"
+    },
+    "assessment_contract": {
+      "path": "data/curriculum/ir/science/g1/assessment-contract.json",
+      "sha256": "768f90ab20b850ffcb4b334c1de74f57ba4929a02237b2e9018eb397ad8b8b85",
+      "parse_status": "pass"
+    },
+    "assessment_coverage": {
+      "path": "data/curriculum/ir/science/g1/assessment-coverage.json",
+      "sha256": "abc4affaed873231cd57739004b172736c5e02933ce7ffea2fbda299ec83b234",
+      "parse_status": "pass"
+    },
+    "assessment_items": {
+      "path": "data/curriculum/ir/science/g1/assessment-items.json",
+      "sha256": "ca176375a199ee118d820c1d56d00e4e7fe93aeefade1afbe3e30056255fba79",
+      "parse_status": "pass"
+    },
+    "assessment_quality_gate": {
+      "path": "data/curriculum/ir/science/g1/assessment-quality-gate.json",
+      "sha256": "d53158d6541ffc7a61afe034a6893a81847af5d76aabc75c671a85dfad1e6267",
+      "parse_status": "pass"
+    },
+    "teacher_review_package": {
+      "path": "data/curriculum/ir/science/g1/teacher-review-package.json",
+      "sha256": "199068a2bdccb284a51651a15a6a780818ed0d4076743855bc146c276f7e45b3",
+      "parse_status": "pass"
+    },
+    "review_decision_schema": {
+      "path": "data/curriculum/ir/science/g1/review-decision-schema.json",
+      "sha256": "2da55efd0cdf894ebf9061c19a76d233f709f4ceba45e4b22b67e0c9d6065377",
+      "parse_status": "pass"
+    },
+    "review_revision_queue": {
+      "path": "data/curriculum/ir/science/g1/review-revision-queue.json",
+      "sha256": "c902919e5c393a03450b93853891ad83ce1bdbc632a6560a06085d167ada1dc5",
+      "parse_status": "pass"
+    },
+    "runtime_gate": {
+      "path": "data/curriculum/runtime/ir-science-g1-lifecycle-gate.json",
+      "sha256": "de4f4327d669392ca91ffe51e0c40b86d065e3d137f06d641dcae9506e9bb476",
+      "parse_status": "pass"
+    },
+    "catalog": {
+      "path": "data/curriculum/ir/repository/catalog.json",
+      "sha256": "fb7fd945c89dd7b9a79432ffda2f161892ef7beec865e3c789c1d8a45690abca",
+      "parse_status": "pass"
+    },
+    "grade1_batch": {
+      "path": "data/curriculum/ir/repository/batches/grade-1-1405-1406.json",
+      "sha256": "919f807077fb493f5d7fa2072fc1a65fca0f7ccccf164b5be4272048e2068d5f",
+      "parse_status": "pass"
+    }
+  },
+  "safety": {
+    "synthetic_or_automated_evidence_may_not_count_as_human_acceptance": true,
+    "real_learner_data_used": false,
+    "database_changed": false,
+    "vercel_changed": false,
+    "payment_changed": false,
+    "production_activated": false
+  }
+}
