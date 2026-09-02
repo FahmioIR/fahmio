@@ -10,6 +10,7 @@ import {
 import styles from "../product-foundation.module.css";
 import curriculumStyles from "./curriculum.module.css";
 import { curriculumPreviewData } from "./curriculum-preview-data";
+import { sciencePreviewData } from "./science-preview-data";
 import {
   ProductFooter,
   ProductHeader,
@@ -72,6 +73,7 @@ export default function CurriculumPage() {
   const fa = language === "fa";
 
   const preview = curriculumPreviewData;
+  const science = sciencePreviewData;
 
   return (
     <main className={styles.page} dir={fa ? "rtl" : "ltr"}>
@@ -397,6 +399,236 @@ export default function CurriculumPage() {
           </p>
         </section>
 
+        {/* C2.11 — Grade 1 Science product showcase */}
+        <section className={styles.section}>
+          <div className={curriculumStyles.batchHeader}>
+            <div>
+              <span className={curriculumStyles.batchKicker}>
+                {fa
+                  ? "C2.11 · خروجی قابل مشاهده محصول"
+                  : "C2.11 · Product-visible output"}
+              </span>
+
+              <h2>
+                {fa
+                  ? "علوم تجربی پایه اول در فهمیو"
+                  : "Grade 1 Science in Fahmio"}
+              </h2>
+
+              <p>
+                {fa
+                  ? "زیرساخت مهندسی علوم پایه اول اکنون از منبع رسمی تا ساختار درس، گراف مهارت، ارزیابی، کنترل کیفیت و Runtime محافظت‌شده ساخته شده است. این بخش وضعیت واقعی همان Artifactهای canonical را به‌صورت فقط‌خواندنی نمایش می‌دهد."
+                  : "Grade 1 Science engineering now spans official-source provenance, lesson structure, learning graph, assessment, quality gates and guarded runtime. This read-only surface exposes the real canonical engineering state."}
+              </p>
+            </div>
+
+            <span className={styles.statusPlanned}>
+              {fa
+                ? science.engineering.statusFa
+                : science.engineering.statusEn}
+            </span>
+          </div>
+
+          <div className={curriculumStyles.bookGrid}>
+            <article className={curriculumStyles.bookCard}>
+              <div className={curriculumStyles.bookTop}>
+                <span className={curriculumStyles.pdfBadge}>
+                  SCIENCE
+                </span>
+
+                <span className={curriculumStyles.bookCode}>
+                  {fa ? "کتاب رسمی ۱۰۶" : "Official book 106"}
+                </span>
+              </div>
+
+              <h3>
+                {fa ? science.titleFa : science.titleEn}
+              </h3>
+
+              <p>
+                {fa
+                  ? "ساختار رسمی کتاب به ۱۴ درس قفل شده و همهٔ داده‌های محصول به همان منبع رسمی و هش‌شده متصل‌اند."
+                  : "The official textbook structure is locked to 14 lessons, with product artifacts traceable to the verified source."}
+              </p>
+
+              <dl className={curriculumStyles.bookMeta}>
+                <div>
+                  <dt>{fa ? "درس" : "Lessons"}</dt>
+                  <dd>
+                    {fa
+                      ? toPersianDigits(science.lessons)
+                      : science.lessons}
+                  </dd>
+                </div>
+
+                <div>
+                  <dt>{fa ? "مهارت" : "Skills"}</dt>
+                  <dd>
+                    {fa
+                      ? toPersianDigits(science.skills)
+                      : science.skills}
+                  </dd>
+                </div>
+
+                <div>
+                  <dt>{fa ? "بدفهمی ثبت‌شده" : "Misconceptions"}</dt>
+                  <dd>
+                    {fa
+                      ? toPersianDigits(science.misconceptions)
+                      : science.misconceptions}
+                  </dd>
+                </div>
+
+                <div>
+                  <dt>{fa ? "ارزیابی" : "Assessment items"}</dt>
+                  <dd>
+                    {fa
+                      ? toPersianDigits(science.assessmentItems)
+                      : science.assessmentItems}
+                  </dd>
+                </div>
+              </dl>
+            </article>
+
+            <article className={curriculumStyles.bookCard}>
+              <div className={curriculumStyles.bookTop}>
+                <span className={curriculumStyles.pdfBadge}>
+                  QA
+                </span>
+
+                <span className={curriculumStyles.bookCode}>
+                  {fa ? "کنترل کیفیت" : "Quality gate"}
+                </span>
+              </div>
+
+              <h3>
+                {fa
+                  ? "۵۴ ارزیابی مهندسی‌شده"
+                  : "54 engineered assessment items"}
+              </h3>
+
+              <p>
+                {fa
+                  ? "برای هر ۲۷ مهارت، یک آیتم تشخیصی و یک تمرین ساخته شده و همهٔ ۵۴ آیتم از کنترل کیفیت خودکار عبور کرده‌اند."
+                  : "Each of the 27 skills has one diagnostic and one practice item, with all 54 passing automated engineering QA."}
+              </p>
+
+              <dl className={curriculumStyles.bookMeta}>
+                <div>
+                  <dt>{fa ? "تشخیصی" : "Diagnostic"}</dt>
+                  <dd>
+                    {fa
+                      ? toPersianDigits(science.diagnosticItems)
+                      : science.diagnosticItems}
+                  </dd>
+                </div>
+
+                <div>
+                  <dt>{fa ? "تمرین" : "Practice"}</dt>
+                  <dd>
+                    {fa
+                      ? toPersianDigits(science.practiceItems)
+                      : science.practiceItems}
+                  </dd>
+                </div>
+
+                <div>
+                  <dt>{fa ? "کنترل کیفیت" : "QA passed"}</dt>
+                  <dd>
+                    {fa
+                      ? toPersianDigits(
+                          science.engineering.qualityItemsPassed
+                        )
+                      : science.engineering.qualityItemsPassed}
+                  </dd>
+                </div>
+
+                <div>
+                  <dt>{fa ? "وضعیت فنی" : "Engineering state"}</dt>
+                  <dd>{fa ? "آماده" : "Ready"}</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article className={curriculumStyles.bookCard}>
+              <div className={curriculumStyles.bookTop}>
+                <span className={curriculumStyles.pdfBadge}>
+                  SAFE
+                </span>
+
+                <span className={curriculumStyles.bookCode}>
+                  {fa ? "Runtime محافظت‌شده" : "Guarded runtime"}
+                </span>
+              </div>
+
+              <h3>
+                {fa
+                  ? "آماده برای نمایش، نه فعال‌سازی خودکار"
+                  : "Visible now, not auto-activated"}
+              </h3>
+
+              <p>
+                {fa
+                  ? "فهمیو می‌تواند پیشرفت مهندسی این برنامهٔ درسی را نمایش دهد، اما ورود به Runtime واقعی دانش‌آموز تا ثبت بازبینی انسانی معتبر همچنان بسته است."
+                  : "Fahmio can expose the engineering progress, while real learner runtime remains blocked until genuine qualified-human review exists."}
+              </p>
+
+              <div className={curriculumStyles.bookActions}>
+                <span className={curriculumStyles.pdfPending}>
+                  {fa
+                    ? science.review.statusFa
+                    : science.review.statusEn}
+                </span>
+              </div>
+            </article>
+          </div>
+
+          <div className={styles.activeBook}>
+            <strong>
+              {fa
+                ? "۱۴ درس رسمی علوم پایه اول"
+                : "14 official Grade 1 Science lessons"}
+            </strong>
+
+            <div className={styles.gradeRow}>
+              {science.lessonsPreview.map((lesson, index) => (
+                <span
+                  className={styles.gradeChip}
+                  key={`${index}-${lesson}`}
+                >
+                  {fa
+                    ? `${toPersianDigits(index + 1)} · ${lesson}`
+                    : `${index + 1} · ${lesson}`}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.activeBook}>
+            <strong>
+              {fa
+                ? "نمونه‌ای از مهارت‌های گراف یادگیری"
+                : "Learning-graph skill sample"}
+            </strong>
+
+            <div className={styles.gradeRow}>
+              {science.skillPreview.map((skill) => (
+                <span
+                  className={styles.gradeChip}
+                  key={skill}
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <p className={styles.notice}>
+            {fa
+              ? "این صفحه نمایش واقعی پیشرفت مهندسی علوم پایه اول است، اما تأیید انسانی را شبیه‌سازی یا جعل نمی‌کند. وضعیت canonical هنوز Accepted نیست و فعال‌سازی Production برای مسیر دانش‌آموزی خاموش است."
+              : "This surface reflects real Grade 1 Science engineering progress without representing synthetic QA as human acceptance. Canonical accepted state remains false and learner production activation remains disabled."}
+          </p>
+        </section>
         <section className={styles.section}>
           <div className={styles.stageGrid}>
             {educationStages.map((stage) => (
