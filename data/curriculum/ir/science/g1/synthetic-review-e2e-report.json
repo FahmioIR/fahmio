@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-SCIENCE-G1",
+  "artifact_type": "synthetic_teacher_review_e2e_report",
+  "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+  "status": "pass",
+  "scope": {
+    "canonical_review_items": 54,
+    "synthetic_review_items": 54,
+    "approve_branch_exercised": 39,
+    "revise_branch_exercised": 9,
+    "reject_branch_exercised": 6
+  },
+  "replay": {
+    "revised_items_replayed": 9,
+    "post_replay_approved": 48,
+    "post_replay_rejected": 6
+  },
+  "synthetic_acceptance_bridge": {
+    "candidates": 48,
+    "mechanics_exercised": true,
+    "canonical_acceptance_allowed": false,
+    "canonical_acceptance_mutations": 0
+  },
+  "canonical_truth_after_run": {
+    "human_review_decisions": 0,
+    "accepted_state": false,
+    "activation_allowed": false,
+    "production_activation_allowed": false,
+    "canonical_revision_queue_items": 0
+  },
+  "negative_guards": [
+    {
+      "name": "synthetic_identity_cannot_be_human",
+      "pass": true
+    },
+    {
+      "name": "synthetic_attestation_cannot_count_as_human",
+      "pass": true
+    },
+    {
+      "name": "canonical_decisions_remain_empty",
+      "pass": true
+    },
+    {
+      "name": "canonical_revision_queue_remains_empty",
+      "pass": true
+    },
+    {
+      "name": "canonical_accepted_state_remains_false",
+      "pass": true
+    },
+    {
+      "name": "runtime_activation_remains_false",
+      "pass": true
+    },
+    {
+      "name": "production_activation_remains_false",
+      "pass": true
+    }
+  ],
+  "generated_artifacts": [
+    "data/curriculum/ir/science/g1/synthetic-review-submission.json",
+    "data/curriculum/ir/science/g1/synthetic-review-revision-queue.json",
+    "data/curriculum/ir/science/g1/synthetic-acceptance-bridge-result.json",
+    "data/curriculum/ir/science/g1/synthetic-review-e2e-report.json"
+  ],
+  "safety": {
+    "genuine_teacher_review_created": false,
+    "genuine_acceptance_created": false,
+    "learner_data_used": false,
+    "database_changed": false,
+    "vercel_changed": false,
+    "payment_changed": false,
+    "production_changed": false
+  }
+}

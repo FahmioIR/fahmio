@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-SCIENCE-G1",
+  "artifact_type": "synthetic_teacher_review_revision_queue",
+  "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+  "source_submission": "data/curriculum/ir/science/g1/synthetic-review-submission.json",
+  "canonical_queue_unchanged": true,
+  "queue": [
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "queue_id": "SYNTH-REV-0001",
+      "item_id": "IR-SCIENCE-G1-DIAG-0003",
+      "source_decision": "revise",
+      "queue_state": "synthetic-pending",
+      "may_update_canonical_item": false,
+      "may_activate": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "queue_id": "SYNTH-REV-0002",
+      "item_id": "IR-SCIENCE-G1-DIAG-0005",
+      "source_decision": "reject",
+      "queue_state": "synthetic-pending",
+      "may_update_canonical_item": false,
+      "may_activate": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "queue_id": "SYNTH-REV-0003",
+      "item_id": "IR-SCIENCE-G1-PRAC-0005",
+      "source_decision": "revise",
+      "queue_state": "synthetic-pending",
+      "may_update_canonical_item": false,
+      "may_activate": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "queue_id": "SYNTH-REV-0004",
+      "item_id": "IR-SCIENCE-G1-DIAG-0008",
+      "source_decision": "revise",
+      "queue_state": "synthetic-pending",
+      "may_update_canonical_item": false,
+      "may_activate": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "queue_id": "SYNTH-REV-0005",
+      "item_id": "IR-SCIENCE-G1-PRAC-0009",
+      "source_decision": "reject",
+      "queue_state": "synthetic-pending",
+      "may_update_canonical_item": false,
+      "may_activate": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "queue_id": "SYNTH-REV-0006",
+      "item_id": "IR-SCIENCE-G1-PRAC-0010",
+      "source_decision": "revise",
+      "queue_state": "synthetic-pending",
+      "may_update_canonical_item": false,
+      "may_activate": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "queue_id": "SYNTH-REV-0007",
+      "item_id": "IR-SCIENCE-G1-DIAG-0013",
+      "source_decision": "revise",
+      "queue_state": "synthetic-pending",
+      "may_update_canonical_item": false,
+      "may_activate": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "queue_id": "SYNTH-REV-0008",
+      "item_id": "IR-SCIENCE-G1-DIAG-0014",
+      "source_decision": "reject",
+      "queue_state": "synthetic-pending",
+      "may_update_canonical_item": false,
+      "may_activate": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "queue_id": "SYNTH-REV-0009",
+      "item_id": "IR-SCIENCE-G1-PRAC-0015",
+      "source_decision": "revise",
+      "queue_state": "synthetic-pending",
+      "may_update_canonical_item": false,
+      "may_activate": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "queue_id": "SYNTH-REV-0010",
+      "item_id": "IR-SCIENCE-G1-DIAG-0018",
+      "source_decision": "revise",
+      "queue_state": "synthetic-pending",
+      "may_update_canonical_item": false,
+      "may_activate": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "queue_id": "SYNTH-REV-0011",
+      "item_id": "IR-SCIENCE-G1-PRAC-0018",
+      "source_decision": "reject",
+      "queue_state": "synthetic-pending",
+      "may_update_canonical_item": false,
+      "may_activate": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "queue_id": "SYNTH-REV-0012",
+      "item_id": "IR-SCIENCE-G1-PRAC-0020",
+      "source_decision": "revise",
+      "queue_state": "synthetic-pending",
+      "may_update_canonical_item": false,
+      "may_activate": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "queue_id": "SYNTH-REV-0013",
+      "item_id": "IR-SCIENCE-G1-DIAG-0023",
+      "source_decision": "reject",
+      "queue_state": "synthetic-pending",
+      "may_update_canonical_item": false,
+      "may_activate": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "queue_id": "SYNTH-REV-0014",
+      "item_id": "IR-SCIENCE-G1-PRAC-0025",
+      "source_decision": "revise",
+      "queue_state": "synthetic-pending",
+      "may_update_canonical_item": false,
+      "may_activate": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "queue_id": "SYNTH-REV-0015",
+      "item_id": "IR-SCIENCE-G1-PRAC-0027",
+      "source_decision": "reject",
+      "queue_state": "synthetic-pending",
+      "may_update_canonical_item": false,
+      "may_activate": false
+    }
+  ],
+  "summary": {
+    "queued_items": 15,
+    "revise_items": 9,
+    "reject_items": 6,
+    "canonical_queue_items": 0,
+    "activation_allowed": false,
+    "acceptance_allowed": false
+  }
+}

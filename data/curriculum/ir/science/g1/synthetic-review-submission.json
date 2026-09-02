@@ -1,0 +1,1103 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-SCIENCE-G1",
+  "artifact_type": "synthetic_teacher_review_submission",
+  "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+  "mode": "synthetic_e2e_only",
+  "source_schema": "data/curriculum/ir/science/g1/review-decision-schema.json",
+  "reviewer_policy": {
+    "genuine_human_reviewer": false,
+    "qualification_is_fixture": true,
+    "human_attestation_present": false,
+    "may_count_as_human_acceptance": false
+  },
+  "summary": {
+    "total_items": 54,
+    "approve_count": 39,
+    "revise_count": 9,
+    "reject_count": 6
+  },
+  "records": [
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0001",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:01:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0001",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:02:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0002",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:03:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0002",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:04:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0003",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "revise",
+      "reviewed_at": "2026-09-02T00:05:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": "نمونه مصنوعی برای آزمون مسیر اصلاح.",
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0003",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:06:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0004",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:07:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0004",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:08:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0005",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "reject",
+      "reviewed_at": "2026-09-02T00:09:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": "نمونه مصنوعی برای آزمون مسیر رد.",
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0005",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "revise",
+      "reviewed_at": "2026-09-02T00:10:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": "نمونه مصنوعی برای آزمون مسیر اصلاح.",
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0006",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:11:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0006",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:12:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0007",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:13:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0007",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:14:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0008",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "revise",
+      "reviewed_at": "2026-09-02T00:15:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": "نمونه مصنوعی برای آزمون مسیر اصلاح.",
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0008",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:16:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0009",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:17:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0009",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "reject",
+      "reviewed_at": "2026-09-02T00:18:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": "نمونه مصنوعی برای آزمون مسیر رد.",
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0010",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:19:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0010",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "revise",
+      "reviewed_at": "2026-09-02T00:20:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": "نمونه مصنوعی برای آزمون مسیر اصلاح.",
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0011",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:21:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0011",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:22:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0012",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:23:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0012",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:24:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0013",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "revise",
+      "reviewed_at": "2026-09-02T00:25:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": "نمونه مصنوعی برای آزمون مسیر اصلاح.",
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0013",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:26:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0014",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "reject",
+      "reviewed_at": "2026-09-02T00:27:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": "نمونه مصنوعی برای آزمون مسیر رد.",
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0014",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:28:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0015",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:29:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0015",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "revise",
+      "reviewed_at": "2026-09-02T00:30:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": "نمونه مصنوعی برای آزمون مسیر اصلاح.",
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0016",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:31:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0016",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:32:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0017",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:33:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0017",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:34:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0018",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "revise",
+      "reviewed_at": "2026-09-02T00:35:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": "نمونه مصنوعی برای آزمون مسیر اصلاح.",
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0018",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "reject",
+      "reviewed_at": "2026-09-02T00:36:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": "نمونه مصنوعی برای آزمون مسیر رد.",
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0019",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:37:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0019",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:38:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0020",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:39:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0020",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "revise",
+      "reviewed_at": "2026-09-02T00:40:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": "نمونه مصنوعی برای آزمون مسیر اصلاح.",
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0021",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:41:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0021",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:42:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0022",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:43:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0022",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:44:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0023",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "reject",
+      "reviewed_at": "2026-09-02T00:45:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": "نمونه مصنوعی برای آزمون مسیر رد.",
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0023",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:46:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0024",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:47:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0024",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:48:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0025",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:49:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0025",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "revise",
+      "reviewed_at": "2026-09-02T00:50:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": "نمونه مصنوعی برای آزمون مسیر اصلاح.",
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0026",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:51:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0026",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:52:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-DIAG-0027",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "approve",
+      "reviewed_at": "2026-09-02T00:53:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": null,
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    },
+    {
+      "evidence_label": "SYNTHETIC / NON-HUMAN / NOT ACCEPTANCE EVIDENCE",
+      "item_id": "IR-SCIENCE-G1-PRAC-0027",
+      "synthetic_reviewer": {
+        "identity": "synthetic-fixture-grade1-science-reviewer",
+        "role": "synthetic-qualified-teacher-fixture",
+        "is_real_person": false,
+        "qualification_evidence": "SYNTHETIC-FIXTURE-ONLY"
+      },
+      "decision": "reject",
+      "reviewed_at": "2026-09-02T00:54:00Z",
+      "overall_rationale_fa": "این تصمیم صرفاً برای آزمون فنی مسیر بازبینی تولید شده و شاهد انسانی واقعی نیست.",
+      "revision_reason_fa": null,
+      "rejection_reason_fa": "نمونه مصنوعی برای آزمون مسیر رد.",
+      "human_attestation": false,
+      "synthetic_attestation": true,
+      "genuine_human_review": false,
+      "acceptance_evidence": false,
+      "production_usable": false
+    }
+  ],
+  "synthetic_digest": "e26b9f70074b9b5b5f603fbf54e1c95475cebfdedf50c9c2066a30a84a3220c0"
+}
