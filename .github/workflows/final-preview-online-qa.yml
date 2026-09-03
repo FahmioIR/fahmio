@@ -1,0 +1,62 @@
+name: final-preview-online-qa
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  online-preview-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check Cloudflare preview routes and content
+        shell: bash
+        env:
+          BASE: https://final-6412471.fahmio-preview.pages.dev
+        run: |
+          set -euo pipefail
+
+          routes=(
+            "/"
+            "/student"
+            "/learn"
+            "/practice"
+            "/tutor"
+            "/curriculum"
+            "/for-students"
+            "/for-teachers"
+            "/capabilities"
+            "/how-it-works"
+            "/learning-trust"
+            "/knowledge"
+          )
+
+          for route in "${routes[@]}"; do
+            echo "Checking ${route}"
+            curl --fail --silent --show-error --location \
+              --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 30 \
+              "${BASE}${route}" -o /tmp/page.html
+            test "$(wc -c < /tmp/page.html)" -gt 500
+          done
+
+          curl --fail --silent --show-error --location \
+            --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 30 \
+            "${BASE}/student" -o /tmp/student.html
+
+          grep -Fq "مسیر یادگیری دانش‌آموز" /tmp/student.html
+          grep -Fq "ریاضی پایه هشتم" /tmp/student.html
+          grep -Fq "ریاضی پایه اول" /tmp/student.html
+          grep -Fq "علوم تجربی پایه اول" /tmp/student.html
+          grep -Fq "۲۷" /tmp/student.html
+          grep -Fq "۵۴" /tmp/student.html
+
+          if ! grep -Eq "تأیید انسانی|بازبینی انسانی" /tmp/student.html; then
+            echo "Human-review guard text was not found" >&2
+            exit 1
+          fi
+
+          echo "All Cloudflare preview online QA checks passed."
