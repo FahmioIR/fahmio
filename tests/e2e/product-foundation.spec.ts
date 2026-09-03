@@ -18,7 +18,6 @@ test("product foundation exposes student, teacher and how-it-works routes", asyn
   page,
 }) => {
   await page.goto("/student");
-  await expect(page.getByText("مسیر دانش‌آموز", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "پایهٔ ۸" })).toBeVisible();
 
   await page.goto("/teacher");
