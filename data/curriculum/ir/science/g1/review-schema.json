@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-SCIENCE-G1",
+  "submission_type": "qualified-human-review",
+  "required_top_level_fields": [
+    "submission_id",
+    "inventory_digest",
+    "reviewer",
+    "decisions",
+    "human_attestation",
+    "submitted_at"
+  ],
+  "reviewer_required_fields": [
+    "reference",
+    "qualification_evidence_reference",
+    "qualification_scope"
+  ],
+  "qualification_scope_required_value": "grade1-primary-science",
+  "decision_required_fields": [
+    "record_type",
+    "record_id",
+    "record_version",
+    "decision",
+    "rationale",
+    "checklist"
+  ],
+  "record_types": ["skill", "item", "misconception"],
+  "decisions": ["accept", "revise", "reject"],
+  "checklist_fields": [
+    "age_appropriate",
+    "scientifically_correct",
+    "clear_farsi",
+    "curriculum_aligned",
+    "misconception_validity",
+    "learning_usefulness",
+    "accessible_for_grade1"
+  ],
+  "rationale_policy": {
+    "required_for": ["revise", "reject"],
+    "accept_may_use_short_rationale": true
+  },
+  "suggested_revision_required_for": ["revise"],
+  "human_attestation_required_value": "I personally completed this review as a qualified human teacher; no AI or automation made these decisions for me.",
+  "forbidden_markers": [
+    "SYNTHETIC",
+    "NON-HUMAN",
+    "DEMO-ACCEPTANCE",
+    "AUTO-ACCEPT"
+  ],
+  "privacy": {
+    "raw_identity_documents_in_repository": false,
+    "raw_qualification_documents_in_repository": false,
+    "references_or_hashes_only": true
+  }
+}
