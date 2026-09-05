@@ -1,0 +1,61 @@
+name: grade1-official-source-verify
+
+on:
+  workflow_dispatch:
+    inputs:
+      book_code:
+        description: Grade 1 official book code to verify
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - "101"
+          - "103"
+          - "104"
+  push:
+    branches:
+      - main
+    paths:
+      - scripts/curriculum/verify_grade1_official_sources.py
+      - data/curriculum/ir/repository/batches/grade-1-1405-1406.json
+      - .github/workflows/grade1-official-source-verify.yml
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PDF metadata tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils
+
+      - name: Verify official Grade 1 source artifacts
+        env:
+          BOOK_CODE: ${{ github.event.inputs.book_code || 'all' }}
+        run: |
+          mkdir -p artifacts
+          python scripts/curriculum/verify_grade1_official_sources.py \
+            --book-code "$BOOK_CODE" \
+            --output artifacts/grade1-official-source-verification.json
+
+      - name: Upload metadata-only verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade1-official-source-verification
+          path: artifacts/grade1-official-source-verification.json
+          if-no-files-found: error
+          retention-days: 14
