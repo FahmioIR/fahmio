@@ -55,7 +55,7 @@ def download_exact_source(book: dict, destination: Path) -> str:
     url = registered_source_url(book["official_source_url"])
     request = urllib.request.Request(
         url,
-        headers={"User-Agent": "Fahmio-Curriculum-Structure-Evidence/1.0"},
+        headers={"User-Agent": "Fahmio-Curriculum-Structure-Evidence/1.1"},
     )
     with urllib.request.urlopen(request, timeout=90) as response, destination.open("wb") as output:
         final_url = response.geturl()
@@ -155,6 +155,45 @@ def toc_candidates(pages: list[str]) -> list[dict]:
                     "label": label,
                     "toc_printed_page": printed_page,
                     "toc_evidence_pdf_page": pdf_page_index,
+                    "evidence_method": "toc_line",
+                }
+            )
+    return found
+
+
+def heading_candidates(pages: list[str]) -> list[dict]:
+    """Fallback evidence when the PDF has no machine-readable dotted TOC rows.
+
+    This intentionally emits only short heading-like labels and PDF page numbers.
+    It does not treat them as official structure and does not persist surrounding
+    textbook text.
+    """
+    found: list[dict] = []
+    seen: set[tuple[str, int]] = set()
+    for pdf_page_index, page_text in enumerate(pages, start=1):
+        for raw_line in page_text.splitlines():
+            line = re.sub(r"\s+", " ", raw_line).strip()
+            if not line or len(line) > 90:
+                continue
+            label = clean_label(line)
+            if not HEADING_PREFIX.match(label):
+                continue
+            if not is_safe_candidate(label):
+                continue
+            key = (normalize(label), pdf_page_index)
+            if key in seen:
+                continue
+            seen.add(key)
+            found.append(
+                {
+                    "label": label,
+                    "toc_printed_page": None,
+                    "toc_evidence_pdf_page": None,
+                    "candidate_pdf_page_start": pdf_page_index,
+                    "candidate_pdf_page_end": None,
+                    "match_count": 1,
+                    "confidence": "review_required",
+                    "evidence_method": "heading_prefix_fallback",
                 }
             )
     return found
@@ -187,21 +226,11 @@ def locate_candidates(candidates: list[dict], pages: list[str]) -> list[dict]:
         key=lambda item: item["candidate_pdf_page_start"],
     )
     for index, item in enumerate(ordered):
-        next_start = (
-            ordered[index + 1]["candidate_pdf_page_start"]
-            if index + 1 < len(ordered)
-            else None
-        )
+        next_start = ordered[index + 1]["candidate_pdf_page_start"] if index + 1 < len(ordered) else None
         item["candidate_pdf_page_end"] = next_start - 1 if next_start else None
 
-    by_key = {
-        (item["label"], item["toc_printed_page"]): item
-        for item in ordered
-    }
-    result: list[dict] = []
-    for item in located:
-        result.append(by_key.get((item["label"], item["toc_printed_page"]), item))
-    return result
+    by_key = {(item["label"], item["toc_printed_page"]): item for item in ordered}
+    return [by_key.get((item["label"], item["toc_printed_page"]), item) for item in located]
 
 
 def extract_book(book: dict, temp_dir: Path) -> dict:
@@ -215,7 +244,18 @@ def extract_book(book: dict, temp_dir: Path) -> dict:
             raise RuntimeError(
                 f"pdftotext page split mismatch: extracted={len(pages)} expected={identity['actual']['pdf_page_count']}"
             )
-        candidates = locate_candidates(toc_candidates(pages), pages)
+
+        toc = toc_candidates(pages)
+        if toc:
+            candidates = locate_candidates(toc, pages)
+            extraction_strategy = "toc_line"
+        else:
+            candidates = heading_candidates(pages)
+            extraction_strategy = "heading_prefix_fallback"
+
+        nonempty_pages = sum(1 for page in pages if page.strip())
+        persian_pages = sum(1 for page in pages if PERSIAN_LETTER.search(page))
+
         return {
             "book_code": code,
             "subject_id": book["subject_id"],
@@ -223,6 +263,13 @@ def extract_book(book: dict, temp_dir: Path) -> dict:
             "source_host": urlparse(final_url).hostname,
             "identity": identity,
             "evidence_scope": "short_structure_labels_and_page_references_only",
+            "extraction_diagnostics": {
+                "strategy": extraction_strategy,
+                "nonempty_text_pages": nonempty_pages,
+                "pages_with_persian_text": persian_pages,
+                "toc_candidate_count": len(toc),
+                "fallback_candidate_count": len(candidates) if not toc else 0,
+            },
             "candidate_count": len(candidates),
             "candidate_sections": candidates,
             "review_state": "pending_manual_structure_review",
@@ -257,13 +304,15 @@ def main() -> int:
         for book in selected:
             result = extract_book(book, temp_dir)
             results.append(result)
+            diagnostics = result["extraction_diagnostics"]
             print(
                 f"C{result['book_code']}: candidates={result['candidate_count']} "
-                f"review={result['review_state']}"
+                f"strategy={diagnostics['strategy']} text_pages={diagnostics['nonempty_text_pages']} "
+                f"persian_pages={diagnostics['pages_with_persian_text']} review={result['review_state']}"
             )
 
     report = {
-        "schema_version": "1.0.0",
+        "schema_version": "1.1.0",
         "batch_id": registry["batch_id"],
         "artifact_type": "grade1_structure_evidence",
         "source_identity_required": True,
