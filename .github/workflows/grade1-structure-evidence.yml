@@ -16,6 +16,7 @@ on:
   pull_request:
     paths:
       - 'scripts/curriculum/extract_grade1_structure_evidence.py'
+      - 'scripts/curriculum/extract_grade1_structure_evidence_v2.py'
       - '.github/workflows/grade1-structure-evidence.yml'
       - 'data/curriculum/ir/repository/batches/grade-1-1405-1406.json'
       - 'data/curriculum/ir/quran/g1/**'
@@ -26,6 +27,7 @@ on:
       - main
     paths:
       - 'scripts/curriculum/extract_grade1_structure_evidence.py'
+      - 'scripts/curriculum/extract_grade1_structure_evidence_v2.py'
       - '.github/workflows/grade1-structure-evidence.yml'
       - 'data/curriculum/ir/repository/batches/grade-1-1405-1406.json'
       - 'data/curriculum/ir/quran/g1/**'
@@ -59,7 +61,7 @@ jobs:
       - name: Extract metadata-only Grade 1 structure evidence
         run: |
           mkdir -p artifacts
-          python scripts/curriculum/extract_grade1_structure_evidence.py \
+          python scripts/curriculum/extract_grade1_structure_evidence_v2.py \
             --book-code "$BOOK_CODE" \
             --output artifacts/grade1-structure-evidence.json
 
@@ -81,6 +83,7 @@ jobs:
               assert item['page_images_stored'] is False
               for section in item['candidate_sections']:
                   assert len(section['label']) <= 80
+                  assert section['confidence'] in {'high', 'review_required'}
           PY
 
       - name: Upload structure evidence only
