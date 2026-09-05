@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-PERSIAN-WRITING-G1",
+  "source_book_code": "104",
+  "status": "blocked_pending_exact_artifact_inspection",
+  "requirements": [
+    "exact_hash_locked_C104_artifact_available",
+    "official_structure_boundaries_verified",
+    "section_and_page_references_recorded"
+  ],
+  "graph_authoring_allowed": false,
+  "assessment_authoring_allowed": false,
+  "activation_allowed": false,
+  "fail_closed": true
+}
