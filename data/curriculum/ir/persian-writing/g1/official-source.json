@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-PERSIAN-WRITING-G1",
+  "authority": "Iran Ministry of Education - Organization for Educational Research and Planning",
+  "authority_portal": "chap.sch.ir",
+  "subject": "persian-writing",
+  "grade": 1,
+  "locale": "fa-IR",
+  "source_status": "batch_registry_identity_verified",
+  "official_source_url": "http://chap.sch.ir/sites/default/files/lbooks/1405-1406/8/C104.pdf",
+  "artifact_file_name": "C104.pdf",
+  "artifact_sha256": "C2DDBD642FAFEFD6C86803FB23F6217042895BFF757EB6A08D0284A060499631",
+  "artifact_byte_length": 6472457,
+  "artifact_pdf_page_count": 144,
+  "observed_title": "نگارش فارسی",
+  "observed_book_code": "104",
+  "observed_publication_year": "1405",
+  "observed_print_edition_label_fa": "چاپ شانزدهم ۱۴۰۵",
+  "observed_isbn": "978-964-05-1985-1",
+  "structure_verification": {"status": "blocked_pending_exact_artifact_inspection"},
+  "copyright_policy": "Do not commit or redistribute textbook PDF, page images or full textbook text."
+}
