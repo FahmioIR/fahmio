@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-PERSIAN-G1",
+  "book_code": "103",
+  "source_artifact_sha256": "5EAD7C66862389D2E2D6DA7D0E8729D615F3465CE0533ED3B2CB31B42DD524AA",
+  "evidence_workflow_run_id": 33961813352,
+  "evidence_artifact_digest": "sha256:f0b15485e0e5448cec74d1b8917b9b12fac674c82772f09ac9b704a61760f027",
+  "status": "unresolved_toc_layout_interleaving",
+  "verified_facts": [
+    "exact source identity passed SHA-256, byte-length and page-count verification",
+    "machine-readable Persian text exists across the source PDF",
+    "front-matter evidence contains explicit lesson, section and page-number material"
+  ],
+  "unresolved": [
+    "the extracted RTL table-of-contents columns are interleaved by pdftotext",
+    "some lesson labels and printed page numbers cannot yet be paired deterministically without inference"
+  ],
+  "promotion_allowed": false,
+  "graph_authoring_allowed": false,
+  "assessment_authoring_allowed": false,
+  "activation_allowed": false,
+  "next_action": "refine exact-source TOC column parser and promote only deterministic lesson/page pairs",
+  "fail_closed": true
+}
