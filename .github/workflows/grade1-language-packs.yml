@@ -1,0 +1,33 @@
+name: grade1-language-packs
+
+on:
+  pull_request:
+    paths:
+      - 'data/curriculum/ir/quran/g1/**'
+      - 'data/curriculum/ir/persian/g1/**'
+      - 'data/curriculum/ir/persian-writing/g1/**'
+      - 'data/curriculum/ir/grade1-engineering-readiness.json'
+      - 'scripts/curriculum/validate_grade1_language_packs.py'
+      - '.github/workflows/grade1-language-packs.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'data/curriculum/ir/quran/g1/**'
+      - 'data/curriculum/ir/persian/g1/**'
+      - 'data/curriculum/ir/persian-writing/g1/**'
+      - 'data/curriculum/ir/grade1-engineering-readiness.json'
+      - 'scripts/curriculum/validate_grade1_language_packs.py'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate Grade 1 language engineering packs
+        run: python scripts/curriculum/validate_grade1_language_packs.py
