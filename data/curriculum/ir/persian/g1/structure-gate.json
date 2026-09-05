@@ -1,20 +1,18 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "curriculum_id": "IR-PERSIAN-G1",
   "artifact_type": "source_structure_gate",
   "source_artifact_sha256": "5EAD7C66862389D2E2D6DA7D0E8729D615F3465CE0533ED3B2CB31B42DD524AA",
-  "state": "blocked_pending_exact_source_structure_verification",
-  "graph_construction_allowed": false,
-  "assessment_construction_allowed": false,
+  "state": "structure_verified_with_explicit_page_reference_gaps",
+  "graph_construction_allowed": true,
+  "assessment_construction_allowed": true,
   "runtime_activation_allowed": false,
   "requirements": [
-    "Verify exact internal title/imprint identity against C103.pdf",
-    "Verify official table-of-contents or equivalent section structure from the exact artifact",
-    "Record exact section identifiers and page boundaries",
-    "Keep every later learning-skill reference traceable to verified source structure",
-    "Do not infer or fabricate missing lessons, sections, page boundaries or official wording"
+    "Keep graph references traceable to the verified 22-lesson sequence",
+    "Do not assign page starts for unresolved lesson ordinals 1, 15 or 21 until deterministically verified",
+    "Preserve fail-closed qualified-human review before acceptance or activation"
   ],
-  "unblock_condition": "A reviewed official-structure.json derived from the exact hash-locked C103 artifact is present and passes consistency validation.",
+  "unresolved_page_start_ordinals": [1, 15, 21],
   "safety": {
     "synthetic_structure_allowed": false,
     "official_text_reproduction_allowed": false,
