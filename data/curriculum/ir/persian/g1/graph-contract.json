@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-PERSIAN-G1",
+  "contract_version": "0.1.0",
+  "milestone_state": "blocked_until_verified_structure",
+  "official_source": "data/curriculum/ir/persian/g1/official-source.json",
+  "structure_gate": "data/curriculum/ir/persian/g1/structure-gate.json",
+  "identifier_policy": {
+    "skill_id_pattern": "^IR-PERSIAN-G1-[A-Z0-9-]+$",
+    "section_id_pattern": "^IR-PERSIAN-G1-SEC-[0-9]{2,3}$"
+  },
+  "graph_requirements": {
+    "atomic_skills_required": true,
+    "source_traceability_required": true,
+    "prerequisite_dag_required": true,
+    "orphan_skills_allowed": false,
+    "cycle_allowed": false,
+    "mastery_evidence_required": true,
+    "misconception_layer_required": true
+  },
+  "source_rules": {
+    "verified_structure_required_before_skill_authoring": true,
+    "verified_page_boundaries_required": true,
+    "unsupported_official_claims_allowed": false,
+    "textbook_prose_copying_allowed": false,
+    "textbook_exercise_copying_allowed": false,
+    "page_image_redistribution_allowed": false
+  },
+  "review_workflow": {
+    "human_review_required_before_acceptance": true,
+    "automatic_acceptance_allowed": false,
+    "runtime_activation_allowed": false
+  }
+}

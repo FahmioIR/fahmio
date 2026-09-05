@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-PERSIAN-G1",
+  "artifact_type": "source_structure_gate",
+  "source_artifact_sha256": "5EAD7C66862389D2E2D6DA7D0E8729D615F3465CE0533ED3B2CB31B42DD524AA",
+  "state": "blocked_pending_exact_source_structure_verification",
+  "graph_construction_allowed": false,
+  "assessment_construction_allowed": false,
+  "runtime_activation_allowed": false,
+  "requirements": [
+    "Verify exact internal title/imprint identity against C103.pdf",
+    "Verify official table-of-contents or equivalent section structure from the exact artifact",
+    "Record exact section identifiers and page boundaries",
+    "Keep every later learning-skill reference traceable to verified source structure",
+    "Do not infer or fabricate missing lessons, sections, page boundaries or official wording"
+  ],
+  "unblock_condition": "A reviewed official-structure.json derived from the exact hash-locked C103 artifact is present and passes consistency validation.",
+  "safety": {
+    "synthetic_structure_allowed": false,
+    "official_text_reproduction_allowed": false,
+    "official_page_image_redistribution_allowed": false,
+    "automatic_acceptance_allowed": false
+  }
+}

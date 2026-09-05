@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-PERSIAN-G1",
+  "state": "blocked_pending_verified_structure_and_qualified_review",
+  "activation_allowed": false,
+  "runtime_use_allowed": false,
+  "ai_teacher_use_allowed": false,
+  "production_use_allowed": false,
+  "blockers": [
+    "exact official C103 structure not yet verified",
+    "learning graph not yet authored from verified structure",
+    "assessment package not yet authored and validated",
+    "genuine qualified-human review not yet completed"
+  ],
+  "unblock_policy": "All engineering artifacts must pass validation and genuine qualified-human review must be recorded before any activation state can change."
+}
