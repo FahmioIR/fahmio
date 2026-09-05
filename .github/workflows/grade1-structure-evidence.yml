@@ -1,0 +1,92 @@
+name: grade1-structure-evidence
+
+on:
+  workflow_dispatch:
+    inputs:
+      book_code:
+        description: Grade 1 official book code to inspect
+        required: false
+        default: all
+        type: choice
+        options:
+          - all
+          - '101'
+          - '103'
+          - '104'
+  pull_request:
+    paths:
+      - 'scripts/curriculum/extract_grade1_structure_evidence.py'
+      - '.github/workflows/grade1-structure-evidence.yml'
+      - 'data/curriculum/ir/repository/batches/grade-1-1405-1406.json'
+      - 'data/curriculum/ir/quran/g1/**'
+      - 'data/curriculum/ir/persian/g1/**'
+      - 'data/curriculum/ir/persian-writing/g1/**'
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/curriculum/extract_grade1_structure_evidence.py'
+      - '.github/workflows/grade1-structure-evidence.yml'
+      - 'data/curriculum/ir/repository/batches/grade-1-1405-1406.json'
+      - 'data/curriculum/ir/quran/g1/**'
+      - 'data/curriculum/ir/persian/g1/**'
+      - 'data/curriculum/ir/persian-writing/g1/**'
+
+permissions:
+  contents: read
+
+jobs:
+  extract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BOOK_CODE: ${{ github.event_name == 'workflow_dispatch' && inputs.book_code || 'all' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install PDF tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils
+
+      - name: Extract metadata-only Grade 1 structure evidence
+        run: |
+          mkdir -p artifacts
+          python scripts/curriculum/extract_grade1_structure_evidence.py \
+            --book-code "$BOOK_CODE" \
+            --output artifacts/grade1-structure-evidence.json
+
+      - name: Guard artifact against textbook-body persistence
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path('artifacts/grade1-structure-evidence.json')
+          report = json.loads(path.read_text(encoding='utf-8'))
+          assert report['automatic_acceptance_allowed'] is False
+          assert report['textbook_body_stored'] is False
+          assert report['page_images_stored'] is False
+          for item in report['results']:
+              assert item['review_state'] == 'pending_manual_structure_review'
+              assert item['official_structure_created'] is False
+              assert item['textbook_body_stored'] is False
+              assert item['page_images_stored'] is False
+              for section in item['candidate_sections']:
+                  assert len(section['label']) <= 80
+          PY
+
+      - name: Upload structure evidence only
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade1-structure-evidence
+          path: artifacts/grade1-structure-evidence.json
+          if-no-files-found: error
+          retention-days: 14
