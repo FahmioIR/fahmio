@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-QURAN-G1",
+  "book_code": "101",
+  "source_artifact_sha256": "B1E0F3E6A0432FC4A19F4BD25E08563EC036DE6FDA7089769533B2C28207854E",
+  "verification_status": "verified_from_exact_hash_locked_toc_evidence",
+  "verification_method": "metadata_only_github_runner_structure_evidence",
+  "evidence_workflow_run_id": 33961813352,
+  "evidence_artifact_digest": "sha256:f0b15485e0e5448cec74d1b8917b9b12fac674c82772f09ac9b704a61760f027",
+  "official_structure_type": "lesson_sequence",
+  "section_count": 8,
+  "page_boundary_policy": "Only printed start pages explicitly present in the exact-source evidence are promoted; end pages remain null rather than inferred.",
+  "sections": [
+    {"id":"IR-QURAN-G1-LE-01","ordinal":1,"official_title":"درس اوّل: به نام خدا، بسم","printed_start_page":14,"printed_end_page":null,"verification_status":"verified_from_exact_source_toc_evidence"},
+    {"id":"IR-QURAN-G1-LE-02","ordinal":2,"official_title":"درس دوم: نعمت های خدا","printed_start_page":22,"printed_end_page":null,"verification_status":"verified_from_exact_source_toc_evidence"},
+    {"id":"IR-QURAN-G1-LE-03","ordinal":3,"official_title":"درس سوم: خانه ی ما","printed_start_page":30,"printed_end_page":null,"verification_status":"verified_from_exact_source_toc_evidence"},
+    {"id":"IR-QURAN-G1-LE-04","ordinal":4,"official_title":"درس چهارم: قرآن بخوانیم","printed_start_page":38,"printed_end_page":null,"verification_status":"verified_from_exact_source_toc_evidence"},
+    {"id":"IR-QURAN-G1-LE-05","ordinal":5,"official_title":"درس پنجم: کودک مسلمان","printed_start_page":50,"printed_end_page":null,"verification_status":"verified_from_exact_source_toc_evidence"},
+    {"id":"IR-QURAN-G1-LE-06","ordinal":6,"official_title":"درس ششم: مدرسه ی ما","printed_start_page":60,"printed_end_page":null,"verification_status":"verified_from_exact_source_toc_evidence"},
+    {"id":"IR-QURAN-G1-LE-07","ordinal":7,"official_title":"درس هفتم: پیامبران خدا","printed_start_page":70,"printed_end_page":null,"verification_status":"verified_from_exact_source_toc_evidence"},
+    {"id":"IR-QURAN-G1-LE-08","ordinal":8,"official_title":"درس آخر","printed_start_page":81,"printed_end_page":null,"verification_status":"verified_from_exact_source_toc_evidence"}
+  ],
+  "qualified_human_acceptance_required_for_activation": true,
+  "activation_allowed": false
+}
