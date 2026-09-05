@@ -1,15 +1,16 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "curriculum_id": "IR-QURAN-G1",
   "source_book_code": "101",
-  "status": "blocked_pending_exact_artifact_inspection",
+  "status": "structure_verified",
   "requirements": [
-    "exact_hash_locked_C101_artifact_available",
-    "official_structure_boundaries_verified",
-    "section_and_page_references_recorded"
+    "exact_hash_locked_C101_artifact_verified",
+    "official_lesson_sequence_verified_from_exact_source_evidence",
+    "printed_start_page_references_recorded"
   ],
-  "graph_authoring_allowed": false,
-  "assessment_authoring_allowed": false,
+  "graph_authoring_allowed": true,
+  "assessment_authoring_allowed": true,
+  "qualified_human_review_required": true,
   "activation_allowed": false,
   "fail_closed": true
 }
