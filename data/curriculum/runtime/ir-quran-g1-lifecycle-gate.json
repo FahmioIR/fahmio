@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "IR-QURAN-G1",
+  "state": "blocked_pending_verified_structure",
+  "activation_allowed": false,
+  "required_before_activation": [
+    "verified_official_structure",
+    "engineering_readiness_complete",
+    "qualified_human_review_accepted"
+  ],
+  "synthetic_acceptance_allowed": false,
+  "fail_closed": true
+}
