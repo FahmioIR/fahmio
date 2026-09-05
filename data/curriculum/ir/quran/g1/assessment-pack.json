@@ -1,0 +1,14 @@
+{
+  "schema_version":"1.0.0","curriculum_id":"IR-QURAN-G1","artifact_type":"assessment_pack","review_state":"draft","activation_allowed":false,"skill_coverage_percent":100,"diagnostic_count":8,"practice_count":8,
+  "generation_policy":{"stimulus_source":"fahmio-authored-or-teacher-supplied","textbook_body_reproduction":false,"requires_qualified_human_review":true},
+  "blueprints":[
+    {"skill_id":"IR-QURAN-G1-SK-01","diagnostic":"مشاهده‌ی مشارکت دانش‌آموز در یک فعالیت شنیداری/خواندن کوتاهِ غیرکتابی","practice":"تمرین هدایت‌شده با نمونه‌ی کوتاهِ تولیدشده توسط فهمیو"},
+    {"skill_id":"IR-QURAN-G1-SK-02","diagnostic":"بررسی توان دنبال‌کردن الگوی خواندن در نمونه‌ی کوتاه","practice":"تمرین خواندن هدایت‌شده با بازخورد آموزگار"},
+    {"skill_id":"IR-QURAN-G1-SK-03","diagnostic":"بررسی حفظ توالی و توجه هنگام خواندن کوتاه","practice":"تمرین بخش‌بندی و دنبال‌کردن خواندن با نمونه‌ی غیرکتابی"},
+    {"skill_id":"IR-QURAN-G1-SK-04","diagnostic":"بررسی مشارکت مستقل‌تر در خواندن هدایت‌شده","practice":"تمرین کوتاه با کاهش تدریجی راهنمایی"},
+    {"skill_id":"IR-QURAN-G1-SK-05","diagnostic":"بررسی دقت خواندن در نمونه‌ی آشنا از نظر الگوی آموزشی","practice":"تمرین تکرار هدفمند و بازخورد توصیفی"},
+    {"skill_id":"IR-QURAN-G1-SK-06","diagnostic":"بررسی انتقال مهارت خواندن به نمونه‌ی تازه","practice":"تمرین با نمونه‌ی تازه‌ی تولیدشده توسط فهمیو"},
+    {"skill_id":"IR-QURAN-G1-SK-07","diagnostic":"بررسی پیوستگی و اعتماد در خواندن کوتاه","practice":"تمرین خواندن کوتاه با خودارزیابی ساده"},
+    {"skill_id":"IR-QURAN-G1-SK-08","diagnostic":"بررسی جمع‌بندی مهارت‌های خواندن پایه","practice":"تمرین مرور و تثبیت با نمونه‌های کوتاه و غیرکتابی"}
+  ]
+}
