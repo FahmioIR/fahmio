@@ -94,7 +94,7 @@ export default function GradeOnePage() {
 
           <aside className={styles.heroPanel}>
             <strong>{fa ? "وضعیت انتشار" : "Release state"}</strong>
-            <p>{fa ? "Engineering Ready → Human Review Pending → Runtime Locked" : "Engineering Ready → Human Review Pending → Runtime Locked"}</p>
+            <p>{fa ? "مهندسی آماده ← بازبینی انسانی در انتظار ← اجرای محصول قفل" : "Engineering Ready → Human Review Pending → Runtime Locked"}</p>
             <div className={styles.actionRow}>
               <a className={styles.primaryAction} href="/student">{fa ? "مرکز دانش‌آموز" : "Student hub"}</a>
               <a className={styles.secondaryAction} href="/curriculum">{fa ? "برنامهٔ درسی" : "Curriculum"}</a>
@@ -106,7 +106,7 @@ export default function GradeOnePage() {
           <div className={styles.sectionHeading}>
             <span className={styles.eyebrow}>{fa ? "پوشش پایه اول" : "Grade 1 coverage"}</span>
             <h2>{fa ? "وضعیت واقعی هر کتاب" : "Real readiness by curriculum"}</h2>
-            <p>{fa ? "تمام اعداد این صفحه از Artifactهای مهندسی‌شده و Gateهای فعلی محصول می‌آیند؛ تأیید انسانی جعل نشده است." : "All figures reflect current engineered artifacts and release gates; qualified-human acceptance is not fabricated."}</p>
+            <p>{fa ? "تمام اعداد این صفحه از خروجی‌های مهندسی‌شده و دروازه‌های کنترلی فعلی محصول می‌آیند؛ تأیید انسانی جعل نشده است." : "All figures reflect current engineered artifacts and release gates; qualified-human acceptance is not fabricated."}</p>
           </div>
 
           <div className={styles.cardGrid}>
@@ -129,7 +129,7 @@ export default function GradeOnePage() {
 
           <p className={styles.notice}>
             {fa
-              ? "ورود مستقیم برنامه‌های پایه اول به Learn / Practice / Tutor تا تکمیل بازبینی انسانی واجدصلاحیت عمداً غیرفعال است. مسیر فعال فعلی ریاضی پایه هشتم بدون تغییر باقی می‌ماند."
+              ? "ورود مستقیم برنامه‌های پایه اول به بخش‌های یادگیری، تمرین و دستیار آموزشی تا تکمیل بازبینی انسانی واجدصلاحیت عمداً غیرفعال است. مسیر فعال فعلی ریاضی پایه هشتم بدون تغییر باقی می‌ماند."
               : "Direct Grade 1 entry into Learn / Practice / Tutor remains intentionally disabled until qualified-human review is complete. The existing Grade 8 Mathematics runtime remains unchanged."}
           </p>
         </section>
