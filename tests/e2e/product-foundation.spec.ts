@@ -18,11 +18,18 @@ test("product foundation exposes student, teacher and how-it-works routes", asyn
   page,
 }) => {
   await page.goto("/student");
-  await expect(page.getByRole("heading", { name: "پایهٔ ۸" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "امروز فقط روی قدم بعدی تمرکز کن." }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: /ادامهٔ یادگیری/ })).toBeVisible();
 
   await page.goto("/teacher");
-  await expect(page.getByText("مسیر معلم", { exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "باز کردن Teacher Review فعلی" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "سریع بفهم چه چیزی نیاز به توجه دارد." }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /مشاهدهٔ موارد نیازمند توجه/ }),
+  ).toBeVisible();
 
   await page.goto("/how-it-works");
   await expect(
