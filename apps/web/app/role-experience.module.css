@@ -1,0 +1,495 @@
+.page {
+  min-height: 100vh;
+  color: #10213d;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(0, 184, 148, 0.11), transparent 28rem),
+    radial-gradient(circle at 88% 4%, rgba(72, 118, 255, 0.09), transparent 30rem),
+    #f6f8fb;
+}
+
+.shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.studentHero,
+.teacherHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: 44px;
+  align-items: center;
+  padding: 74px 0 42px;
+}
+
+.heroCopy {
+  max-width: 760px;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: #00856b;
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.heroCopy h1 {
+  margin: 0;
+  max-width: 760px;
+  font-size: clamp(2.45rem, 5.3vw, 4.85rem);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+
+.heroCopy p {
+  margin: 22px 0 0;
+  max-width: 680px;
+  color: #5d6b82;
+  font-size: 1.06rem;
+  line-height: 2;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.primaryButton,
+.ghostButton,
+.cardAction {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 20px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 850;
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.primaryButton {
+  background: #10213d;
+  color: #fff;
+  box-shadow: 0 14px 30px rgba(16, 33, 61, 0.18);
+}
+
+.primaryButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 34px rgba(16, 33, 61, 0.22);
+}
+
+.ghostButton {
+  color: #10213d;
+  background: rgba(255,255,255,.85);
+  border: 1px solid rgba(16,33,61,.12);
+}
+
+.focusCard,
+.teacherSummary,
+.masteryCard,
+.safetyCard,
+.teacherPanel,
+.reviewPanel {
+  border: 1px solid rgba(16,33,61,.09);
+  border-radius: 28px;
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 26px 70px rgba(16,33,61,.09);
+}
+
+.focusCard,
+.teacherSummary {
+  padding: 25px;
+}
+
+.focusHeader {
+  display: grid;
+  gap: 5px;
+}
+
+.focusHeader span,
+.mutedLabel,
+.teacherMetric span {
+  color: #6a768a;
+  font-size: .82rem;
+}
+
+.focusHeader strong {
+  font-size: 1.2rem;
+}
+
+.lessonPreview {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 24px;
+  padding: 18px;
+  background: #f7f9fc;
+  border-radius: 18px;
+}
+
+.lessonPreview > div {
+  display: grid;
+  gap: 6px;
+}
+
+.readyBadge {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: #00745e;
+  background: rgba(0,184,148,.12);
+  font-size: .72rem;
+  font-weight: 900;
+}
+
+.progressBlock {
+  margin-top: 22px;
+}
+
+.progressMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 9px;
+  font-size: .78rem;
+  color: #68758a;
+}
+
+.progressTrack {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e9edf3;
+}
+
+.progressTrack span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #00a983, #16c79a);
+}
+
+.cardAction {
+  width: 100%;
+  margin-top: 22px;
+  background: #eefbf7;
+  color: #00745e;
+}
+
+.quickStats,
+.teacherOverview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.quickStats article,
+.overviewCard {
+  display: grid;
+  gap: 6px;
+  padding: 20px;
+  border: 1px solid rgba(16,33,61,.08);
+  border-radius: 20px;
+  background: rgba(255,255,255,.86);
+}
+
+.quickStats span,
+.overviewCard > span {
+  color: #6e7a8e;
+  font-size: .78rem;
+}
+
+.quickStats strong,
+.overviewCard strong {
+  font-size: 1.15rem;
+}
+
+.quickStats small,
+.overviewCard p {
+  margin: 0;
+  color: #7c8798;
+  line-height: 1.7;
+  font-size: .78rem;
+}
+
+.section {
+  padding: 76px 0 20px;
+}
+
+.sectionIntro {
+  max-width: 700px;
+}
+
+.sectionIntro h2,
+.masteryCard h2,
+.safetyCard h2,
+.reviewPanel h2 {
+  margin: 0;
+  font-size: clamp(1.65rem, 3vw, 2.45rem);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.sectionIntro p,
+.safetyCard p,
+.reviewPanel p {
+  color: #67758a;
+  line-height: 1.9;
+}
+
+.journeyGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.journeyCard,
+.attentionCard {
+  min-height: 235px;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border: 1px solid rgba(16,33,61,.09);
+  border-radius: 22px;
+  color: inherit;
+  background: #fff;
+  text-decoration: none;
+  box-shadow: 0 12px 34px rgba(16,33,61,.045);
+  transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.journeyCard:hover,
+.attentionCard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0,169,131,.28);
+  box-shadow: 0 18px 42px rgba(16,33,61,.08);
+}
+
+.stepBubble {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  border-radius: 11px;
+  color: #00745e;
+  background: rgba(0,184,148,.11);
+  font-weight: 900;
+}
+
+.journeyCard h3,
+.attentionCard h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.journeyCard p,
+.attentionCard p {
+  color: #6b778b;
+  line-height: 1.8;
+  font-size: .88rem;
+}
+
+.inlineLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 12px;
+  color: #007d64;
+  font-size: .8rem;
+  font-weight: 850;
+}
+
+.splitSection {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 18px;
+  padding: 74px 0 82px;
+}
+
+.masteryCard,
+.safetyCard,
+.teacherPanel,
+.reviewPanel {
+  padding: 28px;
+}
+
+.masteryList {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.masteryList > div {
+  display: grid;
+  gap: 5px;
+  padding: 15px 16px;
+  border-radius: 15px;
+  background: #f7f9fc;
+}
+
+.masteryList span {
+  color: #748095;
+  font-size: .76rem;
+}
+
+.masteryList strong {
+  font-size: .9rem;
+}
+
+.safetyCard,
+.reviewPanel {
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.98), rgba(242,249,247,.98));
+}
+
+.safetyCard .ghostButton,
+.reviewPanel .ghostButton {
+  margin-top: 12px;
+}
+
+/* Teacher */
+
+.teacherSummary {
+  display: grid;
+  gap: 12px;
+}
+
+.teacherMetric {
+  display: grid;
+  gap: 5px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #f7f9fc;
+}
+
+.teacherMetric strong {
+  font-size: .9rem;
+}
+
+.attentionGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.attentionTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  color: #8a6a1c;
+  font-size: .72rem;
+  font-weight: 850;
+}
+
+.signalDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e6a833;
+  box-shadow: 0 0 0 5px rgba(230,168,51,.12);
+}
+
+.decisionFlow {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.decisionFlow li {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 15px;
+  background: #f7f9fc;
+}
+
+.decisionFlow strong {
+  color: #0c8068;
+}
+
+.decisionFlow span {
+  color: #667388;
+  font-size: .85rem;
+}
+
+@media (max-width: 960px) {
+  .studentHero,
+  .teacherHero {
+    grid-template-columns: 1fr;
+    padding-top: 48px;
+  }
+
+  .journeyGrid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  .attentionGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .shell {
+    width: min(100% - 22px, 1180px);
+  }
+
+  .heroCopy h1 {
+    font-size: 2.45rem;
+  }
+
+  .quickStats,
+  .teacherOverview,
+  .splitSection,
+  .journeyGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .studentHero,
+  .teacherHero {
+    gap: 26px;
+  }
+
+  .section {
+    padding-top: 58px;
+  }
+
+  .splitSection {
+    padding-top: 58px;
+  }
+
+  .primaryButton,
+  .ghostButton {
+    width: 100%;
+  }
+
+  .decisionFlow li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryButton,
+  .journeyCard,
+  .attentionCard {
+    transition: none;
+  }
+}
