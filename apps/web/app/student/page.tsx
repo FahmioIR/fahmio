@@ -1,85 +1,44 @@
 "use client";
 
-import {
-  activeCurriculum,
-  educationStages,
-  gradeLabel,
-  stageTitle,
-} from "../product-foundation-data";
-import styles from "../product-foundation.module.css";
+import styles from "../role-experience.module.css";
 import {
   ProductFooter,
   ProductHeader,
-  StatusPill,
   useProductLanguage,
 } from "../product-foundation-ui";
 
-type GradeOneSubject = {
-  id: "math" | "science";
-  titleFa: string;
-  titleEn: string;
-  summaryFa: string;
-  summaryEn: string;
-  metrics: Array<{
-    valueFa: string;
-    valueEn: string;
-    labelFa: string;
-    labelEn: string;
-  }>;
-};
-
-const gradeOneSubjects: GradeOneSubject[] = [
+const journey = [
   {
-    id: "math",
-    titleFa: "ریاضی پایه اول",
-    titleEn: "Grade 1 Mathematics",
-    summaryFa:
-      "منبع رسمی، ساختار برنامهٔ درسی، گراف مهارت و بانک تشخیص و تمرین ساخته شده‌اند؛ مسیر دانش‌آموزی تا تکمیل بازبینی انسانی معتبر بسته می‌ماند.",
-    summaryEn:
-      "Official source, curriculum structure, skill graph and diagnostic/practice foundation exist; learner activation remains blocked until genuine qualified-human review is complete.",
-    metrics: [
-      {
-        valueFa: "آماده",
-        valueEn: "Ready",
-        labelFa: "زیرساخت مهندسی",
-        labelEn: "Engineering foundation",
-      },
-      {
-        valueFa: "بسته",
-        valueEn: "Blocked",
-        labelFa: "فعال‌سازی دانش‌آموز",
-        labelEn: "Learner activation",
-      },
-    ],
+    step: "۱",
+    titleFa: "یاد بگیر",
+    titleEn: "Learn",
+    textFa: "درس بعدی را کوتاه و روشن شروع کن و روی یک مهارت مشخص تمرکز داشته باش.",
+    textEn: "Start the next lesson with a clear focus on one specific skill.",
+    href: "/learn",
   },
   {
-    id: "science",
-    titleFa: "علوم تجربی پایه اول",
-    titleEn: "Grade 1 Science",
-    summaryFa:
-      "۱۴ درس، ۲۷ مهارت و ۵۴ آیتم ارزیابی مهندسی شده‌اند. کنترل کیفیت خودکار کامل است، اما تأیید انسانی واقعی هنوز انجام نشده است.",
-    summaryEn:
-      "14 lessons, 27 skills and 54 assessment items are engineered. Automated QA is complete, while genuine qualified-human acceptance is still pending.",
-    metrics: [
-      {
-        valueFa: "۱۴",
-        valueEn: "14",
-        labelFa: "درس",
-        labelEn: "Lessons",
-      },
-      {
-        valueFa: "۲۷",
-        valueEn: "27",
-        labelFa: "مهارت",
-        labelEn: "Skills",
-      },
-      {
-        valueFa: "۵۴",
-        valueEn: "54",
-        labelFa: "ارزیابی",
-        labelEn: "Assessments",
-      },
-    ],
+    step: "۲",
+    titleFa: "خودت را بسنج",
+    titleEn: "Diagnose",
+    textFa: "با چند سؤال کوتاه مشخص کن کدام بخش را بلدی و کجا نیاز به تمرین داری.",
+    textEn: "Use a short diagnostic to identify strengths and gaps.",
+    href: "/learn",
+  },
+  {
+    step: "۳",
+    titleFa: "تمرین کن",
+    titleEn: "Practice",
+    textFa: "تمرین‌های بعدی بر اساس وضعیت یادگیری تو انتخاب می‌شوند.",
+    textEn: "Your next practice items adapt to your current learning state.",
+    href: "/practice",
+  },
+  {
+    step: "۴",
+    titleFa: "راهنمایی بگیر",
+    titleEn: "Get guidance",
+    textFa: "اگر گیر کردی، راهنما با سؤال و سرنخ کمکت می‌کند خودت به پاسخ برسی.",
+    textEn: "When stuck, guided hints help you reason toward the answer.",
+    href: "/tutor",
   },
 ];
 
@@ -92,283 +51,178 @@ export default function StudentPage() {
       <ProductHeader language={language} setLanguage={setLanguage} />
 
       <div className={styles.shell}>
-        <section className={styles.hero}>
-          <div>
-            <span className={styles.eyebrow}>
-              {fa ? "مسیر یادگیری دانش‌آموز" : "Learner journey"}
+        <section className={styles.studentHero}>
+          <div className={styles.heroCopy}>
+            <span className={styles.kicker}>
+              {fa ? "خانهٔ یادگیری من" : "My learning home"}
             </span>
 
             <h1>
               {fa
-                ? "یک نقطهٔ شروع روشن برای یادگیری؛ بدون فعال‌کردن محتوای تأییدنشده."
-                : "A clear learning entry point without activating unreviewed curriculum."}
+                ? "امروز فقط روی قدم بعدی تمرکز کن."
+                : "Focus on your next learning step today."}
             </h1>
 
             <p>
               {fa
-                ? "فهمیو وضعیت واقعی هر برنامهٔ درسی را نمایش می‌دهد. مسیرهای آماده قابل استفاده‌اند و برنامه‌هایی که هنوز بازبینی انسانی معتبر ندارند، شفاف و بسته باقی می‌مانند."
-                : "Fahmio exposes the real state of each curriculum. Ready learning paths are usable, while curricula awaiting genuine human review remain visibly blocked."}
-            </p>
-          </div>
-
-          <aside className={styles.heroPanel}>
-            <strong>
-              {fa ? "مسیر اصلی دانش‌آموز" : "Core learner flow"}
-            </strong>
-
-            <p>
-              {fa
-                ? "یادگیری ← تشخیص ← وضعیت مهارت ← تمرین تطبیقی ← راهنمای سقراطی"
-                : "Learn → diagnose → skill state → adaptive practice → Socratic guidance"}
+                ? "فهمیو مسیر یادگیری را ساده می‌کند: یاد بگیر، خودت را بسنج، تمرین کن و هر وقت لازم بود راهنمایی بگیر."
+                : "Fahmio keeps learning simple: learn, diagnose, practice, and get guidance when needed."}
             </p>
 
-            <div className={styles.actionRow}>
-              <a className={styles.primaryAction} href="/learn">
-                {fa ? "ورود به یادگیری فعال" : "Open active learning"}
+            <div className={styles.heroActions}>
+              <a className={styles.primaryButton} href="/learn">
+                {fa ? "ادامهٔ یادگیری" : "Continue learning"}
+                <span aria-hidden="true">←</span>
               </a>
 
-              <a className={styles.secondaryAction} href="/curriculum">
-                {fa ? "مشاهدهٔ برنامهٔ درسی" : "View curriculum"}
+              <a className={styles.ghostButton} href="/curriculum">
+                {fa ? "برنامهٔ درسی من" : "My curriculum"}
               </a>
             </div>
+          </div>
+
+          <aside className={styles.focusCard}>
+            <div className={styles.focusHeader}>
+              <span>{fa ? "پیشنهاد امروز" : "Today’s focus"}</span>
+              <strong>{fa ? "ریاضی پایه هشتم" : "Grade 8 Mathematics"}</strong>
+            </div>
+
+            <div className={styles.lessonPreview}>
+              <div>
+                <span className={styles.mutedLabel}>
+                  {fa ? "قدم بعدی" : "Next step"}
+                </span>
+                <strong>
+                  {fa ? "یادگیری و تشخیص مهارت بعدی" : "Learn and diagnose the next skill"}
+                </strong>
+              </div>
+
+              <span className={styles.readyBadge}>
+                {fa ? "آماده" : "Ready"}
+              </span>
+            </div>
+
+            <div className={styles.progressBlock}>
+              <div className={styles.progressMeta}>
+                <span>{fa ? "پیشرفت مسیر" : "Path progress"}</span>
+                <strong>{fa ? "۳ از ۵ گام" : "3 of 5 steps"}</strong>
+              </div>
+
+              <div className={styles.progressTrack}>
+                <span style={{ width: "60%" }} />
+              </div>
+            </div>
+
+            <a className={styles.cardAction} href="/learn">
+              {fa ? "از همین‌جا ادامه بده" : "Continue from here"}
+            </a>
           </aside>
         </section>
 
-        <section className={styles.section}>
-          <div className={styles.sectionHeading}>
-            <span className={styles.eyebrow}>
-              {fa ? "مسیر فعال" : "Active learning path"}
-            </span>
+        <section className={styles.quickStats} aria-label={fa ? "وضعیت یادگیری" : "Learning status"}>
+          <article>
+            <span>{fa ? "مهارت در حال یادگیری" : "Current skill"}</span>
+            <strong>{fa ? "۱" : "1"}</strong>
+            <small>{fa ? "تمرکز روی یک هدف مشخص" : "One clear focus"}</small>
+          </article>
 
-            <h2>
-              {fa
-                ? "ریاضی پایه هشتم؛ چرخهٔ کامل یادگیری آزمایشی"
-                : "Grade 8 Mathematics · integrated learning cycle"}
-            </h2>
+          <article>
+            <span>{fa ? "قدم بعدی" : "Next action"}</span>
+            <strong>{fa ? "تمرین" : "Practice"}</strong>
+            <small>{fa ? "بعد از تشخیص کوتاه" : "After a short diagnostic"}</small>
+          </article>
 
-            <p>
-              {fa
-                ? "این مسیر در حال حاضر کامل‌ترین اجرای یکپارچهٔ فهمیو را دارد و یادگیری، تمرین و راهنمای آموزشی را در یک چرخهٔ قابل آزمایش به هم متصل می‌کند."
-                : "This is currently Fahmio's most complete runtime path, connecting Learn, Practice and Tutor into one testable learning cycle."}
-            </p>
-          </div>
-
-          <div className={styles.cardGrid}>
-            <article className={styles.card}>
-              <span className={styles.eyebrow}>
-                {fa ? "مرحله ۱" : "Step 1"}
-              </span>
-
-              <h3>{fa ? "یادگیری و تشخیص" : "Learn & diagnose"}</h3>
-
-              <p>
-                {fa
-                  ? "وضعیت دانش‌آموز، مهارت بعدی، سؤال تشخیصی و تغییر برآورد تسلط را در یک مسیر مشاهده کن."
-                  : "Load learner state, identify the next skill, answer a diagnostic and observe mastery-state changes."}
-              </p>
-
-              <div className={styles.actionRow}>
-                <a className={styles.primaryAction} href="/learn">
-                  {fa ? "شروع یادگیری" : "Start learning"}
-                </a>
-              </div>
-            </article>
-
-            <article className={styles.card}>
-              <span className={styles.eyebrow}>
-                {fa ? "مرحله ۲" : "Step 2"}
-              </span>
-
-              <h3>{fa ? "تمرین تطبیقی" : "Adaptive practice"}</h3>
-
-              <p>
-                {fa
-                  ? "بر اساس وضعیت مهارت و شواهد پاسخ، اقدام بعدی و آیتم مناسب تمرین تعیین می‌شود."
-                  : "Skill state and response evidence drive the next adaptive action and practice-item resolution."}
-              </p>
-
-              <div className={styles.actionRow}>
-                <a className={styles.primaryAction} href="/practice">
-                  {fa ? "ورود به تمرین" : "Open practice"}
-                </a>
-              </div>
-            </article>
-
-            <article className={styles.card}>
-              <span className={styles.eyebrow}>
-                {fa ? "مرحله ۳" : "Step 3"}
-              </span>
-
-              <h3>{fa ? "راهنمای سقراطی" : "Socratic guidance"}</h3>
-
-              <p>
-                {fa
-                  ? "راهنما به‌جای لو دادن پاسخ نهایی، با سؤال و راهنمایی مرحله‌ای مسیر فکر کردن را جلو می‌برد."
-                  : "The tutor advances reasoning with staged questions and hints instead of revealing the final answer."}
-              </p>
-
-              <div className={styles.actionRow}>
-                <a className={styles.primaryAction} href="/tutor">
-                  {fa ? "باز کردن راهنما" : "Open tutor"}
-                </a>
-              </div>
-            </article>
-          </div>
-
-          <p className={styles.notice}>
-            {fa
-              ? "این مسیر اجرایی هنوز ماهیت آزمایشی و مهندسی دارد و نباید به‌عنوان سامانهٔ آمادهٔ تصمیم‌گیری پرریسک معرفی شود."
-              : "This runtime remains an engineering/test experience and must not be represented as production-ready or suitable for high-stakes decisions."}
-          </p>
+          <article>
+            <span>{fa ? "راهنما" : "Guidance"}</span>
+            <strong>{fa ? "در دسترس" : "Available"}</strong>
+            <small>{fa ? "هر وقت نیاز داشتی" : "Whenever you need it"}</small>
+          </article>
         </section>
 
         <section className={styles.section}>
-          <div className={styles.sectionHeading}>
-            <span className={styles.eyebrow}>
-              {fa ? "پایه اول" : "Grade 1"}
+          <div className={styles.sectionIntro}>
+            <span className={styles.kicker}>
+              {fa ? "مسیر یادگیری" : "Learning journey"}
             </span>
 
             <h2>
               {fa
-                ? "ریاضی و علوم پایه اول؛ محصول ساخته شده، فعال‌سازی محافظت‌شده"
-                : "Grade 1 Math & Science · engineered, guarded activation"}
+                ? "چهار قدم؛ یک مسیر پیوسته"
+                : "Four steps, one continuous journey"}
             </h2>
 
             <p>
               {fa
-                ? "فهمیو پیشرفت مهندسی را پنهان نمی‌کند، اما کنترل کیفیت خودکار را جای تأیید انسانی واقعی جا نمی‌زند."
-                : "Fahmio exposes engineering progress without representing synthetic QA as genuine human acceptance."}
+                ? "لازم نیست بین بخش‌های مختلف سردرگم شوی. هر مرحله تو را برای مرحلهٔ بعد آماده می‌کند."
+                : "There is no need to figure out where to go next. Each step naturally leads to the next one."}
             </p>
           </div>
 
-          <div className={styles.cardGrid}>
-            {gradeOneSubjects.map((subject) => (
-              <article className={styles.card} key={subject.id}>
-                <span className={styles.eyebrow}>
-                  {fa ? "در انتظار تأیید انسانی" : "Human acceptance pending"}
+          <div className={styles.journeyGrid}>
+            {journey.map((item) => (
+              <a className={styles.journeyCard} href={item.href} key={item.step}>
+                <span className={styles.stepBubble}>{item.step}</span>
+                <h3>{fa ? item.titleFa : item.titleEn}</h3>
+                <p>{fa ? item.textFa : item.textEn}</p>
+                <span className={styles.inlineLink}>
+                  {fa ? "باز کردن" : "Open"}
+                  <span aria-hidden="true">←</span>
                 </span>
-
-                <h3>{fa ? subject.titleFa : subject.titleEn}</h3>
-
-                <p>{fa ? subject.summaryFa : subject.summaryEn}</p>
-
-                <div className={styles.cardGrid}>
-                  {subject.metrics.map((metric) => (
-                    <div className={styles.card} key={metric.labelEn}>
-                      <strong>{fa ? metric.valueFa : metric.valueEn}</strong>
-                      <p>{fa ? metric.labelFa : metric.labelEn}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className={styles.actionRow}>
-                  <a className={styles.secondaryAction} href="/curriculum">
-                    {fa
-                      ? "مشاهدهٔ وضعیت برنامهٔ درسی"
-                      : "View curriculum status"}
-                  </a>
-                </div>
-              </article>
+              </a>
             ))}
           </div>
-
-          <p className={styles.notice}>
-            {fa
-              ? "ورود مستقیم ریاضی یا علوم پایه اول به بخش‌های یادگیری، تمرین و راهنمای آموزشی عمداً غیرفعال است تا تصمیم بازبینی و پذیرش واقعی ثبت شود."
-              : "Direct Grade 1 entry into Learn / Practice / Tutor is intentionally disabled until genuine review and acceptance evidence exists."}
-          </p>
         </section>
 
-        <section className={styles.section}>
-          <div className={styles.sectionHeading}>
-            <span className={styles.eyebrow}>
-              {fa ? "نقشهٔ توسعه" : "Curriculum map"}
+        <section className={styles.splitSection}>
+          <article className={styles.masteryCard}>
+            <div className={styles.sectionIntro}>
+              <span className={styles.kicker}>
+                {fa ? "تسلط من" : "My mastery"}
+              </span>
+              <h2>
+                {fa ? "پیشرفت را ساده ببین" : "See progress clearly"}
+              </h2>
+            </div>
+
+            <div className={styles.masteryList}>
+              <div>
+                <span>{fa ? "مهارت‌های آمادهٔ تمرین" : "Skills ready to practice"}</span>
+                <strong>{fa ? "بعد از تشخیص مشخص می‌شود" : "Resolved after diagnosis"}</strong>
+              </div>
+
+              <div>
+                <span>{fa ? "تمرین پیشنهادی" : "Recommended practice"}</span>
+                <strong>{fa ? "متناسب با وضعیت یادگیری" : "Adaptive to your state"}</strong>
+              </div>
+
+              <div>
+                <span>{fa ? "کمک آموزشی" : "Learning support"}</span>
+                <strong>{fa ? "راهنمای مرحله‌ای" : "Step-by-step guidance"}</strong>
+              </div>
+            </div>
+          </article>
+
+          <article className={styles.safetyCard}>
+            <span className={styles.kicker}>
+              {fa ? "محتوای قابل اعتماد" : "Trusted curriculum"}
             </span>
 
             <h2>
-              {fa ? "تمام پایه‌های تحصیلی" : "All education grades"}
+              {fa
+                ? "فقط مسیرهای آماده وارد تجربهٔ یادگیری می‌شوند."
+                : "Only ready curriculum enters the learning experience."}
             </h2>
-          </div>
 
-          <div className={styles.cardGrid}>
-            {educationStages.flatMap((stage) =>
-              stage.grades.map((grade) => {
-                const active = grade === activeCurriculum.grade;
-                const gradeOne = grade === 1;
+            <p>
+              {fa
+                ? "بخش‌هایی از پایه اول در حال آماده‌سازی و بازبینی هستند. تا تکمیل تأیید انسانی، ورود مستقیم آن‌ها به یادگیری و تمرین بسته می‌ماند."
+                : "Parts of Grade 1 remain under preparation and review. Direct learner activation stays blocked until qualified human review is complete."}
+            </p>
 
-                return (
-                  <article className={styles.card} key={grade}>
-                    <span className={styles.eyebrow}>
-                      {stageTitle(stage, language)}
-                    </span>
-
-                    <h3>{gradeLabel(grade, language)}</h3>
-
-                    <StatusPill
-                      active={active}
-                      language={language}
-                    />
-
-                    {active ? (
-                      <>
-                        <p>
-                          {fa
-                            ? `مسیر فعال فعلی: ${activeCurriculum.subjectFa}`
-                            : `Current active path: ${activeCurriculum.subjectEn}`}
-                        </p>
-
-                        <div className={styles.actionRow}>
-                          <a
-                            className={styles.primaryAction}
-                            href="/learn"
-                          >
-                            {fa ? "شروع" : "Start"}
-                          </a>
-
-                          <a
-                            className={styles.secondaryAction}
-                            href="/practice"
-                          >
-                            {fa ? "تمرین" : "Practice"}
-                          </a>
-
-                          <a
-                            className={styles.secondaryAction}
-                            href="/tutor"
-                          >
-                            {fa ? "راهنما" : "Tutor"}
-                          </a>
-                        </div>
-                      </>
-                    ) : gradeOne ? (
-                      <>
-                        <p>
-                          {fa
-                            ? "ریاضی و علوم این پایه دارای زیرساخت واقعی برنامهٔ درسی هستند، اما مسیر اجرایی دانش‌آموزی آن‌ها تا تأیید انسانی معتبر بسته است."
-                            : "Mathematics and Science have real curriculum engineering foundations, while learner runtime remains blocked pending genuine human acceptance."}
-                        </p>
-
-                        <div className={styles.actionRow}>
-                          <a
-                            className={styles.secondaryAction}
-                            href="/curriculum"
-                          >
-                            {fa ? "مشاهدهٔ پیشرفت" : "View progress"}
-                          </a>
-                        </div>
-                      </>
-                    ) : (
-                      <p>
-                        {fa
-                          ? "ساختار این پایه در نقشهٔ محصول وجود دارد، اما برنامهٔ درسی عملیاتی هنوز تکمیل نشده است."
-                          : "This grade exists in the product map, but its operational curriculum is not complete yet."}
-                      </p>
-                    )}
-                  </article>
-                );
-              }),
-            )}
-          </div>
+            <a className={styles.ghostButton} href="/grade1">
+              {fa ? "مشاهدهٔ وضعیت پایه اول" : "View Grade 1 status"}
+            </a>
+          </article>
         </section>
       </div>
 
