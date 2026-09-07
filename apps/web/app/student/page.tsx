@@ -148,7 +148,7 @@ export default function StudentPage() {
 
             <p>
               {fa
-                ? "این مسیر در حال حاضر کامل‌ترین Runtime موجود فهمیو را دارد و Learn، Practice و Tutor را در یک چرخهٔ قابل آزمایش به هم متصل می‌کند."
+                ? "این مسیر در حال حاضر کامل‌ترین اجرای یکپارچهٔ فهمیو را دارد و یادگیری، تمرین و راهنمای آموزشی را در یک چرخهٔ قابل آزمایش به هم متصل می‌کند."
                 : "This is currently Fahmio's most complete runtime path, connecting Learn, Practice and Tutor into one testable learning cycle."}
             </p>
           </div>
@@ -217,7 +217,7 @@ export default function StudentPage() {
 
           <p className={styles.notice}>
             {fa
-              ? "این Runtime هنوز ماهیت آزمایشی/مهندسی دارد و نباید به‌عنوان سامانهٔ تولیدی یا تصمیم‌گیری پرریسک معرفی شود."
+              ? "این مسیر اجرایی هنوز ماهیت آزمایشی و مهندسی دارد و نباید به‌عنوان سامانهٔ آمادهٔ تصمیم‌گیری پرریسک معرفی شود."
               : "This runtime remains an engineering/test experience and must not be represented as production-ready or suitable for high-stakes decisions."}
           </p>
         </section>
@@ -236,7 +236,7 @@ export default function StudentPage() {
 
             <p>
               {fa
-                ? "فهمیو پیشرفت مهندسی را پنهان نمی‌کند، اما Synthetic QA را جای تأیید انسانی واقعی جا نمی‌زند."
+                ? "فهمیو پیشرفت مهندسی را پنهان نمی‌کند، اما کنترل کیفیت خودکار را جای تأیید انسانی واقعی جا نمی‌زند."
                 : "Fahmio exposes engineering progress without representing synthetic QA as genuine human acceptance."}
             </p>
           </div>
@@ -274,7 +274,7 @@ export default function StudentPage() {
 
           <p className={styles.notice}>
             {fa
-              ? "ورود مستقیم ریاضی یا علوم پایه اول به Learn / Practice / Tutor عمداً غیرفعال است تا تصمیم بازبینی و Acceptance واقعی ثبت شود."
+              ? "ورود مستقیم ریاضی یا علوم پایه اول به بخش‌های یادگیری، تمرین و راهنمای آموزشی عمداً غیرفعال است تا تصمیم بازبینی و پذیرش واقعی ثبت شود."
               : "Direct Grade 1 entry into Learn / Practice / Tutor is intentionally disabled until genuine review and acceptance evidence exists."}
           </p>
         </section>
@@ -344,7 +344,7 @@ export default function StudentPage() {
                       <>
                         <p>
                           {fa
-                            ? "ریاضی و علوم این پایه دارای زیرساخت واقعی برنامهٔ درسی هستند، اما Runtime دانش‌آموزی آن‌ها تا تأیید انسانی معتبر بسته است."
+                            ? "ریاضی و علوم این پایه دارای زیرساخت واقعی برنامهٔ درسی هستند، اما مسیر اجرایی دانش‌آموزی آن‌ها تا تأیید انسانی معتبر بسته است."
                             : "Mathematics and Science have real curriculum engineering foundations, while learner runtime remains blocked pending genuine human acceptance."}
                         </p>
 
