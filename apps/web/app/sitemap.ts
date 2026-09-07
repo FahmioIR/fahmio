@@ -4,6 +4,7 @@ export const dynamic = "force-static";
 
 const publicSearchRoutes = [
   "",
+  "/grade1",
   "/curriculum",
   "/how-it-works",
   "/how-it-works/student",
@@ -27,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       route === ""
         ? 1
         : route === "/curriculum" ||
+            route === "/grade1" ||
             route === "/for-students" ||
             route === "/for-teachers"
           ? 0.9
