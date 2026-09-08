@@ -1,5 +1,7 @@
 type StudentRuntimeStage = "home" | "learn" | "practice" | "tutor";
 
+const PERSIAN_STEPS = ["۱", "۲", "۳", "۴"];
+
 const stages: Array<{
   id: StudentRuntimeStage;
   href: string;
@@ -46,7 +48,7 @@ export function StudentRuntimeNav({ current }: { current: StudentRuntimeStage })
                       : "bg-slate-100 text-slate-500"
                 }`}
               >
-                {complete ? "✓" : index + 1}
+                {complete ? "✓" : PERSIAN_STEPS[index]}
               </span>
               <span className="hidden sm:inline">{stage.label}</span>
               <span className="sm:hidden">{stage.shortLabel}</span>
