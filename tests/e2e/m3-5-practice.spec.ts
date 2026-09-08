@@ -10,10 +10,11 @@ test("M3.5 practice slice resolves an item and records synthetic evidence", asyn
   ).toBeVisible();
 
   await expect(
-    page.getByText(
-      "نسخهٔ ۳٫۵ • اتصال زمان‌اجرای امن • فقط دادهٔ آزمایشی",
-      { exact: true }
-    )
+    page.getByText("مرحلهٔ تمرین تطبیقی", { exact: true })
+  ).toBeVisible();
+
+  await expect(
+    page.getByRole("navigation", { name: "مسیر یادگیری دانش‌آموز" })
   ).toBeVisible();
 
   await page.getByTestId("start-practice").click();
@@ -38,10 +39,11 @@ test("M3.5 practice slice resolves an item and records synthetic evidence", asyn
   ).toBeVisible();
 
   await expect(
-    page.getByText(
-      "مناسب استفادهٔ تولیدی: خیر • مناسب کاربرد پرریسک: خیر",
-      { exact: true }
-    )
+    page.getByText(/این بخش هنوز برای استفادهٔ واقعی دانش‌آموز فعال نشده است/)
+  ).toBeVisible();
+
+  await expect(
+    page.getByText(/برای تصمیم‌های پرریسک طراحی نشده است/)
   ).toBeVisible();
 });
 
