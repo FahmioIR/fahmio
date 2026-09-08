@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { StudentRuntimeNav } from "../student-runtime-nav";
 
 const API_BASE =
   process.env.NEXT_PUBLIC_LEARNING_ENGINE_URL ?? "http://127.0.0.1:8000";
@@ -356,12 +357,13 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[#f5f7fb] text-slate-950">
       <div className="mx-auto max-w-[1380px] px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
+        <StudentRuntimeNav current="learn" />
         <header className="rounded-[28px] border border-slate-200/80 bg-white px-5 py-5 shadow-[0_18px_60px_rgba(15,23,42,0.06)] sm:px-7 sm:py-6">
           <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
             <div className="max-w-3xl">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-violet-50 px-3 py-1.5 text-xs font-extrabold text-violet-700">
-                  نسخهٔ آزمایشی ۱٫۲٫۳
+                  مرحلهٔ یادگیری
                 </span>
                 <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">
                   ریاضی پایهٔ هشتم
@@ -370,7 +372,7 @@ export default function Home() {
 
               <div className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 <h1 className="text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
-                  همزاد یادگیری هوشمند
+                  یادگیری قدم‌به‌قدم
                 </h1>
                 <span className="text-sm font-bold tracking-wide text-slate-400">
                   Fahmio · فهمیو
@@ -407,7 +409,7 @@ export default function Home() {
           <div className="grid gap-3 lg:grid-cols-[1fr_auto_auto] lg:items-end">
             <label className="block">
               <span className="mb-2 block text-xs font-extrabold text-slate-500">
-                شناسهٔ دانش‌آموز آزمایشی
+                پروفایل یادگیری
               </span>
               <input
                 value={studentId}
@@ -425,7 +427,7 @@ export default function Home() {
               onClick={() => void loadStudent()}
               className="h-12 rounded-xl bg-violet-600 px-5 text-sm font-extrabold text-white shadow-sm transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              بارگذاری وضعیت
+              ادامهٔ مسیر من
             </button>
 
             <button

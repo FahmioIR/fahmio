@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { StudentRuntimeNav } from "../student-runtime-nav";
 
 const API_BASE =
   process.env.NEXT_PUBLIC_LEARNING_ENGINE_URL ?? "http://127.0.0.1:8000";
@@ -460,37 +461,34 @@ export default function PracticePage() {
       className="min-h-screen bg-[radial-gradient(circle_at_top_right,_#dbeafe,_transparent_34%),linear-gradient(180deg,#f8fafc_0%,#eef2ff_100%)] px-4 py-8 text-slate-900 sm:px-6 lg:px-8"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-6">
+        <StudentRuntimeNav current="practice" />
         <header className="rounded-3xl border border-white/80 bg-white/90 p-6 shadow-xl shadow-slate-200/60 backdrop-blur">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="mb-3 inline-flex rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
-                نسخهٔ ۳٫۵ • اتصال زمان‌اجرای امن • فقط دادهٔ آزمایشی
+                مرحلهٔ تمرین تطبیقی
               </div>
               <h1 className="text-2xl font-black sm:text-3xl">
                 تمرین تطبیقی فهمیو
               </h1>
               <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">
-                این صفحه چرخه تشخیص ← شواهد ← وضعیت یادگیری ← اقدام بعدی ←
-                آیتم تمرین را یکپارچه اجرا می‌کند. اتصال پستگرس‌کیوال فقط با
-                متغیر محرمانهٔ محیطی و فعال‌سازی صریح لایهٔ ذخیره‌سازی انجام می‌شود و هیچ داده
-                واقعی دانش‌آموز در این مرحله مجاز نیست.
+                تمرین بعدی بر اساس وضعیت یادگیری و پاسخ‌های قبلی انتخاب می‌شود تا روی مهارتی تمرکز کنی که بیشترین ارزش را برای پیشرفتت دارد.
               </p>
             </div>
             <a
               href="/"
               className="rounded-2xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700"
             >
-              بازگشت به نمای اصلی
+              خانهٔ یادگیری
             </a>
           </div>
         </header>
 
         <section className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="rounded-3xl border border-white/80 bg-white/90 p-6 shadow-lg shadow-slate-200/50">
-            <h2 className="text-lg font-black">۱. شروع جلسه تمرین</h2>
+            <h2 className="text-lg font-black">تمرین بعدی من</h2>
             <p className="mt-2 text-sm leading-7 text-slate-600">
-              شناسهٔ دانش‌آموز و نام مستعار یادگیرنده به‌صورت خودکار و آزمایشی
-              ساخته می‌شوند.
+              یک مهارت را انتخاب کن تا فهمیو تمرین مناسب را برای ادامهٔ مسیر آماده کند.
             </p>
 
             <label className="mt-5 block text-sm font-bold">
@@ -516,7 +514,7 @@ export default function PracticePage() {
               disabled={busy || !selectedSkill}
               className="mt-4 rounded-2xl bg-slate-900 px-5 py-3 text-sm font-black text-white disabled:opacity-50"
             >
-              {busy ? "در حال پردازش..." : "شروع جلسه تطبیقی"}
+              {busy ? "در حال پردازش..." : "شروع تمرین"}
             </button>
 
             {session ? (
@@ -579,7 +577,7 @@ export default function PracticePage() {
                   </div>
                 ) : null}
                 <div className="mt-4 text-xs leading-6 text-indigo-200">
-                  مناسب استفادهٔ تولیدی: خیر • مناسب کاربرد پرریسک: خیر
+                  این بخش هنوز برای استفادهٔ واقعی دانش‌آموز فعال نشده است • برای تصمیم‌های پرریسک طراحی نشده است
                 </div>
               </>
             ) : (
@@ -683,7 +681,7 @@ export default function PracticePage() {
         </section>
 
         <section className="rounded-3xl border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-amber-950">
-          <strong>مرز این نسخه:</strong> نسخهٔ ۳٫۵ اتصال زمان اجرا به مخزن
+          <strong>مرز این نسخه:</strong>  اتصال زمان اجرا به مخزن
           پستگرس‌کیوال را فقط با تنظیم صریح محیط و متغیر محرمانه خارج از گیت
           فراهم می‌کند و حل‌گر «اقدام ← آیتم» را به تجربهٔ کاربری متصل می‌کند. چون کاتالوگ
           فعلی برای هر مهارت فقط یک سؤال تشخیصی دارد و فرادادهٔ سختی/راهنمای

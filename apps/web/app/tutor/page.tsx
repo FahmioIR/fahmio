@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
+import { StudentRuntimeNav } from "../student-runtime-nav";
 
 type TutorResponse = {
   policy_version: string;
@@ -98,16 +99,17 @@ export default function TutorPage() {
 
   return (
     <main dir="rtl" className="mx-auto min-h-screen max-w-4xl px-5 py-10 text-slate-900">
+      <StudentRuntimeNav current="tutor" />
       <div className="mb-3 inline-flex rounded-full bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-800">
-        نسخهٔ ۴٫۰ • راهنمای سقراطی • فقط دادهٔ آزمایشی
+        راهنمای آموزشی
       </div>
-      <h1 className="text-3xl font-black tracking-tight">راهنمای سقراطی فهمیو</h1>
+      <h1 className="text-3xl font-black tracking-tight">با سؤال درست، خودت به جواب برس</h1>
       <p className="mt-3 max-w-2xl leading-8 text-slate-600">
-        این نسخه به‌جای دادن جواب نهایی، با سؤال‌های مرحله‌ای کمک می‌کند مسیر فکری خودت را توضیح بدهی.
+        اگر در حل مسئله گیر کردی، فهمیو با سؤال و سرنخ مرحله‌ای کمک می‌کند مسیر فکری خودت را پیدا کنی؛ بدون اینکه جواب را مستقیم بگوید.
       </p>
 
       <section className="mt-6 rounded-3xl border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-amber-950">
-        نسخهٔ ۴٫۰ هنوز به مدل زبانی متصل نیست. سیاست راهنما قانون‌محور است، جواب کلیدی را آشکار نمی‌کند و برای استفادهٔ تولیدی یا پرریسک مجاز نیست.
+        راهنما برای کمک آموزشی طراحی شده و پاسخ نهایی را مستقیم آشکار نمی‌کند.
       </section>
 
       <form onSubmit={submit} className="mt-8 space-y-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -187,7 +189,7 @@ export default function TutorPage() {
           disabled={loading}
           className="rounded-xl bg-slate-950 px-5 py-3 font-bold text-white disabled:opacity-50"
         >
-          {loading ? "در حال بررسی…" : "راهنمایی کن، جواب را نگو"}
+          {loading ? "در حال بررسی…" : "یک سرنخ به من بده"}
         </button>
       </form>
 
@@ -206,7 +208,7 @@ export default function TutorPage() {
             {response.tutor_message_fa}
           </p>
           <div className="mt-4 text-xs leading-6 text-indigo-800">
-            پاسخ نهایی آشکار نمی‌شود • مدل زبانی غیرفعال • مناسب استفادهٔ تولیدی: خیر
+            پاسخ نهایی مستقیم نمایش داده نمی‌شود؛ هدف، کمک به فکر کردن و رسیدن به پاسخ است.
           </div>
         </section>
       ) : null}
