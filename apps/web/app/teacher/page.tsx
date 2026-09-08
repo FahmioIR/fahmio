@@ -7,26 +7,38 @@ import {
   useProductLanguage,
 } from "../product-foundation-ui";
 
-const attentionItems = [
+const priorityItems = [
   {
-    titleFa: "مرور شواهد یادگیری",
-    titleEn: "Review learning evidence",
-    textFa: "وضعیت مهارت‌ها و پاسخ‌های اخیر را بررسی کن تا تصمیم آموزشی بعدی روشن باشد.",
-    textEn: "Review recent skill states and responses to clarify the next instructional action.",
+    statusFa: "آمادهٔ بررسی",
+    statusEn: "Ready to review",
+    titleFa: "شواهد یادگیری مسیر فعال",
+    titleEn: "Active-path learning evidence",
+    textFa: "شواهد ثبت‌شده را مرور کن و مشخص کن قدم آموزشی بعدی چه باشد.",
+    textEn: "Review recorded evidence and decide the next instructional action.",
+    actionFa: "مرور شواهد",
+    actionEn: "Review evidence",
     href: "/teacher/review",
   },
   {
-    titleFa: "وضعیت محتوای پایه اول",
-    titleEn: "Grade 1 curriculum status",
-    textFa: "محتوای مهندسی‌شده را پیش از فعال‌سازی دانش‌آموزی بررسی کن.",
-    textEn: "Review engineered curriculum before learner activation.",
+    statusFa: "در انتظار تأیید انسانی",
+    statusEn: "Awaiting human approval",
+    titleFa: "محتوای پایه اول",
+    titleEn: "Grade 1 curriculum",
+    textFa: "پیش از فعال‌شدن برای دانش‌آموز، وضعیت محتوای پایه اول را بازبینی کن.",
+    textEn: "Review Grade 1 curriculum status before learner activation.",
+    actionFa: "بازبینی پایه اول",
+    actionEn: "Review Grade 1",
     href: "/teacher/review/grade1",
   },
   {
-    titleFa: "ساختار برنامهٔ درسی",
-    titleEn: "Curriculum structure",
-    textFa: "پایه‌ها، درس‌ها و مسیرهای فعال را در یک نمای واحد ببین.",
-    textEn: "See grades, subjects and active learning paths in one place.",
+    statusFa: "مرجع برنامهٔ درسی",
+    statusEn: "Curriculum reference",
+    titleFa: "مسیرها و وضعیت محتوا",
+    titleEn: "Paths and curriculum state",
+    textFa: "محتوای فعال، در حال بازبینی و قفل‌شده را در نمای برنامهٔ درسی مقایسه کن.",
+    textEn: "Compare active, review-pending and locked content in the curriculum view.",
+    actionFa: "مشاهدهٔ برنامهٔ درسی",
+    actionEn: "Open curriculum",
     href: "/curriculum",
   },
 ];
@@ -48,112 +60,86 @@ export default function TeacherPage() {
 
             <h1>
               {fa
-                ? "سریع بفهم چه چیزی نیاز به توجه دارد."
-                : "Know what needs your attention, quickly."}
+                ? "از شواهد یادگیری به اقدام آموزشی برس."
+                : "Turn learning evidence into instructional action."}
             </h1>
 
             <p>
               {fa
-                ? "فهمیو شواهد یادگیری، وضعیت برنامهٔ درسی و کارهای مهم را کنار هم می‌گذارد تا زمان معلم صرف تصمیم آموزشی شود، نه پیدا کردن اطلاعات."
-                : "Fahmio brings learning evidence, curriculum status and priority actions together so teachers can focus on instruction."}
+                ? "فهمیو مهم‌ترین موارد نیازمند توجه، وضعیت برنامهٔ درسی و مسیر بازبینی را در یک نمای واحد کنار هم می‌گذارد تا تصمیم بعدی سریع و روشن باشد."
+                : "Fahmio brings priority items, curriculum state and review paths into one workspace so the next decision is clear."}
             </p>
 
             <div className={styles.heroActions}>
               <a className={styles.primaryButton} href="/teacher/review">
-                {fa ? "مشاهدهٔ موارد نیازمند توجه" : "Review priority items"}
+                {fa ? "شروع مرور شواهد" : "Review learning evidence"}
                 <span aria-hidden="true">←</span>
               </a>
 
-              <a className={styles.ghostButton} href="/curriculum">
-                {fa ? "برنامهٔ درسی" : "Curriculum"}
+              <a className={styles.ghostButton} href="/teacher/review/grade1">
+                {fa ? "بازبینی پایه اول" : "Review Grade 1"}
               </a>
             </div>
           </div>
 
           <aside className={styles.teacherSummary}>
-            <span className={styles.kicker}>
-              {fa ? "نمای امروز" : "Today"}
-            </span>
+            <span className={styles.kicker}>{fa ? "نمای تصمیم" : "Decision view"}</span>
 
             <div className={styles.teacherMetric}>
-              <strong>{fa ? "بازبینی محتوا" : "Content review"}</strong>
-              <span>{fa ? "پایه اول در انتظار تأیید انسانی" : "Grade 1 awaits human review"}</span>
+              <strong>{fa ? "اولویت فعلی" : "Current priority"}</strong>
+              <span>{fa ? "مرور شواهد و تعیین قدم آموزشی بعدی" : "Review evidence and choose the next instructional action"}</span>
             </div>
 
             <div className={styles.teacherMetric}>
-              <strong>{fa ? "مسیر فعال" : "Active path"}</strong>
+              <strong>{fa ? "مسیر فعال دانش‌آموز" : "Active learner path"}</strong>
               <span>{fa ? "ریاضی پایه هشتم" : "Grade 8 Mathematics"}</span>
             </div>
 
             <div className={styles.teacherMetric}>
-              <strong>{fa ? "اقدام پیشنهادی" : "Recommended action"}</strong>
-              <span>{fa ? "مرور شواهد و وضعیت برنامهٔ درسی" : "Review evidence and curriculum status"}</span>
+              <strong>{fa ? "محتوای در انتظار بازبینی" : "Curriculum awaiting review"}</strong>
+              <span>{fa ? "پایه اول؛ فعال‌سازی دانش‌آموزی قفل است" : "Grade 1; learner activation remains locked"}</span>
             </div>
           </aside>
         </section>
 
-        <section className={styles.teacherOverview}>
+        <section className={styles.teacherOverview} aria-label={fa ? "چرخه تصمیم آموزشی" : "Instructional decision cycle"}>
           <article className={styles.overviewCard}>
-            <span>{fa ? "کلاس‌ها" : "Classes"}</span>
-            <strong>{fa ? "آمادهٔ اتصال" : "Ready to connect"}</strong>
-            <p>
-              {fa
-                ? "ساختار محصول برای اتصال کلاس و دانش‌آموز آماده شده است."
-                : "The product structure is prepared for classroom and learner connections."}
-            </p>
+            <span>{fa ? "۱. مشاهده" : "1. Observe"}</span>
+            <strong>{fa ? "شاهد را ببین" : "Inspect evidence"}</strong>
+            <p>{fa ? "پاسخ‌ها و وضعیت مهارت را به‌عنوان نقطه شروع بررسی کن." : "Start from learner responses and skill state."}</p>
           </article>
 
           <article className={styles.overviewCard}>
-            <span>{fa ? "دانش‌آموزان" : "Students"}</span>
-            <strong>{fa ? "شواهد‌محور" : "Evidence-led"}</strong>
-            <p>
-              {fa
-                ? "تصمیم بعدی باید از وضعیت مهارت و پاسخ‌های واقعی دانش‌آموز بیاید."
-                : "Next actions should come from actual skill state and learner responses."}
-            </p>
+            <span>{fa ? "۲. تصمیم" : "2. Decide"}</span>
+            <strong>{fa ? "مسئله را مشخص کن" : "Identify the need"}</strong>
+            <p>{fa ? "مشخص کن چه چیزی واقعاً نیاز به توجه آموزشی دارد." : "Determine what genuinely needs instructional attention."}</p>
           </article>
 
           <article className={styles.overviewCard}>
-            <span>{fa ? "برنامهٔ درسی" : "Curriculum"}</span>
-            <strong>{fa ? "شفاف" : "Transparent"}</strong>
-            <p>
-              {fa
-                ? "محتوای فعال، آمادهٔ بازبینی و قفل‌شده از هم جدا نمایش داده می‌شود."
-                : "Active, review-ready and locked curriculum remain clearly separated."}
-            </p>
+            <span>{fa ? "۳. اقدام" : "3. Act"}</span>
+            <strong>{fa ? "قدم بعدی را انتخاب کن" : "Choose the next action"}</strong>
+            <p>{fa ? "مرور، تمرین یا ادامه مسیر را بر اساس شواهد انتخاب کن." : "Choose review, practice or progression based on evidence."}</p>
           </article>
         </section>
 
         <section className={styles.section}>
           <div className={styles.sectionIntro}>
-            <span className={styles.kicker}>
-              {fa ? "اولویت‌ها" : "Priorities"}
-            </span>
-
-            <h2>
-              {fa ? "کارهایی که ارزش توجه دارند" : "Work that deserves attention"}
-            </h2>
-
-            <p>
-              {fa
-                ? "به‌جای فهرست بلند داده‌ها، فهمیو باید مهم‌ترین اقدام بعدی را برای معلم روشن کند."
-                : "Instead of overwhelming teachers with raw data, Fahmio should make the next meaningful action obvious."}
-            </p>
+            <span className={styles.kicker}>{fa ? "صف اولویت‌ها" : "Priority queue"}</span>
+            <h2>{fa ? "کار بعدی معلم باید روشن باشد" : "The teacher's next action should be obvious"}</h2>
+            <p>{fa ? "در این نسخه فقط وضعیت‌هایی نمایش داده می‌شوند که محصول واقعاً می‌تواند پشتیبانی کند؛ هیچ آمار کلاس یا دانش‌آموز ساختگی نمایش داده نمی‌شود." : "This view only shows states the product can actually support; no classroom or learner analytics are fabricated."}</p>
           </div>
 
           <div className={styles.attentionGrid}>
-            {attentionItems.map((item) => (
+            {priorityItems.map((item) => (
               <a className={styles.attentionCard} href={item.href} key={item.href}>
                 <div className={styles.attentionTop}>
                   <span className={styles.signalDot} />
-                  <span>{fa ? "نیازمند توجه" : "Needs attention"}</span>
+                  <span>{fa ? item.statusFa : item.statusEn}</span>
                 </div>
-
                 <h3>{fa ? item.titleFa : item.titleEn}</h3>
                 <p>{fa ? item.textFa : item.textEn}</p>
-
                 <span className={styles.inlineLink}>
-                  {fa ? "بررسی" : "Review"}
+                  {fa ? item.actionFa : item.actionEn}
                   <span aria-hidden="true">←</span>
                 </span>
               </a>
@@ -164,57 +150,23 @@ export default function TeacherPage() {
         <section className={styles.splitSection}>
           <article className={styles.teacherPanel}>
             <div className={styles.sectionIntro}>
-              <span className={styles.kicker}>
-                {fa ? "از کلاس تا اقدام" : "From class to action"}
-              </span>
-
-              <h2>
-                {fa
-                  ? "اطلاعات باید به تصمیم آموزشی ختم شود."
-                  : "Evidence should end in an instructional decision."}
-              </h2>
+              <span className={styles.kicker}>{fa ? "از کلاس تا اقدام" : "From class to action"}</span>
+              <h2>{fa ? "هر سیگنال باید به یک تصمیم قابل توضیح ختم شود." : "Every signal should end in an explainable decision."}</h2>
             </div>
 
             <ol className={styles.decisionFlow}>
-              <li>
-                <strong>{fa ? "کلاس" : "Class"}</strong>
-                <span>{fa ? "کدام گروه نیاز به توجه دارد؟" : "Which group needs attention?"}</span>
-              </li>
-              <li>
-                <strong>{fa ? "دانش‌آموز" : "Student"}</strong>
-                <span>{fa ? "چه تغییری در یادگیری رخ داده؟" : "What changed in learning?"}</span>
-              </li>
-              <li>
-                <strong>{fa ? "مهارت" : "Skill"}</strong>
-                <span>{fa ? "شاهد اصلی چیست؟" : "What is the key evidence?"}</span>
-              </li>
-              <li>
-                <strong>{fa ? "اقدام" : "Action"}</strong>
-                <span>{fa ? "قدم آموزشی بعدی چیست؟" : "What should happen next?"}</span>
-              </li>
+              <li><strong>{fa ? "کلاس" : "Class"}</strong><span>{fa ? "کدام مسیر یا گروه باید بررسی شود؟" : "Which path or group should be reviewed?"}</span></li>
+              <li><strong>{fa ? "دانش‌آموز" : "Student"}</strong><span>{fa ? "چه تغییری در یادگیری دیده می‌شود؟" : "What changed in learning?"}</span></li>
+              <li><strong>{fa ? "مهارت" : "Skill"}</strong><span>{fa ? "کدام شاهد این وضعیت را پشتیبانی می‌کند؟" : "Which evidence supports this state?"}</span></li>
+              <li><strong>{fa ? "اقدام" : "Action"}</strong><span>{fa ? "قدم آموزشی بعدی چیست؟" : "What is the next instructional action?"}</span></li>
             </ol>
           </article>
 
           <article className={styles.reviewPanel}>
-            <span className={styles.kicker}>
-              {fa ? "کنترل کیفیت آموزشی" : "Instructional quality"}
-            </span>
-
-            <h2>
-              {fa
-                ? "فعال‌سازی فقط بعد از بازبینی معتبر."
-                : "Activation only after valid review."}
-            </h2>
-
-            <p>
-              {fa
-                ? "فهمیو بین محتوای مهندسی‌شده و محتوای تأییدشده تفاوت روشن نگه می‌دارد. این مرز باید برای معلم قابل مشاهده و قابل اعتماد باشد."
-                : "Fahmio keeps a clear distinction between engineered and human-approved curriculum. Teachers should always be able to trust that boundary."}
-            </p>
-
-            <a className={styles.ghostButton} href="/teacher/review/grade1">
-              {fa ? "بازبینی پایه اول" : "Review Grade 1"}
-            </a>
+            <span className={styles.kicker}>{fa ? "اعتماد آموزشی" : "Instructional trust"}</span>
+            <h2>{fa ? "فعال‌سازی محتوا فقط بعد از بازبینی معتبر." : "Curriculum activates only after valid review."}</h2>
+            <p>{fa ? "محتوای پایه اول تا ثبت تأیید انسانی معتبر وارد مسیر فعال دانش‌آموز نمی‌شود. این مرز در فهمیو عمداً شفاف و قفل‌شده باقی می‌ماند." : "Grade 1 content does not enter the active learner path until valid human approval is recorded. Fahmio keeps that boundary explicit and locked."}</p>
+            <a className={styles.ghostButton} href="/teacher/review/grade1">{fa ? "بررسی وضعیت پایه اول" : "Review Grade 1 status"}</a>
           </article>
         </section>
       </div>
