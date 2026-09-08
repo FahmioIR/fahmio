@@ -25,10 +25,10 @@ test("product foundation exposes student, teacher and how-it-works routes", asyn
 
   await page.goto("/teacher");
   await expect(
-    page.getByRole("heading", { name: "سریع بفهم چه چیزی نیاز به توجه دارد." }),
+    page.getByRole("heading", { name: "از شواهد یادگیری به اقدام آموزشی برس." }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: /مشاهدهٔ موارد نیازمند توجه/ }),
+    page.getByRole("link", { name: /شروع مرور شواهد/ }),
   ).toBeVisible();
 
   await page.goto("/how-it-works");
