@@ -659,7 +659,7 @@ export default function TeacherReviewPage() {
       });
 
       if (!catalogResponse.ok) {
-        throw new Error("دریافت فهرست بسته‌های بازبینی ناموفق بود.");
+        throw new Error("دریافت فهرست مسیرهای بازبینی ناموفق بود.");
       }
 
       const catalogPayload = (await catalogResponse.json()) as BatchSummary[];
@@ -731,15 +731,13 @@ export default function TeacherReviewPage() {
         <div className="mx-auto max-w-3xl">
           <div className="mb-8 rounded-3xl bg-slate-950 p-7 text-white shadow-xl">
             <p className="mb-2 text-sm font-semibold text-sky-300">
-              فهمیو · نسخهٔ ۱٫۷٫۱
+              فهمیو · بازبینی آموزشی
             </p>
             <h1 className="text-3xl font-black sm:text-4xl">
-              پنل بازبینی معلم ریاضی پایه هشتم
+              بازبینی آموزشی ریاضی پایه هشتم
             </h1>
             <p className="mt-4 leading-8 text-slate-300">
-              سه بسته بازبینی، مجموعاً ۹۸ مهارت و ۹۸ سؤال تشخیصی، برای بازبینی
-              انسانی فصل‌های ۱ تا ۶ آماده است. هویت و صلاحیت معلم در رکورد
-              بازبینی ثبت می‌شود و پذیرش curriculum همچنان یک مرحله جداگانه است.
+              سه مسیر محتوایی برای بازبینی انسانی آماده است. هویت و صلاحیت معلم همراه با تصمیم‌ها و دلایل ثبت می‌شود و فعال‌سازی محتوا همچنان فقط پس از عبور از دروازه‌های ایمنی مجاز است.
             </p>
           </div>
 
@@ -805,7 +803,7 @@ export default function TeacherReviewPage() {
               onClick={login}
               className="w-full rounded-xl bg-slate-950 px-5 py-3 font-bold text-white hover:bg-slate-800"
             >
-              ورود معلم به بازبینی ۹۸ مهارت
+              شروع بازبینی به‌عنوان معلم
             </button>
 
             <div className="flex items-center gap-3 py-1 text-xs text-slate-400">
@@ -822,7 +820,7 @@ export default function TeacherReviewPage() {
               مشاهده دموی کامل فصل ۱ — بدون نیاز به ورود
             </button>
             <p className="text-center text-xs leading-6 text-slate-500">
-              در دمو، تصمیم‌ها و توضیح‌ها صرفاً نمونه‌اند و هیچ پذیرش واقعی در curriculum ثبت نمی‌شود.
+              در حالت دمو، تصمیم‌ها و توضیح‌ها فقط نمونه‌اند و هیچ تأیید یا فعال‌سازی واقعی محتوا ثبت نمی‌شود.
             </p>
           </section>
         </div>
@@ -851,7 +849,7 @@ export default function TeacherReviewPage() {
           <div>
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-800">
-                M1.7.1 · Teacher Review UX + Demo
+                جریان تصمیم آموزشی
               </span>
               {demoMode && (
                 <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
@@ -860,7 +858,7 @@ export default function TeacherReviewPage() {
               )}
             </div>
             <h1 className="text-2xl font-black sm:text-3xl">
-              بازبینی ریاضی هشتم · {batch.title_fa}
+              از شاهد به تصمیم آموزشی · {batch.title_fa}
             </h1>
             <p className="mt-2 text-sm text-slate-500">
               {reviewer.reviewer_name} · {reviewer.reviewer_id}
@@ -897,10 +895,49 @@ export default function TeacherReviewPage() {
         </div>
       </header>
 
+      <section
+        aria-label="جریان تصمیم آموزشی"
+        className="mx-auto max-w-7xl px-4 pt-6 sm:px-8"
+      >
+        <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+          <div className="mb-4">
+            <p className="text-xs font-bold text-sky-700">مسیر بازبینی</p>
+            <h2 className="mt-1 text-lg font-black text-slate-950 sm:text-xl">
+              هر مورد را از شاهد تا تصمیم نهایی دنبال کن
+            </h2>
+            <p className="mt-2 text-sm leading-7 text-slate-600">
+              ابتدا شواهد را بررسی کن، وضعیت مهارت را بفهم، تصمیم بگیر، دلیل را ثبت کن و در پایان بازبینی را با هویت واقعی خودت نهایی کن.
+            </p>
+          </div>
+
+          <ol className="grid gap-2 sm:grid-cols-5">
+            {[
+              ["۱", "شاهد", "آنچه واقعاً ثبت شده"],
+              ["۲", "وضعیت مهارت", "آنچه نیاز به توجه دارد"],
+              ["۳", "تصمیم", "تأیید، اصلاح یا رد"],
+              ["۴", "دلیل", "چرایی تصمیم معلم"],
+              ["۵", "ثبت نتیجه", "بازبینی قابل پیگیری"],
+            ].map(([step, title, text]) => (
+              <li
+                key={step}
+                className="rounded-2xl border border-slate-200 bg-slate-50 p-3"
+              >
+                <span className="text-xs font-black text-sky-700">{step}</span>
+                <strong className="mt-1 block text-sm text-slate-950">
+                  {title}
+                </strong>
+                <span className="mt-1 block text-xs leading-5 text-slate-500">
+                  {text}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-8 lg:grid-cols-[300px_1fr]">
         <aside className="h-fit space-y-4 lg:sticky lg:top-6">
           <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-xs font-bold text-slate-400">بسته‌های بازبینی</p>
+            <p className="text-xs font-bold text-slate-400">مسیرهای بازبینی</p>
             <div className="mt-3 space-y-2">
               {catalog.map((item, index) => (
                 <button
@@ -950,7 +987,7 @@ export default function TeacherReviewPage() {
           )}
 
           <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-xs font-bold text-slate-400">وضعیت</p>
+            <p className="text-xs font-bold text-slate-400">پیشرفت این بازبینی</p>
             <p className="mt-2 text-sm font-semibold leading-6">{status}</p>
             <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-100">
               <div
@@ -994,7 +1031,7 @@ export default function TeacherReviewPage() {
           </section>
 
           <section className="rounded-3xl border border-slate-200 bg-white p-5 text-sm leading-7 text-slate-600 shadow-sm">
-            <strong className="block text-slate-900">قانون پذیرش</strong>
+            <strong className="block text-slate-900">مرز ایمنی بازبینی</strong>
             {demoMode
               ? "در حالت دمو، تصمیم‌ها و معیارها از قبل با دادهٔ نمونه پر شده‌اند تا مسیر کامل محصول دیده شود؛ هیچ‌کدام بازبینی انسانی محسوب نمی‌شوند."
               : "تصمیم «تأیید» فقط وقتی معتبر است که هر هفت معیار بازبینی مثبت باشند. ثبت آنلاین فقط یک رکورد بازبینی می‌سازد. اعمال پذیرش روی برنامهٔ درسی در چرخهٔ جداگانهٔ مرحلهٔ ۱٫۴ انجام می‌شود و پیش‌نیازهای کل گراف را کنترل می‌کند."}
