@@ -8,6 +8,25 @@ const basePath =
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  ...(!isGitHubPages
+    ? {
+        async redirects() {
+          return [
+            {
+              source: "/:path*",
+              has: [
+                {
+                  type: "host",
+                  value: "www.fahmio.ir"
+                }
+              ],
+              destination: "https://fahmio.ir/:path*",
+              permanent: true
+            }
+          ];
+        }
+      }
+    : {}),
   ...(isGitHubPages
     ? {
         output: "export",
