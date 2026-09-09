@@ -135,6 +135,38 @@ const entityGraph = {
       },
     },
     {
+      "@type": "LearningResource",
+      "@id": "https://fahmio.ir/#learning-resource",
+      name: "فهمیو",
+      alternateName: "Fahmio Adaptive Learning Platform",
+      url: "https://fahmio.ir/",
+      inLanguage: "fa-IR",
+      educationalUse: [
+        "adaptive learning",
+        "diagnostic assessment",
+        "personalized practice",
+        "teacher review"
+      ],
+      learningResourceType: [
+        "Adaptive learning platform",
+        "Diagnostic assessment",
+        "Practice system",
+        "Teacher support"
+      ],
+      audience: {
+        "@type": "EducationalAudience",
+        educationalRole: [
+          "student",
+          "teacher"
+        ]
+      },
+      provider: {
+        "@id": "https://fahmio.ir/#organization"
+      },
+      isPartOf: {
+        "@id": "https://fahmio.ir/#website"
+      }
+    },    {
       "@type": "DefinedTerm",
       "@id": "https://fahmio.ir/#adaptive-learning",
       name: "یادگیری تطبیقی",
