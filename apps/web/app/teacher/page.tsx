@@ -91,8 +91,8 @@ export default function TeacherPage() {
             </div>
 
             <div className={styles.teacherMetric}>
-              <strong>{fa ? "مسیر فعال دانش‌آموز" : "Active learner path"}</strong>
-              <span>{fa ? "ریاضی پایه هشتم" : "Grade 8 Mathematics"}</span>
+              <strong>{fa ? "مسیر یادگیری قابل بررسی" : "Reviewable learning path"}</strong>
+              <span>{fa ? "پس از ثبت شواهد واقعی مشخص می‌شود" : "Resolved when real evidence is recorded"}</span>
             </div>
 
             <div className={styles.teacherMetric}>
@@ -165,7 +165,7 @@ export default function TeacherPage() {
           <article className={styles.reviewPanel}>
             <span className={styles.kicker}>{fa ? "اعتماد آموزشی" : "Instructional trust"}</span>
             <h2>{fa ? "فعال‌سازی محتوا فقط بعد از بازبینی معتبر." : "Curriculum activates only after valid review."}</h2>
-            <p>{fa ? "محتوای پایه اول تا ثبت تأیید انسانی معتبر وارد مسیر فعال دانش‌آموز نمی‌شود. این مرز در فهمیو عمداً شفاف و قفل‌شده باقی می‌ماند." : "Grade 1 content does not enter the active learner path until valid human approval is recorded. Fahmio keeps that boundary explicit and locked."}</p>
+            <p>{fa ? "محتوای پایه اول تا ثبت تأیید انسانی معتبر وارد مسیر یادگیری قابل بررسی نمی‌شود. این مرز در فهمیو عمداً شفاف و قفل‌شده باقی می‌ماند." : "Grade 1 content does not enter the active learner path until valid human approval is recorded. Fahmio keeps that boundary explicit and locked."}</p>
             <a className={styles.ghostButton} href="/teacher/review/grade1">{fa ? "بررسی وضعیت پایه اول" : "Review Grade 1 status"}</a>
           </article>
         </section>
