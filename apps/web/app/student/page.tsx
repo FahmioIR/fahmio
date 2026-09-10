@@ -84,7 +84,7 @@ export default function StudentPage() {
           <aside className={styles.focusCard}>
             <div className={styles.focusHeader}>
               <span>{fa ? "پیشنهاد امروز" : "Today’s focus"}</span>
-              <strong>{fa ? "ریاضی پایه هشتم" : "Grade 8 Mathematics"}</strong>
+              <strong>{fa ? "مسیر یادگیری آماده" : "Ready learning path"}</strong>
             </div>
 
             <div className={styles.lessonPreview}>
@@ -93,7 +93,7 @@ export default function StudentPage() {
                   {fa ? "قدم بعدی" : "Next step"}
                 </span>
                 <strong>
-                  {fa ? "یادگیری و تشخیص مهارت بعدی" : "Learn and diagnose the next skill"}
+                  {fa ? "یادگیری را از مسیر آماده ادامه بده" : "Continue from an available learning path"}
                 </strong>
               </div>
 
@@ -105,11 +105,11 @@ export default function StudentPage() {
             <div className={styles.progressBlock}>
               <div className={styles.progressMeta}>
                 <span>{fa ? "پیشرفت مسیر" : "Path progress"}</span>
-                <strong>{fa ? "۳ از ۵ گام" : "3 of 5 steps"}</strong>
+                <strong>{fa ? "پس از شروع مسیر ثبت می‌شود" : "Recorded after you begin"}</strong>
               </div>
 
               <div className={styles.progressTrack}>
-                <span style={{ width: "60%" }} />
+                <span style={{ width: "0%" }} />
               </div>
             </div>
 
@@ -122,13 +122,13 @@ export default function StudentPage() {
         <section className={styles.quickStats} aria-label={fa ? "وضعیت یادگیری" : "Learning status"}>
           <article>
             <span>{fa ? "مهارت در حال یادگیری" : "Current skill"}</span>
-            <strong>{fa ? "۱" : "1"}</strong>
+            <strong>{fa ? "پس از شروع" : "After you begin"}</strong>
             <small>{fa ? "تمرکز روی یک هدف مشخص" : "One clear focus"}</small>
           </article>
 
           <article>
             <span>{fa ? "قدم بعدی" : "Next action"}</span>
-            <strong>{fa ? "تمرین" : "Practice"}</strong>
+            <strong>{fa ? "پس از تشخیص مشخص می‌شود" : "Resolved after diagnosis"}</strong>
             <small>{fa ? "بعد از تشخیص کوتاه" : "After a short diagnostic"}</small>
           </article>
 
