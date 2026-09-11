@@ -486,6 +486,76 @@
   }
 }
 
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 3px solid rgba(0, 169, 131, 0.32);
+  outline-offset: 3px;
+}
+
+@media (max-width: 420px) {
+  .shell {
+    width: min(100% - 18px, 1180px);
+  }
+
+  .studentHero,
+  .teacherHero {
+    padding-top: 36px;
+    gap: 20px;
+  }
+
+  .heroCopy h1 {
+    font-size: 2rem;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+  }
+
+  .heroCopy p {
+    margin-top: 16px;
+    font-size: 0.96rem;
+    line-height: 1.85;
+  }
+
+  .focusCard,
+  .teacherSummary,
+  .masteryCard,
+  .safetyCard,
+  .teacherPanel,
+  .reviewPanel {
+    border-radius: 22px;
+  }
+
+  .focusCard,
+  .teacherSummary {
+    padding: 20px;
+  }
+
+  .masteryCard,
+  .safetyCard,
+  .teacherPanel,
+  .reviewPanel {
+    padding: 22px;
+  }
+
+  .heroActions {
+    gap: 9px;
+    margin-top: 24px;
+  }
+
+  .primaryButton,
+  .ghostButton,
+  .cardAction {
+    min-height: 50px;
+  }
+
+  .section {
+    padding-top: 48px;
+  }
+
+  .splitSection {
+    padding-top: 48px;
+    padding-bottom: 62px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .primaryButton,
   .journeyCard,

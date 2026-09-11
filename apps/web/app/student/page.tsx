@@ -72,7 +72,7 @@ export default function StudentPage() {
             <div className={styles.heroActions}>
               <a className={styles.primaryButton} href="/learn">
                 {fa ? "ادامهٔ یادگیری" : "Continue learning"}
-                <span aria-hidden="true">←</span>
+                <span aria-hidden="true">{fa ? "←" : "→"}</span>
               </a>
 
               <a className={styles.ghostButton} href="/curriculum">
@@ -166,7 +166,7 @@ export default function StudentPage() {
                 <p>{fa ? item.textFa : item.textEn}</p>
                 <span className={styles.inlineLink}>
                   {fa ? "باز کردن" : "Open"}
-                  <span aria-hidden="true">←</span>
+                  <span aria-hidden="true">{fa ? "←" : "→"}</span>
                 </span>
               </a>
             ))}
