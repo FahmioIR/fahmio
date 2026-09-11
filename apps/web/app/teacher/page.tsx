@@ -11,10 +11,10 @@ const priorityItems = [
   {
     statusFa: "آمادهٔ بررسی",
     statusEn: "Ready to review",
-    titleFa: "شواهد یادگیری مسیر فعال",
-    titleEn: "Active-path learning evidence",
-    textFa: "شواهد ثبت‌شده را مرور کن و مشخص کن قدم آموزشی بعدی چه باشد.",
-    textEn: "Review recorded evidence and decide the next instructional action.",
+    titleFa: "شواهد یادگیری قابل بررسی",
+    titleEn: "Reviewable learning evidence",
+    textFa: "اگر شواهد واقعی ثبت شده باشد، آن‌ها را مرور کن و قدم آموزشی بعدی را بر همان اساس مشخص کن.",
+    textEn: "When real evidence is available, review it and choose the next instructional action from that evidence.",
     actionFa: "مرور شواهد",
     actionEn: "Review evidence",
     href: "/teacher/review",
@@ -73,7 +73,7 @@ export default function TeacherPage() {
             <div className={styles.heroActions}>
               <a className={styles.primaryButton} href="/teacher/review">
                 {fa ? "شروع مرور شواهد" : "Review learning evidence"}
-                <span aria-hidden="true">←</span>
+                <span aria-hidden="true">{fa ? "←" : "→"}</span>
               </a>
 
               <a className={styles.ghostButton} href="/teacher/review/grade1">
@@ -140,7 +140,7 @@ export default function TeacherPage() {
                 <p>{fa ? item.textFa : item.textEn}</p>
                 <span className={styles.inlineLink}>
                   {fa ? item.actionFa : item.actionEn}
-                  <span aria-hidden="true">←</span>
+                  <span aria-hidden="true">{fa ? "←" : "→"}</span>
                 </span>
               </a>
             ))}
