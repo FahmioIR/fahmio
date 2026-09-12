@@ -2,6 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { StudentRuntimeNav } from "../student-runtime-nav";
+import {
+  getOrCreateLearnerIdentity,
+  persistLearnerStudentId
+} from "../learner-identity";
 
 const API_BASE =
   process.env.NEXT_PUBLIC_LEARNING_ENGINE_URL ?? "http://127.0.0.1:8000";
@@ -211,7 +215,7 @@ function MetricCard({
 }
 
 export default function Home() {
-  const [studentId, setStudentId] = useState("دانش‌آموز-آزمایشی-الف");
+  const [studentId, setStudentId] = useState("");
   const [skillCount, setSkillCount] = useState(0);
   const [state, setState] = useState<StudentState | null>(null);
   const [currentSkill, setCurrentSkill] = useState<Skill | null>(null);
@@ -240,6 +244,8 @@ export default function Home() {
       setError("شناسهٔ دانش‌آموز نمی‌تواند خالی باشد.");
       return;
     }
+
+    persistLearnerStudentId(normalized);
 
     setBusy(true);
     setError(null);
@@ -348,7 +354,10 @@ export default function Home() {
   }
 
   useEffect(() => {
-    void loadStudent("دانش‌آموز-آزمایشی-الف");
+    const identity = getOrCreateLearnerIdentity();
+
+    setStudentId(identity.studentId);
+    void loadStudent(identity.studentId);
   }, []);
 
   const attemptCount = state?.attempt_count ?? 0;
