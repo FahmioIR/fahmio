@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { StudentRuntimeNav } from "../student-runtime-nav";
+import { getOrCreateLearnerIdentity } from "../learner-identity";
 
 const API_BASE =
   process.env.NEXT_PUBLIC_LEARNING_ENGINE_URL ?? "http://127.0.0.1:8000";
@@ -208,8 +209,8 @@ function fallbackLabel(value: string): string {
 }
 
 export default function PracticePage() {
-  const [studentId] = useState(() => token("synthetic_m34_student"));
-  const [learnerPseudonym] = useState(() => token("lrn"));
+  const [studentId, setStudentId] = useState("");
+  const [learnerPseudonym, setLearnerPseudonym] = useState("");
   const [skills, setSkills] = useState<Skill[]>([]);
   const [selectedSkillId, setSelectedSkillId] = useState("");
   const [session, setSession] = useState<PracticeSession | null>(null);
@@ -277,7 +278,7 @@ export default function PracticePage() {
   }
 
   async function startPractice(skillId = selectedSkillId) {
-    if (!skillId) {
+    if (!skillId || !studentId || !learnerPseudonym) {
       return;
     }
 
@@ -452,6 +453,10 @@ export default function PracticePage() {
   }
 
   useEffect(() => {
+    const identity = getOrCreateLearnerIdentity();
+
+    setStudentId(identity.studentId);
+    setLearnerPseudonym(identity.learnerPseudonym);
     void loadSkills();
   }, []);
 
@@ -511,7 +516,7 @@ export default function PracticePage() {
               type="button"
               onClick={() => void startPractice()}
               data-testid="start-practice"
-              disabled={busy || !selectedSkill}
+              disabled={busy || !selectedSkill || !studentId || !learnerPseudonym}
               className="mt-4 rounded-2xl bg-slate-900 px-5 py-3 text-sm font-black text-white disabled:opacity-50"
             >
               {busy ? "در حال پردازش..." : "شروع تمرین"}
