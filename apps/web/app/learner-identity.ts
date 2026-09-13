@@ -46,7 +46,7 @@ export function getOrCreateLearnerIdentity(): LearnerIdentity {
 
   const identity: LearnerIdentity = {
     studentId: `fahmio_student_${subjectId}`,
-    learnerPseudonym: `fahmio_learner_${subjectId}`
+    learnerPseudonym: `lrn_${subjectId}`
   };
 
   window.localStorage.setItem(
