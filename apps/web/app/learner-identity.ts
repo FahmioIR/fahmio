@@ -31,7 +31,10 @@ export function getOrCreateLearnerIdentity(): LearnerIdentity {
       const studentId = clean(parsed.studentId);
       const learnerPseudonym = clean(parsed.learnerPseudonym);
 
-      if (studentId && learnerPseudonym) {
+      const validLearnerPseudonym =
+        /^lrn_[A-Za-z0-9_-]{8,96}$/.test(learnerPseudonym);
+
+      if (studentId && validLearnerPseudonym) {
         return {
           studentId,
           learnerPseudonym
