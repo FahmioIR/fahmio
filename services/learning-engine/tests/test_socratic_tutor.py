@@ -83,7 +83,7 @@ def test_hint_levels_escalate_without_answer_key() -> None:
     assert len(set(messages)) == 3
 
 
-def test_api_rejects_non_synthetic_request() -> None:
+def test_api_accepts_real_state_request_but_keeps_response_non_production() -> None:
     app = FastAPI()
     app.include_router(create_socratic_tutor_router())
     client = TestClient(app)
@@ -98,7 +98,13 @@ def test_api_rejects_non_synthetic_request() -> None:
         },
     )
 
-    assert response.status_code == 422
+    assert response.status_code == 200
+
+    payload = response.json()
+
+    assert payload["synthetic"] is True
+    assert payload["production_eligible"] is False
+    assert payload["high_stakes_eligible"] is False
 
 
 def test_api_response_contract_is_explicitly_non_production() -> None:
