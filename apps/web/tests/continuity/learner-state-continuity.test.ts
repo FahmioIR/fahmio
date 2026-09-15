@@ -17,6 +17,9 @@ describe("Wave B learner-state continuity", () => {
     expect(identity).toContain("studentId");
     expect(identity).toContain("learnerPseudonym");
     expect(identity).toContain("getOrCreateLearnerIdentity");
+    expect(identity).toContain("persistLearnerPracticeSession");
+    expect(identity).toContain("getLearnerPracticeSession");
+    expect(identity).toContain("fahmio-practice-session-v1");
   });
 
   it("Learn mutates and reloads persisted state for the canonical student", () => {
@@ -43,6 +46,10 @@ describe("Wave B learner-state continuity", () => {
     expect(practice).toContain("/v1/adaptive-practice/sessions");
     expect(practice).toContain("learner_pseudonym: learnerPseudonym");
     expect(practice).toContain("/evidence");
+    expect(practice).toContain("persistLearnerPracticeSession");
+    expect(practice).toContain(
+      "persistLearnerPracticeSession(studentId, created.session_id)"
+    );
   });
 
   it("Tutor consumes persisted state and evidence for the same canonical student", () => {
@@ -58,6 +65,13 @@ describe("Wave B learner-state continuity", () => {
 
     expect(tutor).toContain("mastery_probability: mastery.probability");
     expect(tutor).toContain("confidence: mastery.confidence");
+    expect(tutor).toContain("getLearnerPracticeSession");
+    expect(tutor).toContain("/v1/adaptive-practice/sessions/");
+    expect(tutor).toContain("learner_pseudonym");
+    expect(tutor).toContain("active_misconception_ids");
+    expect(tutor).toContain(
+      "misconception_ids: activeMisconceptionIds"
+    );
     expect(tutor).toContain("synthetic: false");
   });
 

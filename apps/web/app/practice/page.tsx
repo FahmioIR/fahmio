@@ -2,7 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { StudentRuntimeNav } from "../student-runtime-nav";
-import { getOrCreateLearnerIdentity } from "../learner-identity";
+import {
+  getOrCreateLearnerIdentity,
+  persistLearnerPracticeSession
+} from "../learner-identity";
 
 const API_BASE =
   process.env.NEXT_PUBLIC_LEARNING_ENGINE_URL ?? "http://127.0.0.1:8000";
@@ -331,6 +334,8 @@ export default function PracticePage() {
 
       setSelectedSkillId(skillId);
       setSession(created);
+      persistLearnerPracticeSession(studentId, created.session_id);
+
       const loaded = await loadDiagnostic(created.session_target_skill_id);
       await resolveRecommendedItem(created, loaded.id);
     } catch (caught) {

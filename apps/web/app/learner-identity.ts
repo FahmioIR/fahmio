@@ -4,6 +4,11 @@ export type LearnerIdentity = {
 };
 
 const STORAGE_KEY = "fahmio-learner-identity-v1";
+const PRACTICE_SESSION_KEY_PREFIX = "fahmio-practice-session-v1";
+
+function practiceSessionStorageKey(studentId: string): string {
+  return `${PRACTICE_SESSION_KEY_PREFIX}:${studentId.trim()}`;
+}
 
 function clean(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
@@ -84,4 +89,53 @@ export function persistLearnerStudentId(
   }
 
   return identity;
+}
+
+export function persistLearnerPracticeSession(
+  studentId: string,
+  sessionId: string
+): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  const normalizedStudentId = studentId.trim();
+  const normalizedSessionId = sessionId.trim();
+
+  if (
+    !normalizedStudentId ||
+    !/^ses_[A-Za-z0-9_-]{8,96}$/.test(normalizedSessionId)
+  ) {
+    return;
+  }
+
+  window.localStorage.setItem(
+    practiceSessionStorageKey(normalizedStudentId),
+    normalizedSessionId
+  );
+}
+
+export function getLearnerPracticeSession(studentId: string): string {
+  if (typeof window === "undefined") {
+    return "";
+  }
+
+  const normalizedStudentId = studentId.trim();
+
+  if (!normalizedStudentId) {
+    return "";
+  }
+
+  try {
+    const sessionId =
+      window.localStorage
+        .getItem(practiceSessionStorageKey(normalizedStudentId))
+        ?.trim() ?? "";
+
+    return /^ses_[A-Za-z0-9_-]{8,96}$/.test(sessionId)
+      ? sessionId
+      : "";
+  } catch {
+    return "";
+  }
 }

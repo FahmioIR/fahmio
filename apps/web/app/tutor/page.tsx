@@ -1,7 +1,10 @@
 "use client";
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
-import { getOrCreateLearnerIdentity } from "../learner-identity";
+import {
+  getLearnerPracticeSession,
+  getOrCreateLearnerIdentity
+} from "../learner-identity";
 import { StudentRuntimeNav } from "../student-runtime-nav";
 
 const API_BASE =
@@ -56,6 +59,13 @@ type AttemptHistory = {
   attempts: AttemptRecord[];
 };
 
+type PracticeSession = {
+  session_id: string;
+  learner_pseudonym: string;
+  session_target_skill_id: string;
+  active_misconception_ids: string[];
+};
+
 type TutorResponse = {
   policy_version: string;
   mode: string;
@@ -106,6 +116,8 @@ export default function TutorPage() {
   const [studentState, setStudentState] = useState<StudentState | null>(null);
   const [attemptHistory, setAttemptHistory] =
     useState<AttemptHistory | null>(null);
+  const [practiceSession, setPracticeSession] =
+    useState<PracticeSession | null>(null);
   const [learnerMessage, setLearnerMessage] = useState(
     "در این بخش نیاز به راهنمایی دارم."
   );
@@ -144,6 +156,17 @@ export default function TutorPage() {
     );
   }, [studentState, targetSkillId]);
 
+  const activeMisconceptionIds = useMemo(() => {
+    if (
+      !practiceSession ||
+      practiceSession.session_target_skill_id !== targetSkillId
+    ) {
+      return [];
+    }
+
+    return practiceSession.active_misconception_ids;
+  }, [practiceSession, targetSkillId]);
+
   const sessionId = useMemo(() => {
     if (!studentId) {
       return "";
@@ -154,12 +177,18 @@ export default function TutorPage() {
       .slice(-72)}`;
   }, [studentId]);
 
-  async function loadLearnerContext(targetStudentId: string) {
+  async function loadLearnerContext(
+    targetStudentId: string,
+    targetLearnerPseudonym: string
+  ) {
     setLoading(true);
     setError("");
 
     try {
-      const [state, attempts] = await Promise.all([
+      const practiceSessionId =
+        getLearnerPracticeSession(targetStudentId);
+
+      const [state, attempts, persistedPractice] = await Promise.all([
         api<StudentState>(
           `/v1/students/${encodeURIComponent(targetStudentId)}/state`
         ),
@@ -167,11 +196,23 @@ export default function TutorPage() {
           `/v1/students/${encodeURIComponent(
             targetStudentId
           )}/attempts?limit=20`
-        )
+        ),
+        practiceSessionId
+          ? api<PracticeSession>(
+              `/v1/adaptive-practice/sessions/${encodeURIComponent(
+                practiceSessionId
+              )}`
+            ).catch(() => null)
+          : Promise.resolve(null)
       ]);
 
       setStudentState(state);
       setAttemptHistory(attempts);
+      setPracticeSession(
+        persistedPractice?.learner_pseudonym === targetLearnerPseudonym
+          ? persistedPractice
+          : null
+      );
     } catch (caught) {
       setError(
         caught instanceof Error
@@ -187,7 +228,10 @@ export default function TutorPage() {
     const identity = getOrCreateLearnerIdentity();
 
     setStudentId(identity.studentId);
-    void loadLearnerContext(identity.studentId);
+    void loadLearnerContext(
+      identity.studentId,
+      identity.learnerPseudonym
+    );
   }, []);
 
   async function submit(event: FormEvent) {
@@ -218,7 +262,7 @@ export default function TutorPage() {
               latestAttempt?.skill_id === targetSkillId
                 ? latestAttempt.correct
                 : null,
-            misconception_ids: [],
+            misconception_ids: activeMisconceptionIds,
             hint_level:
               latestAttempt?.skill_id === targetSkillId &&
               !latestAttempt.correct
