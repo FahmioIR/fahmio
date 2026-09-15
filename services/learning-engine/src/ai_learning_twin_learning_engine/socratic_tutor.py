@@ -18,7 +18,7 @@ class SocraticTutorRequest(BaseModel):
     hint_level: Literal[0, 1, 2, 3] = 0
     mastery_probability: float = Field(default=0.5, ge=0.0, le=1.0)
     confidence: float = Field(default=0.5, ge=0.0, le=1.0)
-    synthetic: Literal[True] = True
+    synthetic: bool = True
 
 
 class SocraticTutorResponse(BaseModel):
